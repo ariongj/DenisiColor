@@ -16,7 +16,7 @@ import { useSettings } from '@/store/hooks';
 import { money } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
-// "How we work" (route /usluge): Denisi Color sells and delivers — no installation crews. The page explains
+// "How we work" (route /usluge): the shop sells and delivers — no installation crews. The page explains
 // how to order (message / phone / online / in store), request-a-price and B2B offers, advice and delivery.
 
 const T = defineDict({
@@ -34,11 +34,11 @@ const T = defineDict({
     w3t: 'Telefon',
     w3: 'Pozovite nas pon–sub od 07 do 19h i poručite direktno.',
     w4t: 'U prodavnici',
-    w4: 'Svratite u Štimlje, Rr. Komandant Kumanova — pogledajte robu i preuzmite porudžbinu.',
+    w4: 'Svratite u {shopCity}, {shopAddress} — pogledajte robu i preuzmite porudžbinu.',
     whatEyebrow: 'Šta nudimo',
     whatTitle: 'Više od police — *pomoć pri izboru*',
     s1t: 'Dostava širom Kosova',
-    s1: 'Šaljemo u svaki grad; tarife i rokovi po zonama ispod. Preuzimanje u Štimlju je besplatno.',
+    s1: 'Šaljemo u svaki grad; tarife i rokovi po zonama ispod. Preuzimanje u {shopCity} je besplatno.',
     s2t: 'Cena na upit',
     s2: 'Za alat, rasvetu, LED opremu, peći i aparate za gašenje cene dajemo na upit — zavisno od modela i količine.',
     s3t: 'Ponude za firme i izvođače',
@@ -82,11 +82,11 @@ const T = defineDict({
     w3t: 'Telefon',
     w3: 'Na telefononi hën–sht nga 07:00 deri 19:00 dhe porositni drejtpërdrejt.',
     w4t: 'Në dyqan',
-    w4: 'Ejani në Shtime, Rr. Komandant Kumanova — shikoni mallin dhe merrni porosinë.',
+    w4: 'Ejani në {shopCity}, {shopAddress} — shikoni mallin dhe merrni porosinë.',
     whatEyebrow: 'Çfarë ofrojmë',
     whatTitle: 'Më shumë se një raft — *ndihmë në zgjedhje*',
     s1t: 'Dërgesë në të gjithë Kosovën',
-    s1: 'Dërgojmë në çdo qytet; tarifat dhe afatet sipas zonave më poshtë. Marrja në Shtime është falas.',
+    s1: 'Dërgojmë në çdo qytet; tarifat dhe afatet sipas zonave më poshtë. Marrja në {shopCity} është falas.',
     s2t: 'Kërko çmimin',
     s2: 'Për vegla, ndriçim, pajisje LED, kamina dhe bombola zjarri çmimin e japim sipas kërkesës — varet nga modeli dhe sasia.',
     s3t: 'Oferta për biznese dhe kontraktorë',
@@ -130,11 +130,11 @@ const T = defineDict({
     w3t: 'Phone',
     w3: 'Call us Mon–Sat, 7am to 7pm, and order directly.',
     w4t: 'In the shop',
-    w4: 'Drop by in Shtime, Rr. Komandant Kumanova — see the stock and pick up your order.',
+    w4: 'Drop by in {shopCity}, {shopAddress} — see the stock and pick up your order.',
     whatEyebrow: 'What we offer',
     whatTitle: 'More than a shelf — *help choosing*',
     s1t: 'Delivery across Kosovo',
-    s1: 'We ship to every town; fees and lead times by zone below. Pickup in Shtime is free.',
+    s1: 'We ship to every town; fees and lead times by zone below. Pickup in {shopCity} is free.',
     s2t: 'Request a price',
     s2: 'Tools, lighting, LED supplies, stoves and extinguishers are priced on request — depending on model and quantity.',
     s3t: 'Offers for companies & contractors',

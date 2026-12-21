@@ -29,8 +29,42 @@ export function num(value: number, lang: Lang = 'me', maxDecimals = 2) {
   return new Intl.NumberFormat(LOCALE[lang], { maximumFractionDigits: maxDecimals }).format(value);
 }
 
+/**
+ * Chrome ships without Albanian Intl data, so `Intl.DateTimeFormat('sq-AL')` silently falls back to
+ * English ("Sunday, 4 October"). `date()` spells the Albanian names out itself (CLDR forms) whenever the
+ * browser cannot do it.
+ */
+const SQ_NATIVE = (() => {
+  try {
+    return Intl.DateTimeFormat.supportedLocalesOf(['sq']).length > 0;
+  } catch {
+    return false;
+  }
+})();
+
+const SQ_MONTHS = ['janar', 'shkurt', 'mars', 'prill', 'maj', 'qershor', 'korrik', 'gusht', 'shtator', 'tetor', 'nëntor', 'dhjetor'];
+const SQ_MONTHS_SHORT = ['jan', 'shk', 'mar', 'pri', 'maj', 'qer', 'korr', 'gush', 'sht', 'tet', 'nën', 'dhj'];
+const SQ_DAYS = ['e diel', 'e hënë', 'e martë', 'e mërkurë', 'e enjte', 'e premte', 'e shtunë'];
+const SQ_DAYS_SHORT = ['Die', 'Hën', 'Mar', 'Mër', 'Enj', 'Pre', 'Sht'];
+
+function sqDate(d: Date, o: Intl.DateTimeFormatOptions) {
+  const dm: string[] = [];
+  const p2 = (n: number, f?: string) => (f === '2-digit' ? String(n).padStart(2, '0') : String(n));
+  if (o.day) dm.push(p2(d.getDate(), o.day));
+  if (o.month) {
+    const m = d.getMonth();
+    dm.push(o.month === 'long' ? SQ_MONTHS[m] : o.month === 'short' || o.month === 'narrow' ? SQ_MONTHS_SHORT[m] : p2(m + 1, o.month));
+  }
+  if (o.year) dm.push(String(d.getFullYear()));
+  const numeric = o.month === 'numeric' || o.month === '2-digit';
+  const wd = o.weekday ? (o.weekday === 'long' ? SQ_DAYS[d.getDay()] : SQ_DAYS_SHORT[d.getDay()]) : '';
+  const time = o.hour || o.minute ? new Intl.DateTimeFormat('en-GB', { hour: o.hour, minute: o.minute }).format(d) : '';
+  return [[wd, dm.join(numeric ? '.' : ' ')].filter(Boolean).join(', '), time].filter(Boolean).join(', ');
+}
+
 export function date(iso: string | Date, lang: Lang = 'me', opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' }) {
   const d = typeof iso === 'string' ? new Date(iso) : iso;
+  if (lang === 'sq' && !SQ_NATIVE && !Number.isNaN(d.getTime())) return sqDate(d, opts);
   try {
     return new Intl.DateTimeFormat(DATE_LOCALE[lang], opts).format(d);
   } catch {

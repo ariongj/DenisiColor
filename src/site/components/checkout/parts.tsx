@@ -1,3 +1,4 @@
+import { variantImage } from '@/lib/pricing';
 import { Fragment, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
@@ -440,7 +441,7 @@ export function CompactLine({ line }: { line: PricedLine }) {
     <div className="flex gap-3.5 py-3.5">
       <div className="relative shrink-0">
         <div className="h-16 w-16 overflow-hidden rounded-xl bg-sand ring-1 ring-line">
-          <Img src={p.images[0]} small alt="" className="h-full w-full object-cover" />
+          <Img src={variantImage(p, line.item.options)} small alt="" className="h-full w-full object-cover" />
         </div>
         <span className="absolute -right-2 -top-2 grid h-[22px] min-w-[22px] place-items-center rounded-full bg-ink px-1.5 text-[11px] font-bold tabular-nums text-paper ring-2 ring-white">{line.item.qty}</span>
       </div>

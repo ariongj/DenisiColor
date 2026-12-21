@@ -114,7 +114,7 @@ function Root() {
   const brand = useDb((s) => s.settings.brandColor);
   const { pathname } = useLocation();
   const admin = pathname === '/admin' || pathname.startsWith('/admin/');
-  // Neutral CMS theme under /admin (PDF p.07); the storefront (and the builder's preview iframe) keeps the Denisi navy.
+  // Neutral CMS theme under /admin (PDF p.07); the storefront (and the builder's preview iframe) keeps the Default.
   useLayoutEffect(() => setAdminTheme(admin), [admin]);
   useEffect(() => applyBrand(brand), [brand]);
   useEffect(() => startCrossTabSync(), []);
@@ -133,8 +133,8 @@ function Root() {
       const lang = document.documentElement.hasAttribute('data-admin') ? ui.adminLang : ui.lang;
       toast.error(STORAGE_FULL[lang].full);
     };
-    window.addEventListener('selca:storage-full', fn);
-    return () => window.removeEventListener('selca:storage-full', fn);
+    window.addEventListener('koncept:storage-full', fn);
+    return () => window.removeEventListener('koncept:storage-full', fn);
   }, []);
   return (
     <>
@@ -142,7 +142,8 @@ function Root() {
       <Suspense fallback={<Loader />}>
         <Outlet />
       </Suspense>
-      <Toaster position="bottom-right" richColors closeButton toastOptions={{ className: 'font-sans' }} />
+      {/* top on the storefront: the drawers keep their buttons at the bottom */}
+      <Toaster position={admin ? 'bottom-right' : 'top-center'} offset={admin ? undefined : 84} richColors closeButton toastOptions={{ className: 'font-sans' }} />
     </>
   );
 }
@@ -237,7 +238,7 @@ const router = createBrowserRouter([
           { path: 'placanje', element: <Checkout /> },
           { path: 'narudzba/:id', element: <OrderSuccess /> },
           { path: 'usluge', element: <Services /> },
-          // Denisi Color has no project gallery — old links land on the About page
+          // The shop has no project gallery — old links land on the About page
           { path: 'projekti', element: <Navigate to="/o-nama" replace /> },
           { path: 'o-nama', element: <About /> },
           { path: 'kontakt', element: <Contact /> },

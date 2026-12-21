@@ -1,3 +1,4 @@
+import { BRAND } from '@/brand';
 import { Globe, Link2, RotateCcw } from 'lucide-react';
 import { Card } from '@/admin/components/kit';
 import { Checkbox, Textarea } from '@/components/ui/Field';
@@ -40,7 +41,7 @@ export function SeoCard({
   const lang = useLang('admin');
   const adminEmail = useDb((s) => s.settings.adminEmail);
   const company = useDb((s) => s.settings.companyName);
-  const domain = adminEmail.split('@')[1] || 'denisicolor.com';
+  const domain = adminEmail.split('@')[1] || BRAND.domain;
   const seo = draft.seo ?? {};
   // Mirrors the storefront <title>: "{name} — {company}" (see usePageTitle), in the panel language.
   const autoTitle = `${draft.name[lang]?.trim() || draft.name.me.trim() || t('f_title')} — ${company}`;

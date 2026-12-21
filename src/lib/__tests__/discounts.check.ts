@@ -166,15 +166,15 @@ const bxgy = D({
 /* ------------------------------------------------------------------ */
 section('Threshold exactly at the boundary (order minimum €100 after product discounts)');
 {
-  const code = D({ id: 'S10', method: 'code', code: 'DENISI10', kind: 'order', valueType: 'percent', value: 10, minimum: { type: 'amount', value: 100 } });
-  const at = applyDiscounts({ now: NOW, lines: [{ id: 'l', productId: 'P', qty: 1, unitPrice: 100 }], codes: ['denisi10'], discounts: [code] });
+  const code = D({ id: 'S10', method: 'code', code: 'OFERTA10', kind: 'order', valueType: 'percent', value: 10, minimum: { type: 'amount', value: 100 } });
+  const at = applyDiscounts({ now: NOW, lines: [{ id: 'l', productId: 'P', qty: 1, unitPrice: 100 }], codes: ['oferta10'], discounts: [code] });
   check('€100.00 → applies (−€10)', eq(at.orderDiscount, 10), at.rejected);
-  const below = applyDiscounts({ now: NOW, lines: [{ id: 'l', productId: 'P', qty: 1, unitPrice: 99.99 }], codes: ['DENISI10'], discounts: [code] });
+  const below = applyDiscounts({ now: NOW, lines: [{ id: 'l', productId: 'P', qty: 1, unitPrice: 99.99 }], codes: ['OFERTA10'], discounts: [code] });
   check('€99.99 → minimum, €0.01 missing', below.rejected[0]?.reason === 'minimum' && eq(below.rejected[0].missing ?? 0, 0.01), below.rejected);
   const afterProduct = applyDiscounts({
     now: NOW,
     lines: [{ id: 'l', productId: 'P', qty: 1, unitPrice: 110 }],
-    codes: ['DENISI10'],
+    codes: ['OFERTA10'],
     discounts: [code, D({ id: 'auto15', kind: 'products', valueType: 'percent', value: 15 })],
   });
   check('€110 − 15% product discount = €93.50 → order code below minimum (€6.50 missing)', afterProduct.rejected.find((x) => x.id === 'S10')?.reason === 'minimum' && eq(afterProduct.rejected[0].missing ?? 0, 6.5), afterProduct.rejected);
@@ -303,7 +303,7 @@ section('Rejection reasons');
   check('audience', reasons.VIP === 'audience');
   check('duplicate code entered twice is ignored', r.rejected.filter((x) => x.code === 'DRAFT').length === 1);
   check('nothing applied, total unchanged', r.applied.length === 0 && eq(r.total, 100));
-  check('normalizeCode(" denisi 10 ") = "DENISI10"', normalizeCode(' denisi 10 ') === 'DENISI10');
+  check('normalizeCode(" oferta 10 ") = "OFERTA10"', normalizeCode(' oferta 10 ') === 'OFERTA10');
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

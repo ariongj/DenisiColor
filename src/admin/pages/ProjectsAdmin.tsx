@@ -538,7 +538,7 @@ function ProjectModal({
                 label={t('fLocation')}
                 required
                 value={d.location}
-                list="denisi-cities"
+                list="koncept-cities"
                 placeholder={t('fLocationPh')}
                 leading={<MapPin className="h-4 w-4" />}
                 onChange={(e) => patch({ location: e.target.value })}
@@ -555,7 +555,7 @@ function ProjectModal({
                 onChange={(e) => patch({ year: Number(e.target.value) })}
                 error={showErrors ? errors.year : undefined}
               />
-              <datalist id="denisi-cities">
+              <datalist id="koncept-cities">
                 {cityList.map((c) => (
                   <option key={c} value={c} />
                 ))}

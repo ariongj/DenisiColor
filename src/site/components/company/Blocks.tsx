@@ -17,7 +17,7 @@ import { pad2, telHref, useMeasureHref, type SectionData } from './data';
 export const C = defineDict({
   me: {
     step: 'Korak',
-    inNumbers: 'Denisi Color u brojkama',
+    inNumbers: '{shop} u brojkama',
     bookFree: 'Zatražite ponudu',
     ctaEyebrow: 'Sledeći korak',
     ctaTitle: 'Recite nam šta vam *treba*.',
@@ -25,7 +25,7 @@ export const C = defineDict({
   },
   sq: {
     step: 'Hapi',
-    inNumbers: 'Denisi Color në shifra',
+    inNumbers: '{shop} në shifra',
     bookFree: 'Kërko ofertë',
     ctaEyebrow: 'Hapi i radhës',
     ctaTitle: 'Na tregoni çfarë ju *duhet*.',
@@ -33,7 +33,7 @@ export const C = defineDict({
   },
   en: {
     step: 'Step',
-    inNumbers: 'Denisi Color in numbers',
+    inNumbers: '{shop} in numbers',
     bookFree: 'Request an offer',
     ctaEyebrow: 'Next step',
     ctaTitle: 'Tell us what you *need*.',

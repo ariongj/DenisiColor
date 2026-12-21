@@ -298,7 +298,7 @@ export default function Customers() {
   };
 
   const doExport = () => {
-    download(`denisi-klijenti-${new Date().toISOString().slice(0, 10)}.csv`, exportCsv(filtered), 'text/csv;charset=utf-8');
+    download(`koncept-klijenti-${new Date().toISOString().slice(0, 10)}.csv`, exportCsv(filtered), 'text/csv;charset=utf-8');
     toast.success(t('exported', { n: filtered.length }), { description: t('exportedText') });
   };
 

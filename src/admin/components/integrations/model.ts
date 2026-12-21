@@ -1,6 +1,7 @@
 // Integrime — view model on top of settings.integrations (PDF p.40: scopes, status, history, secret rotation).
 // The catalogue of kinds/providers/scopes lives in analytics/integrations.ts (shared with the Analytics screen).
 // Everything is SIMULATED: no request ever leaves the browser and no secret is stored.
+import { BRAND } from '@/brand';
 import type { Integration, IntegrationKind, L10n, Order } from '@/lib/types';
 import type { MarkState } from '@/admin/components/analytics/ui';
 import { DEFAULT_PROVIDER, KINDS, KIND_META, demoLog, type IntegrationX } from '@/admin/components/analytics/integrations';
@@ -87,7 +88,7 @@ export const WEBHOOK_EVENTS: Record<IntegrationKind, string[]> = {
   erp: ['stock.updated', 'invoice.posted'],
 };
 
-export const webhookUrl = (kind: IntegrationKind) => `https://denisicolor.com/api/webhooks/${kind}`;
+export const webhookUrl = (kind: IntegrationKind) => `https://${BRAND.domain}/api/webhooks/${kind}`;
 
 const T = (me: string, sq: string, en: string): L10n => ({ me, sq, en });
 

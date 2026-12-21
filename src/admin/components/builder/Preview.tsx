@@ -1,3 +1,4 @@
+import { BRAND } from '@/brand';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ExternalLink, Info, Lock, Monitor, RotateCw, Smartphone, Tablet } from 'lucide-react';
 import type { Lang } from '@/lib/types';
@@ -55,7 +56,7 @@ export function Preview({
   const t = useDict(B, 'admin');
   const siteLang = useUi((s) => s.lang);
   const setSiteLang = useUi((s) => s.setLang);
-  const domain = useDb((s) => s.settings.adminEmail.split('@')[1] || 'denisicolor.com');
+  const domain = useDb((s) => s.settings.adminEmail.split('@')[1] || BRAND.domain);
   const stageRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
@@ -112,7 +113,7 @@ export function Preview({
         return;
       }
       if (doc.querySelector(`[data-section="${CSS.escape(focus.id)}"]`)) {
-        win.postMessage({ type: 'selca:scrollTo', id: focus.id }, window.location.origin);
+        win.postMessage({ type: 'koncept:scrollTo', id: focus.id }, window.location.origin);
       } else if (tries++ < 25) {
         timer = window.setTimeout(tick, 120);
       }
@@ -125,9 +126,9 @@ export function Preview({
     // Hide the storefront's floating "demo → CMS" badge inside the preview only.
     try {
       const doc = frameRef.current?.contentDocument;
-      if (doc && !doc.getElementById('denisi-builder-preview')) {
+      if (doc && !doc.getElementById('koncept-builder-preview')) {
         const st = doc.createElement('style');
-        st.id = 'denisi-builder-preview';
+        st.id = 'koncept-builder-preview';
         st.textContent = 'a.fixed[href$="/admin"]{display:none!important}';
         doc.head.appendChild(st);
       }

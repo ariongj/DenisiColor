@@ -3,6 +3,7 @@
 //
 // The public-site theme lives on `settings.theme` (not in the shared Settings type yet — see readTheme / themePatch).
 // The brand colour stays on `settings.brandColor` and the SEO texts on `settings.seo`.
+import { BRAND } from '@/brand';
 import type { CSSProperties } from 'react';
 import type { L10n, Settings } from '@/lib/types';
 import { brandVars, DEFAULT_BRAND, isHex } from '@/lib/color';
@@ -26,12 +27,12 @@ export interface StoreTheme {
   domain: { name: string; checkedAt?: string };
 }
 
-export const DEFAULT_THEME = (phone = '+383 45 648 117'): StoreTheme => ({
+export const DEFAULT_THEME = (phone = BRAND.phone): StoreTheme => ({
   logo: 'full',
   logoSize: 44,
   font: 'classic',
   density: 'comfortable',
-  shareImage: '/images/hero/navy.webp',
+  shareImage: '/images/hero/dark.webp',
   maintenance: {
     on: false,
     message: {
@@ -41,7 +42,7 @@ export const DEFAULT_THEME = (phone = '+383 45 648 117'): StoreTheme => ({
     },
   },
   slideshow: { layout: 'full', autoplay: true, interval: 7, controls: true },
-  domain: { name: 'denisicolor.com' },
+  domain: { name: BRAND.domain },
 });
 
 type WithTheme = Settings & { theme?: Partial<StoreTheme> };
@@ -67,10 +68,10 @@ export function themePatch(theme: StoreTheme): Partial<Settings> {
 /* ------------------------------------------------------------------ */
 /* Brand colour                                                        */
 /* ------------------------------------------------------------------ */
-export type PresetKey = 'preset_denisi' | 'preset_midnight' | 'preset_petrol' | 'preset_graphite' | 'preset_forest' | 'preset_amber';
-/** Denisi navy first (logo + social ads), then calm alternatives that keep white button text readable. */
+export type PresetKey = 'preset_default' | 'preset_midnight' | 'preset_petrol' | 'preset_graphite' | 'preset_forest' | 'preset_amber';
+/** Default first, then calm alternatives that keep white button text readable. */
 export const BRAND_PRESETS: { hex: string; key: PresetKey }[] = [
-  { hex: DEFAULT_BRAND, key: 'preset_denisi' },
+  { hex: DEFAULT_BRAND, key: 'preset_default' },
   { hex: '#17263d', key: 'preset_midnight' },
   { hex: '#1f5a63', key: 'preset_petrol' },
   { hex: '#2f3640', key: 'preset_graphite' },
@@ -94,7 +95,7 @@ export function whiteContrast(hex: string) {
 /* ------------------------------------------------------------------ */
 /* Storefront preview inside the neutral CMS                           */
 /* ------------------------------------------------------------------ */
-/** The storefront tokens (src/index.css, cool Denisi greys) — the admin remaps them to neutral greys, a preview restores them locally. */
+/** The storefront tokens (src/index.css, cool the shop greys) — the admin remaps them to neutral greys, a preview restores them locally. */
 const WARM_TOKENS: Record<string, string> = {
   '--color-ink': '#121a24',
   '--color-ink-soft': '#2e3a48',

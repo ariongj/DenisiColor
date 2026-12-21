@@ -1,3 +1,4 @@
+import { TokenHint } from '@/admin/components/TokenHint';
 import { useId, useState, type ReactNode } from 'react';
 import { Copy } from 'lucide-react';
 import type { L10n, Lang } from '@/lib/types';
@@ -89,6 +90,7 @@ export function L10nInput({
         <input id={id} value={v[lang] ?? ''} placeholder={placeholder} onChange={(e) => set(e.target.value)} className={cn(ctl, 'h-10')} />
       )}
       {hint && <Hint>{hint}</Hint>}
+      <TokenHint text={v[lang] ?? ''} />
     </div>
   );
 }

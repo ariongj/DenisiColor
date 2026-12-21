@@ -1,5 +1,6 @@
 // Koleksionet — editor (PDF p.14): manual (editorial pick + order) or smart (rules with ALL/ANY, live preview).
 // Draft/archived products never show publicly, even when they match. SaveBar + Ctrl/⌘+S, leave guard.
+import { BRAND } from '@/brand';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useBlocker, useNavigate, useParams } from 'react-router';
 import { toast } from 'sonner';
@@ -119,7 +120,7 @@ function Editor({ source }: { source?: Collection }) {
   const usage = useMemo(() => (source ? collectionUsage(source, { discounts, offers, menus }) : { discounts: [], offers: [], menus: [] }), [source, discounts, offers, menus]);
   // smart → manual: offer to keep today's active matches as the hand-picked list
   const smartMatches = useMemo(() => (form.rules.length ? collectionProducts({ ...form, kind: 'smart' }, products, { publicOnly: true }).map((p) => p.id) : []), [form, products]);
-  const domain = adminEmail.split('@')[1] || 'denisicolor.com';
+  const domain = adminEmail.split('@')[1] || BRAND.domain;
 
   type Errors = Partial<Record<'title' | 'slug' | 'rules', string>>;
   const validate = (f: Collection): Errors => {

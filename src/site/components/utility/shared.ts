@@ -2,9 +2,9 @@ import type { Lang } from '@/lib/types';
 
 /** Popular searches per storefront language — every term returns results in the seeded catalogue. */
 export const POPULAR_SEARCHES: Record<Lang, string[]> = {
-  me: ['jakna', 'Bosch', 'LED traka', 'plafonjera', 'Kapriol', 'aparat za gašenje', 'peć na drva', 'trimer'],
-  sq: ['jakne', 'Bosch', 'LED shirit', 'ndriçues tavani', 'Kapriol', 'bombol zjarri', 'kamina', 'trimer'],
-  en: ['jacket', 'Bosch', 'LED strip', 'ceiling light', 'Kapriol', 'extinguisher', 'stove', 'trimmer'],
+  me: ['jakna', 'Torvo', 'LED traka', 'plafonjera', 'Ferrano', 'aparat za gašenje', 'peć na drva', 'trimer'],
+  sq: ['jakne', 'Torvo', 'LED shirit', 'ndriçues tavani', 'Ferrano', 'bombol zjarri', 'kamina', 'trimer'],
+  en: ['jacket', 'Torvo', 'LED strip', 'ceiling light', 'Ferrano', 'extinguisher', 'stove', 'trimmer'],
 };
 
 /**

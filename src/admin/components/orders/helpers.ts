@@ -71,7 +71,7 @@ export function rejectText(r: RejectedDiscount, t: Dict, lang: Lang, nameOf: (id
 
 /**
  * The happy-path flow an order moves through (cancelled sits outside it).
- * Denisi Color sells and delivers but does not install, so the legacy `installation` status
+ * The shop sells and delivers but does not install, so the legacy `installation` status
  * is left out of every picker, filter and stepper; an old order still carrying it counts as `shipped`.
  */
 export const ORDER_FLOW: OrderStatus[] = ['new', 'confirmed', 'processing', 'shipped', 'completed'];

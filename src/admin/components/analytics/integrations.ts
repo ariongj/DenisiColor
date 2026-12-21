@@ -1,6 +1,7 @@
 // Integrations catalogue (PDF p.06 "Integrime: pagesa, korrier, email, ERP, analitikë", p.40 "Integrime dhe webhook
 // endpoints me scopes, status, histori dhe rotacion secrets", p.51 "Pagesa, korrieri, fiskalizimi/kontabiliteti").
 // Everything here is a DEMO description: nothing connects to a real service.
+import { BRAND } from '@/brand';
 import type { ComponentType } from 'react';
 import { ChartColumn, CreditCard, Database, Mail, Receipt, Truck } from 'lucide-react';
 import type { Integration, IntegrationKind, L10n, Order } from '@/lib/types';
@@ -66,7 +67,7 @@ export const KIND_META: Record<IntegrationKind, KindMeta> = {
     title: T('Transakcijski e-mail', 'E-mail transaksionalë', 'Transactional e-mail'),
     desc: T('Potvrde narudžbi, plaćanja, dostave, povrata, kontakata i termina — sa logom slanja i ponovnim pokušajem.', 'Konfirmime porosie, pagese, dërgese, kthimi, kontakti dhe termini — me log dërgimi dhe riprovim.', 'Order, payment, shipping, return, contact and booking confirmations — with a send log and retries.'),
     providers: [
-      { id: 'smtp', name: 'SMTP (info@denisicolor.com)', note: T('Postojeći server pošte', 'Serveri ekzistues i postës', 'Existing mail server') },
+      { id: 'smtp', name: `SMTP (${BRAND.email})`, note: T('Postojeći server pošte', 'Serveri ekzistues i postës', 'Existing mail server') },
       { id: 'postmark', name: 'Postmark', note: T('Servis za transakcijsku poštu', 'Shërbim për e-mail transaksionalë', 'Transactional e-mail service') },
       { id: 'ses', name: 'Amazon SES', note: T('Veliki obim slanja', 'Vëllim i madh dërgimi', 'High sending volume') },
     ],

@@ -9,11 +9,11 @@ import {
 } from './cms';
 
 /** Bump to force every browser to reload fresh demo data. */
-export const DB_VERSION = 7;
+export const DB_VERSION = 1;
 
 /** Bundled graphics exposed in the CMS media library (product photos are added from the catalogue). */
 const IMAGE_PATHS = [
-  'hero/navy', 'hero/light',
+  'hero/dark', 'hero/light',
   'misc/ngjyra', 'misc/koleksioni',
   'cat/veshje-pune', 'cat/vegla', 'cat/kopshti', 'cat/ndricim', 'cat/led', 'cat/ngrohje', 'cat/kunder-zjarrit',
 ];

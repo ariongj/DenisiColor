@@ -1,5 +1,5 @@
 // Colour studio data: the curated fan-deck, ready-made schemes and a few colour helpers.
-// The "DC-xxx" codes are ILLUSTRATIVE demo codes for this visualiser — they are not manufacturer
+// The "K-xxx" codes are ILLUSTRATIVE demo codes for this visualiser — they are not manufacturer
 // codes and do not stand for products in stock. The shop confirms real shades, products and prices.
 import type { L10n, Lang } from '@/lib/types';
 
@@ -72,7 +72,7 @@ const ROWS: Record<FamilyId, Row[]> = {
     ['405', '#6E8CA3', 'Det i qetë', 'Calm sea', 'Mirno more'],
     ['406', '#4D6E8A', 'Blu çeliku', 'Steel blue', 'Čelično plava'],
     ['407', '#2F4E6E', 'Blu e thellë', 'Deep blue', 'Duboko plava'],
-    ['408', '#264A78', 'Blu Denisi', 'Denisi navy', 'Denisi teget'],
+    ['408', '#264A78', 'Standarde', 'Default', 'Podrazumevana'],
     ['409', '#1C2B3E', 'Blu e natës', 'Midnight blue', 'Ponoćno plava'],
   ],
   green: [
@@ -93,7 +93,7 @@ const ROWS: Record<FamilyId, Row[]> = {
     ['604', '#E8C468', 'Mjaltë', 'Honey', 'Med'],
     ['605', '#DDB04F', 'Okër e artë', 'Golden ochre', 'Zlatni oker'],
     ['606', '#C99A3E', 'Okër', 'Ochre', 'Oker'],
-    ['607', '#F5B100', 'Verdhë Denisi', 'Denisi amber', 'Denisi ćilibar'],
+    ['607', '#F5B100', 'Verdhë kantieri', 'Site amber', 'Gradilišni ćilibar'],
     ['608', '#B5832F', 'Mustardë', 'Mustard', 'Senf'],
   ],
   red: [
@@ -121,7 +121,7 @@ const ROWS: Record<FamilyId, Row[]> = {
 };
 
 export const SWATCHES: Swatch[] = (Object.keys(ROWS) as FamilyId[]).flatMap((family) =>
-  ROWS[family].map(([code, hex, sq, en, me]) => ({ code: `DC-${code}`, hex, name: { sq, en, me }, family })),
+  ROWS[family].map(([code, hex, sq, en, me]) => ({ code: `K-${code}`, hex, name: { sq, en, me }, family })),
 );
 
 const BY_CODE = new Map(SWATCHES.map((s) => [s.code, s]));
@@ -178,32 +178,32 @@ export const SCHEMES: Scheme[] = [
     id: 'classic',
     name: { sq: 'Klasike', en: 'Classic', me: 'Klasična' },
     paints: {
-      facade: { walls: p('DC-103'), accent: p('DC-204'), plinth: p('DC-209'), trim: p('DC-101') },
-      interior: { walls: p('DC-104'), accent: p('DC-204'), ceiling: p('DC-101') },
+      facade: { walls: p('K-103'), accent: p('K-204'), plinth: p('K-209'), trim: p('K-101') },
+      interior: { walls: p('K-104'), accent: p('K-204'), ceiling: p('K-101') },
     },
   },
   {
     id: 'modern',
     name: { sq: 'Moderne gri', en: 'Modern grey', me: 'Moderna siva' },
     paints: {
-      facade: { walls: p('DC-302'), accent: p('DC-309'), plinth: p('DC-310'), trim: p('DC-101') },
-      interior: { walls: p('DC-301'), accent: p('DC-308'), ceiling: p('DC-101') },
+      facade: { walls: p('K-302'), accent: p('K-309'), plinth: p('K-310'), trim: p('K-101') },
+      interior: { walls: p('K-301'), accent: p('K-308'), ceiling: p('K-101') },
     },
   },
   {
     id: 'med',
     name: { sq: 'Mesdhetare', en: 'Mediterranean', me: 'Mediteranska' },
     paints: {
-      facade: { walls: p('DC-102'), accent: p('DC-405'), plinth: p('DC-705'), trim: p('DC-401') },
-      interior: { walls: p('DC-102'), accent: p('DC-405'), ceiling: p('DC-101') },
+      facade: { walls: p('K-102'), accent: p('K-405'), plinth: p('K-705'), trim: p('K-401') },
+      interior: { walls: p('K-102'), accent: p('K-405'), ceiling: p('K-101') },
     },
   },
   {
     id: 'natural',
     name: { sq: 'Natyrale', en: 'Natural', me: 'Prirodna' },
     paints: {
-      facade: { walls: p('DC-201'), accent: p('DC-504'), plinth: p('DC-210'), trim: p('DC-103') },
-      interior: { walls: p('DC-207'), accent: p('DC-505'), ceiling: p('DC-102') },
+      facade: { walls: p('K-201'), accent: p('K-504'), plinth: p('K-210'), trim: p('K-103') },
+      interior: { walls: p('K-207'), accent: p('K-505'), ceiling: p('K-102') },
     },
   },
 ];

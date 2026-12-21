@@ -1,4 +1,5 @@
 // Step 1 — "Përgatit" (PDF p.29): name, period, participating products, commercial rule, audience/markets.
+import { BRAND } from '@/brand';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { ArrowUpRight, BadgePercent, CalendarClock, Check, FileText, Layers, Link2, Plus, Search, Tag, X } from 'lucide-react';
@@ -84,7 +85,7 @@ export function PrepareStep({ draft, set, mode, setMode, data, isNew, slugTaken 
                 className="pl-[62px]"
               />
             </div>
-            {slugTaken ? <Help tone="error">{t('f_slugTaken')}</Help> : <Help>{t('f_slugHint', { url: `denisicolor.com/oferta/${draft.slug || '…'}` })}</Help>}
+            {slugTaken ? <Help tone="error">{t('f_slugTaken')}</Help> : <Help>{t('f_slugHint', { url: `${BRAND.domain}/oferta/${draft.slug || '…'}` })}</Help>}
           </div>
           <div>
             <FieldLabel htmlFor="of-owner">{t('f_owner')}</FieldLabel>

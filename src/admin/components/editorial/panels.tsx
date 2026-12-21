@@ -4,7 +4,7 @@ import { useId, type ReactNode } from 'react';
 import { CalendarClock, CircleCheck, CircleDashed, EyeOff, Lock } from 'lucide-react';
 import { Card } from '@/admin/components/kit';
 import { L10nInput } from '@/admin/components/L10nInput';
-import { useDict, useLang } from '@/i18n';
+import { interpolate, useDict, useLang } from '@/i18n';
 import type { L10n } from '@/lib/types';
 import { date } from '@/lib/format';
 import { cn } from '@/lib/utils';
@@ -156,7 +156,7 @@ export function SeoCard({
   const description = s.description[lang]?.trim() || s.description.me.trim() || fallbackDescription;
   return (
     <Card title={t('seo')} description={`${t('seoHint')} ${t('seoFallback')}`} bodyClassName="space-y-5">
-      <SearchPreview domain={domain} path={path} title={`${title} | Denisi Color`} description={description} />
+      <SearchPreview domain={domain} path={path} title={`${title} | ${interpolate('{shop}')}`} description={description} />
       <fieldset disabled={readOnly} className="space-y-5">
         <L10nInput label={t('seoTitle')} value={s.title} onChange={(title) => onChange({ ...s, title })} placeholder={fallbackTitle} hint={<CountHint value={s.title} limit={60} />} />
         <L10nInput label={t('seoDesc')} value={s.description} onChange={(description) => onChange({ ...s, description })} multiline rows={3} placeholder={fallbackDescription} hint={<CountHint value={s.description} limit={160} />} />
@@ -211,7 +211,7 @@ export function OrganizationCard<T extends string>({
           <TextField label={t('author')} value={author} list={listId} onChange={(e) => onAuthor(e.target.value)} />
           <datalist id={listId}>
             {authors.map((a) => (
-              <option key={a} value={a} />
+              <option key={a} value={interpolate(a)} />
             ))}
           </datalist>
         </div>

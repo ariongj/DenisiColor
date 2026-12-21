@@ -1,9 +1,10 @@
 // CMS v2 demo data — collections, discounts, offers, placements, staff, appointments, segments,
 // inventory, purchasing, drafts, returns, quotes, menus, content models and the audit log.
 // Everything is relative to `now` so the demo always looks current, and coherent with the
-// Denisi Color catalogue (workwear, Bosch tools, LED lighting, stoves, fire extinguishers) in Shtime, Kosovo.
+// The shop catalogue (workwear, tools, LED lighting, stoves, fire extinguishers).
 // People, companies, orders and quotes are fictional; prices on request-a-price products appear only
 // inside internal records (B2B quotes, purchase costs), never on the storefront.
+import { BRAND } from '@/brand';
 import type {
   AuditEntry, Booking, Collection, ContentModel, Discount, DraftOrder, HomeSection, HomeVersion, Inquiry, InventoryMovement, L10n,
   Menu, Offer, Order, Placement, Product, Project, PurchaseOrder, Quote, ReturnRequest, Segment, Service, Staff,
@@ -33,38 +34,38 @@ const COST_FACTOR: Record<string, number> = {
 };
 
 /**
- * Internal reference price (EUR incl. VAT) for request-a-price products — what the demo B2B quotes are
- * built from. Never shown on the storefront, which keeps "Kërko çmimin".
+ * Reference price (EUR incl. VAT) the demo B2B quotes are built from. For request-a-price products it is
+ * internal only — the storefront keeps "Kërko çmimin".
  */
 const QUOTE_REF: Record<string, number> = {
-  'p-disk-bosch-sandwich': 92,
-  'p-karroce-parkside': 39,
-  'p-bosch-isio': 69,
-  'p-bosch-art23': 59,
-  'p-ndricues-senzor-18w': 8.9,
-  'p-ndricues-tavani-36w': 11.5,
-  'p-ndricues-muri-24w': 13.9,
+  'p-disk-sandwich': 92,
+  'p-karroce-dore': 44.9,
+  'p-prerese-shkurre': 64.9,
+  'p-trimer-kopshti': 54.9,
+  'p-ndricues-senzor-18w': 12.9,
+  'p-ndricues-tavani-36w': 18.9,
+  'p-ndricues-muri-24w': 16.9,
   'p-ndricues-rrugor-50w': 29,
-  'p-ndricues-novaled-50w': 39,
+  'p-ndricues-rrugor-pro': 39,
   'p-led-shirit': 9.5,
-  'p-profil-alumini-led': 4.8,
+  'p-profil-alumini-led': 6.9,
   'p-kamina-dru': 255,
-  'p-bombol-abc': 24,
+  'p-bombol-abc': 19,
 };
 
 const EXTRAS: Record<string, { tags: string[]; vendor?: string; incoming?: number; unavailable?: number; channels?: ('online' | 'pos')[] }> = {
   'p-jakne-softshell': { tags: ['veshje-pune', 'softshell', 'dimer', 'e-re'], vendor: 'WorkWear Balkan', incoming: 40 },
-  'p-duks-kapriol': { tags: ['veshje-pune', 'kapriol', 'premium'], incoming: 20 },
+  'p-duks-pro': { tags: ['veshje-pune', 'ferrano', 'premium'], incoming: 20 },
   'p-duks-pune': { tags: ['veshje-pune', 'me-e-shitura', 'ekipe'], vendor: 'WorkWear Balkan', incoming: 60 },
-  'p-disk-bosch-sandwich': { tags: ['bosch', 'disk', 'panel-sandwich', 'kantier'] },
-  'p-karroce-parkside': { tags: ['parkside', 'transport', 'depo'] },
-  'p-bosch-isio': { tags: ['bosch', 'kopsht', 'me-bateri'] },
-  'p-bosch-art23': { tags: ['bosch', 'kopsht', 'trimer'] },
+  'p-disk-sandwich': { tags: ['torvo', 'disk', 'panel-sandwich', 'kantier'] },
+  'p-karroce-dore': { tags: ['karro', 'transport', 'depo'] },
+  'p-prerese-shkurre': { tags: ['torvo', 'kopsht', 'me-bateri'] },
+  'p-trimer-kopshti': { tags: ['torvo', 'kopsht', 'trimer'] },
   'p-ndricues-senzor-18w': { tags: ['led', 'tavan', 'sensor', 'shkallë'], vendor: 'Elektro Import' },
   'p-ndricues-tavani-36w': { tags: ['led', 'tavan', 'banesë'], vendor: 'Elektro Import', incoming: 20 },
   'p-ndricues-muri-24w': { tags: ['led', 'mur', 'ip54', 'jashtë'], vendor: 'Elektro Import' },
   'p-ndricues-rrugor-50w': { tags: ['led', 'rrugor', 'ip65', 'oborr'], vendor: 'Elektro Import' },
-  'p-ndricues-novaled-50w': { tags: ['led', 'rrugor', 'novaled', 'ip65'] },
+  'p-ndricues-rrugor-pro': { tags: ['led', 'rrugor', 'luvara', 'ip65'] },
   'p-led-shirit': { tags: ['led', 'shirit', 'kuzhinë', 'rgb'], vendor: 'Elektro Import' },
   'p-profil-alumini-led': { tags: ['led', 'profil', 'alumin'], vendor: 'Elektro Import' },
   'p-kamina-dru': { tags: ['ngrohje', 'dru', 'dimer'], vendor: 'Termo Import' },
@@ -101,7 +102,7 @@ export function enrichProducts(products: Product[]): Product[] {
 }
 
 /**
- * Discontinued product to archive in the seed. Every Denisi product is a current line from the shop's
+ * Discontinued product to archive in the seed. Every the shop product is a current line from the shop's
  * own posts, so nothing is archived (the Archived filter shows its empty state).
  */
 export const ARCHIVED_PRODUCT: string | null = null;
@@ -116,9 +117,9 @@ export function buildCollections(now: Date): Collection[] {
       slug: 'veshje-pune',
       title: T('Radna odeća', 'Veshje pune', 'Workwear'),
       description: T(
-        'Softshell jakne, Kapriol i radni duksevi — od 3 komada popust od 10% se obračunava automatski u korpi.',
-        'Jakne softshell, duksa Kapriol dhe duksa pune — nga 3 copë zbritja 10% llogaritet automatikisht në shportë.',
-        'Softshell jackets, Kapriol tops and work sweatshirts — from 3 pieces the 10% discount is applied automatically in the cart.',
+        'Softshell jakne, Ferrano i radni duksevi — od 3 komada popust od 10% se obračunava automatski u korpi.',
+        'Jakne softshell, duksa Ferrano dhe duksa pune — nga 3 copë zbritja 10% llogaritet automatikisht në shportë.',
+        'Softshell jackets, Ferrano tops and work sweatshirts — from 3 pieces the 10% discount is applied automatically in the cart.',
       ),
       image: '/images/cat/veshje-pune.webp',
       kind: 'smart',
@@ -127,7 +128,7 @@ export function buildCollections(now: Date): Collection[] {
       rules: [{ field: 'category', op: 'eq', value: 'cat-veshje' }],
       sort: 'bestselling',
       published: true,
-      seo: { title: 'Veshje pune — Denisi Color, Shtime', description: 'Jakne softshell, duksa Kapriol dhe duksa pune. Dërgesë në të gjithë Kosovën.' },
+      seo: { title: 'Veshje pune — {shop}, {shopCity}', description: 'Jakne softshell, duksa Ferrano dhe duksa pune. Dërgesë në të gjithë Kosovën.' },
       createdAt: iso(now, -21),
     },
     {
@@ -152,19 +153,19 @@ export function buildCollections(now: Date): Collection[] {
       createdAt: iso(now, -60),
     },
     {
-      id: 'col-bosch',
-      slug: 'bosch',
-      title: T('Bosch', 'Bosch', 'Bosch'),
+      id: 'col-torvo',
+      slug: 'torvo',
+      title: T('Torvo', 'Torvo', 'Torvo'),
       description: T(
-        'Bosch alat i pribor za gradilište i baštu — pitajte za cenu i dostupnost.',
-        'Vegla dhe aksesorë Bosch për kantier dhe kopsht — pyetni për çmimin dhe disponueshmërinë.',
-        'Bosch tools and accessories for the site and the garden — ask for price and availability.',
+        'alat i pribor za gradilište i baštu — pitajte za cenu i dostupnost.',
+        'Vegla dhe aksesorë për kantier dhe kopsht — pyetni për çmimin dhe disponueshmërinë.',
+        'tools and accessories for the site and the garden — ask for price and availability.',
       ),
       image: '/images/cat/kopshti.webp',
       kind: 'smart',
       productIds: [],
       match: 'all',
-      rules: [{ field: 'vendor', op: 'eq', value: 'Bosch' }],
+      rules: [{ field: 'vendor', op: 'eq', value: 'Torvo' }],
       sort: 'manual',
       published: true,
       createdAt: iso(now, -45),
@@ -174,13 +175,13 @@ export function buildCollections(now: Date): Collection[] {
       slug: 'per-kantier',
       title: T('Za gradilište', 'Për kantier', 'For the building site'),
       description: T(
-        'Sve što ekipa traži na gradilištu: radna odeća, Bosch disk za sendvič panele, sklopiva kolica, rasveta i aparati za gašenje požara.',
-        'Gjithçka që ekipi kërkon në kantier: veshje pune, disk Bosch për panele sandwich, karrocë e palosshme, ndriçim dhe bombola zjarri.',
-        'Everything a crew needs on site: workwear, a Bosch sandwich-panel blade, a folding hand truck, lighting and fire extinguishers.',
+        'Sve što ekipa traži na gradilištu: radna odeća, Torvo disk za sendvič panele, sklopiva kolica, rasveta i aparati za gašenje požara.',
+        'Gjithçka që ekipi kërkon në kantier: veshje pune, disk Torvo për panele sandwich, karrocë e palosshme, ndriçim dhe bombola zjarri.',
+        'Everything a crew needs on site: workwear, a Torvo sandwich-panel blade, a folding hand truck, lighting and fire extinguishers.',
       ),
       image: '/images/cat/vegla.webp',
       kind: 'manual',
-      productIds: ['p-duks-pune', 'p-jakne-softshell', 'p-duks-kapriol', 'p-disk-bosch-sandwich', 'p-karroce-parkside', 'p-ndricues-rrugor-50w', 'p-bombol-abc'],
+      productIds: ['p-duks-pune', 'p-jakne-softshell', 'p-duks-pro', 'p-disk-sandwich', 'p-karroce-dore', 'p-ndricues-rrugor-50w', 'p-bombol-abc'],
       match: 'all',
       rules: [],
       sort: 'manual',
@@ -227,21 +228,21 @@ export function buildCollections(now: Date): Collection[] {
 }
 
 /* ================================================================== */
-/* Discounts — only on priced products (workwear) and shipping;       */
+/* Discounts — on priced products and shipping;                       */
 /* request-a-price products are negotiated in B2B quotes instead.      */
 /* ================================================================== */
 const ALL_LINES = { scope: 'all' as const, ids: [] };
 const NO_MIN = { type: 'none' as const, value: 0 };
 const EVERYONE = { type: 'all' as const };
 
-/** End of the autumn workwear offer — same moment as the homepage promo countdown. */
-export const autumnSaleEnd = (now: Date) => new Date(now.getTime() + 12 * DAY + 5 * 3600000).toISOString();
+/** End of the current crew-workwear offer — same moment as the homepage promo countdown. */
+export const crewOfferEnd = (now: Date) => new Date(now.getTime() + 12 * DAY + 5 * 3600000).toISOString();
 
 export function buildDiscounts(now: Date): Discount[] {
   return [
     {
       id: 'd-veshje10',
-      title: 'Vjeshtë — veshje pune −10% nga 3 copë (automatike)',
+      title: 'Ekipe — veshje pune −10% nga 3 copë (automatike)',
       publicTitle: T('Radna odeća −10% od 3 komada', 'Veshje pune −10% nga 3 copë', 'Workwear −10% from 3 pieces'),
       kind: 'products',
       method: 'auto',
@@ -252,11 +253,11 @@ export function buildDiscounts(now: Date): Discount[] {
       audience: EVERYONE,
       combines: { products: true, order: true, shipping: true },
       startsAt: iso(now, -21),
-      endsAt: autumnSaleEnd(now),
+      endsAt: crewOfferEnd(now),
       status: 'active',
       uses: 0,
       createdAt: iso(now, -22),
-      tags: ['vjeshte', 'veshje-pune'],
+      tags: ['ekipe', 'veshje-pune'],
     },
     {
       id: 'd-dostava50',
@@ -366,7 +367,7 @@ export function buildDiscounts(now: Date): Discount[] {
       minimum: NO_MIN,
       audience: EVERYONE,
       combines: { products: true, order: true, shipping: true },
-      startsAt: autumnSaleEnd(now),
+      startsAt: crewOfferEnd(now),
       endsAt: iso(now, 60),
       status: 'active',
       uses: 0,
@@ -486,14 +487,14 @@ export function buildOffers(now: Date, discounts: Discount[], orders: Order[]): 
       landing: {
         title: T('Opremite *ekipu* pre zime', 'Vishni *ekipën* para dimrit', 'Kit out your *crew* before winter'),
         text: T(
-          'Od 3 komada radne odeće — softshell jakne, Kapriol ili radni duksevi — popust od 10% vidite odmah u korpi, bez koda.',
-          'Nga 3 copë veshje pune — jakne softshell, duksa Kapriol ose duksa pune — zbritjen 10% e shihni menjëherë në shportë, pa kod.',
-          'From 3 pieces of workwear — softshell jackets, Kapriol tops or work sweatshirts — you see the 10% discount straight away in the cart, no code needed.',
+          'Od 3 komada radne odeće — softshell jakne, Ferrano ili radni duksevi — popust od 10% vidite odmah u korpi, bez koda.',
+          'Nga 3 copë veshje pune — jakne softshell, duksa Ferrano ose duksa pune — zbritjen 10% e shihni menjëherë në shportë, pa kod.',
+          'From 3 pieces of workwear — softshell jackets, Ferrano tops or work sweatshirts — you see the 10% discount straight away in the cart, no code needed.',
         ),
       },
       placements: ['banner', 'announcement', 'home-block'],
       owner: 'st-drita',
-      utm: 'utm_source=denisi&utm_medium=banner&utm_campaign=veshje-ekipe',
+      utm: 'utm_source=dyqani&utm_medium=banner&utm_campaign=veshje-ekipe',
       metrics: metrics('d-veshje10', 34, 210),
       createdAt: iso(now, -22),
     },
@@ -502,9 +503,9 @@ export function buildOffers(now: Date, discounts: Discount[], orders: Order[]): 
       slug: 'kontraktore-kantier',
       name: T('Za izvođače — KANTIER', 'Për kontraktorë — KANTIER', 'For contractors — KANTIER'),
       description: T(
-        'Kod KANTIER daje 8% na porudžbine od 150 € (posle popusta na proizvode). Za LED, Bosch i protivpožarnu opremu u količini šaljemo B2B ponudu.',
-        'Kodi KANTIER jep 8% për porosi nga 150 € (pas zbritjeve të produkteve). Për LED, Bosch dhe bombola zjarri në sasi dërgojmë ofertë B2B.',
-        'Code KANTIER gives 8% on orders from €150 (after product discounts). For LED, Bosch and fire-safety gear in quantity we send a B2B quote.',
+        'Kod KANTIER daje 8% na porudžbine od 150 € (posle popusta na proizvode). Za LED, Torvo i protivpožarnu opremu u količini šaljemo B2B ponudu.',
+        'Kodi KANTIER jep 8% për porosi nga 150 € (pas zbritjeve të produkteve). Për LED, Torvo dhe bombola zjarri në sasi dërgojmë ofertë B2B.',
+        'Code KANTIER gives 8% on orders from €150 (after product discounts). For LED, Torvo and fire-safety gear in quantity we send a B2B quote.',
       ),
       status: 'active',
       startsAt: d('d-kantier').startsAt,
@@ -516,14 +517,14 @@ export function buildOffers(now: Date, discounts: Discount[], orders: Order[]): 
       landing: {
         title: T('Za *izvođače* i ekipe', 'Për *kontraktorë* dhe ekipe', 'For *contractors* and crews'),
         text: T(
-          'Sa kodom KANTIER ostvarujete 8% na porudžbine od 150 €. Za rasvetu, Bosch alat i aparate za gašenje požara u većim količinama zatražite ponudu.',
-          'Me kodin KANTIER përfitoni 8% për porositë nga 150 €. Për ndriçim, vegla Bosch dhe bombola zjarri në sasi më të mëdha kërkoni ofertë.',
-          'With code KANTIER you get 8% on orders from €150. For lighting, Bosch tools and fire extinguishers in larger quantities, request a quote.',
+          'Sa kodom KANTIER ostvarujete 8% na porudžbine od 150 €. Za rasvetu, alat i aparate za gašenje požara u većim količinama zatražite ponudu.',
+          'Me kodin KANTIER përfitoni 8% për porositë nga 150 €. Për ndriçim, vegla dhe bombola zjarri në sasi më të mëdha kërkoni ofertë.',
+          'With code KANTIER you get 8% on orders from €150. For lighting, tools and fire extinguishers in larger quantities, request a quote.',
         ),
       },
       placements: ['banner'],
       owner: 'st-arta',
-      utm: 'utm_source=denisi&utm_medium=landing&utm_campaign=kantier',
+      utm: 'utm_source=dyqani&utm_medium=landing&utm_campaign=kantier',
       metrics: metrics('d-kantier', 28, 340),
       createdAt: iso(now, -150),
     },
@@ -552,7 +553,7 @@ export function buildOffers(now: Date, discounts: Discount[], orders: Order[]): 
       },
       placements: ['hero', 'home-block'],
       owner: 'st-ana',
-      utm: 'utm_source=denisi&utm_medium=hero&utm_campaign=banesa-e-re',
+      utm: 'utm_source=dyqani&utm_medium=hero&utm_campaign=banesa-e-re',
       metrics: { ...ZERO },
       createdAt: iso(now, -1),
     },
@@ -561,9 +562,9 @@ export function buildOffers(now: Date, discounts: Discount[], orders: Order[]): 
       slug: 'sezoni-i-dimrit',
       name: T('Zimska sezona', 'Sezoni i dimrit', 'Winter season'),
       description: T(
-        'Planirano: softshell jakna −15% od kraja jesenje akcije, uz peći na drva i aparate za gašenje požara (cena na upit). Slajd i traka se uključuju sami.',
-        'E planifikuar: jakne softshell −15% pas ofertës së vjeshtës, me kamina me dru dhe bombola zjarri (çmimi sipas kërkesës). Slide-i dhe shiriti aktivizohen vetë.',
-        'Scheduled: softshell jacket −15% after the autumn offer ends, alongside wood stoves and fire extinguishers (price on request). The slide and bar switch on by themselves.',
+        'Planirano: softshell jakna −15% od kraja ponude za ekipe, uz peći na drva i aparate za gašenje požara (cena na upit). Slajd i traka se uključuju sami.',
+        'E planifikuar: jakne softshell −15% pas ofertës për ekipe, me kamina me dru dhe bombola zjarri (çmimi sipas kërkesës). Slide-i dhe shiriti aktivizohen vetë.',
+        'Scheduled: softshell jacket −15% after the crew offer ends, alongside wood stoves and fire extinguishers (price on request). The slide and bar switch on by themselves.',
       ),
       status: 'active',
       startsAt: d('d-dimri15').startsAt,
@@ -583,7 +584,7 @@ export function buildOffers(now: Date, discounts: Discount[], orders: Order[]): 
       },
       placements: ['hero', 'announcement'],
       owner: 'st-drita',
-      utm: 'utm_source=denisi&utm_medium=hero&utm_campaign=dimri',
+      utm: 'utm_source=dyqani&utm_medium=hero&utm_campaign=dimri',
       metrics: { ...ZERO },
       createdAt: iso(now, -2),
     },
@@ -646,8 +647,8 @@ export function buildPlacements(home: HomeSection[]): Placement[] {
       ),
       cta: { label: T('Pogledajte kolekciju', 'Shikoni koleksionin', 'See the collection'), href: '/kolekcija/sezoni-i-dimrit' },
       secondary: { label: T('Zatražite ponudu', 'Kërkoni ofertë', 'Request a quote'), href: '/kontakt' },
-      image: '/images/hero/navy.webp',
-      alt: T('Teget pozadina sa dijagonalnim linijama', 'Sfond blu i errët me vija diagonale', 'Navy background with diagonal stripes'),
+      image: '/images/hero/dark.webp',
+      alt: T('Tamna pozadina sa dijagonalnim linijama', 'Sfond i errët me vija diagonale', 'Dark background with diagonal stripes'),
       overlay: 20,
       offerId: 'of-dimri',
       order: 4,
@@ -680,7 +681,7 @@ export function buildPlacements(home: HomeSection[]): Placement[] {
       kind: 'banner',
       position: 'catalog',
       name: 'Katalogu — veshje pune për ekipe',
-      eyebrow: T('Jesenja akcija', 'Oferta e vjeshtës', 'Autumn offer'),
+      eyebrow: T('Ponuda za ekipe', 'Ofertë për ekipe', 'Crew offer'),
       title: T('Radna odeća *−10%* od 3 komada', 'Veshje pune *−10%* nga 3 copë', 'Workwear *−10%* from 3 pieces'),
       subtitle: T('Popust se obračunava automatski u korpi — bez koda.', 'Zbritja llogaritet automatikisht në shportë — pa kod.', 'The discount is applied automatically in the cart — no code needed.'),
       cta: { label: T('Pogledajte radnu odeću', 'Shikoni veshjet e punës', 'Shop workwear'), href: '/proizvodi/veshje-pune' },
@@ -701,14 +702,14 @@ export function buildPlacements(home: HomeSection[]): Placement[] {
       subtitle: T('Za porudžbine od 150 € — za veće količine pošaljite upit.', 'Për porosi nga 150 € — për sasi më të mëdha na shkruani.', 'On orders from €150 — for larger quantities, send us an enquiry.'),
       cta: { label: T('Za gradilište', 'Për kantier', 'For the site'), href: '/kolekcija/per-kantier' },
       image: '/images/cat/vegla.webp',
-      alt: T('Bosch alat i pribor', 'Vegla dhe aksesorë Bosch', 'Bosch tools and accessories'),
+      alt: T('alat i pribor', 'Vegla dhe aksesorë', 'tools and accessories'),
       overlay: 40,
       offerId: 'of-kantier',
       order: 2,
     },
     ann('pl-a1', 1, T('Dostava širom Kosova — poručite online ili porukom', 'Dërgesë në të gjithë Kosovën — porositni online ose me mesazh', 'Delivery across Kosovo — order online or by message'), undefined, '/kontakt'),
     ann('pl-a2', 2, T('Radna odeća: −10% od 3 komada, automatski u korpi', 'Veshje pune: −10% nga 3 copë, automatikisht në shportë', 'Workwear: −10% from 3 pieces, applied in the cart'), 'of-veshje', '/proizvodi/veshje-pune'),
-    ann('pl-a3', 3, T('Zatražite cenu za LED, Bosch alat i aparate za gašenje požara', 'Kërkoni çmimin për LED, vegla Bosch dhe bombola zjarri', 'Ask for a price on LED, Bosch tools and fire extinguishers'), undefined, '/kontakt'),
+    ann('pl-a3', 3, T('Zatražite cenu za LED, alat i aparate za gašenje požara', 'Kërkoni çmimin për LED, vegla dhe bombola zjarri', 'Ask for a price on LED, tools and fire extinguishers'), undefined, '/kontakt'),
     ann('pl-a4', 4, T('Zimska sezona: softshell jakna −15%', 'Sezoni i dimrit: jakne softshell −15%', 'Winter season: softshell jacket −15%'), 'of-dimri', '/kolekcija/sezoni-i-dimrit'),
   ];
 }
@@ -718,12 +719,12 @@ export function buildPlacements(home: HomeSection[]): Placement[] {
 /* ================================================================== */
 /** Fictional team (placeholder names). Ids are stable — other screens reference them. */
 export const STAFF: Staff[] = [
-  { id: 'st-gent', name: 'Gent Berisha', email: 'gent@denisicolor.com', role: 'owner', color: '#1a1a1a', active: true, phone: '+383 44 210 334', title: T('Vlasnik', 'Pronar', 'Owner') },
-  { id: 'st-arta', name: 'Arta Krasniqi', email: 'arta@denisicolor.com', role: 'manager', color: '#264a78', active: true, phone: '+383 45 318 207', title: T('Menadžerka prodaje i B2B', 'Menaxhere e shitjes & B2B', 'Sales & B2B manager') },
-  { id: 'st-milica', name: 'Mimoza Gashi', email: 'shitja@denisicolor.com', role: 'reception', color: '#2f7d6d', active: true, phone: '+383 44 506 912', title: T('Prodavačica u radnji', 'Shitëse në dyqan', 'Shop sales assistant') },
-  { id: 'st-blerim', name: 'Blerim Hasani', email: 'blerim@denisicolor.com', role: 'orders', color: '#b26b00', active: true, phone: '+383 49 330 118', title: T('Magacin i dostava', 'Depo & dërgesa', 'Warehouse & delivery') },
-  { id: 'st-drita', name: 'Drita Morina', email: 'marketing@denisicolor.com', role: 'marketing', color: '#6b5b95', active: true, title: T('Marketing i društvene mreže (spoljna saradnica)', 'Marketing & rrjete sociale (bashkëpunëtore e jashtme)', 'Marketing & social media (external)') },
-  { id: 'st-ana', name: 'Ana Zeka', email: 'ana@denisicolor.com', role: 'editor', color: '#9c6644', active: true, title: T('Sajt i sadržaj (pola radnog vremena)', 'Uebfaqja & përmbajtja (gjysmë orari)', 'Website & content (part-time)') },
+  { id: 'st-gent', name: 'Gent Berisha', email: `gent@${BRAND.domain}`, role: 'owner', color: '#1a1a1a', active: true, phone: '+383 44 210 334', title: T('Vlasnik', 'Pronar', 'Owner') },
+  { id: 'st-arta', name: 'Arta Krasniqi', email: `arta@${BRAND.domain}`, role: 'manager', color: '#1b736d', active: true, phone: '+383 45 318 207', title: T('Menadžerka prodaje i B2B', 'Menaxhere e shitjes & B2B', 'Sales & B2B manager') },
+  { id: 'st-milica', name: 'Mimoza Gashi', email: `shitja@${BRAND.domain}`, role: 'reception', color: '#2f7d6d', active: true, phone: '+383 44 506 912', title: T('Prodavačica u radnji', 'Shitëse në dyqan', 'Shop sales assistant') },
+  { id: 'st-blerim', name: 'Blerim Hasani', email: `blerim@${BRAND.domain}`, role: 'orders', color: '#b26b00', active: true, phone: '+383 49 330 118', title: T('Magacin i dostava', 'Depo & dërgesa', 'Warehouse & delivery') },
+  { id: 'st-drita', name: 'Drita Morina', email: `marketing@${BRAND.domain}`, role: 'marketing', color: '#6b5b95', active: true, title: T('Marketing i društvene mreže (spoljna saradnica)', 'Marketing & rrjete sociale (bashkëpunëtore e jashtme)', 'Marketing & social media (external)') },
+  { id: 'st-ana', name: 'Ana Zeka', email: `ana@${BRAND.domain}`, role: 'editor', color: '#9c6644', active: true, title: T('Sajt i sadržaj (pola radnog vremena)', 'Uebfaqja & përmbajtja (gjysmë orari)', 'Website & content (part-time)') },
 ];
 
 export const SERVICES: Service[] = [
@@ -737,7 +738,7 @@ export const SERVICES: Service[] = [
     ),
     durationMin: 60,
     capacity: 1,
-    color: '#264a78',
+    color: '#1b736d',
     staffIds: ['st-blerim', 'st-gent'],
     location: 'onsite',
   },
@@ -753,53 +754,53 @@ export const SERVICES: Service[] = [
     capacity: 2,
     color: '#2f7d6d',
     staffIds: ['st-arta', 'st-milica', 'st-gent'],
-    location: 'loc-shtime',
+    location: 'loc-kryesor',
   },
   {
     id: 'sv-pickup',
     name: T('Preuzimanje u radnji', 'Marrje në dyqan', 'In-store pickup'),
     description: T(
-      'Termin za preuzimanje pripremljene porudžbine u Štimlju.',
-      'Termin për të marrë porosinë e përgatitur në dyqanin në Shtime.',
-      'A slot to collect your prepared order at the shop in Shtime.',
+      'Termin za preuzimanje pripremljene porudžbine u {shopCity}.',
+      'Termin për të marrë porosinë e përgatitur në dyqanin në {shopCity}.',
+      'A slot to collect your prepared order at the shop in {shopCity}.',
     ),
     durationMin: 15,
     capacity: 3,
     color: '#b26b00',
     staffIds: ['st-milica', 'st-blerim'],
-    location: 'loc-shtime',
+    location: 'loc-kryesor',
   },
   {
     id: 'sv-b2b',
     name: T('Sastanak za B2B ponudu', 'Takim për oferta B2B', 'B2B quote meeting'),
     description: T(
-      'Za izvođače i firme: količine, rokovi i ponuda za rasvetu, Bosch alat, radnu odeću i protivpožarnu opremu.',
-      'Për kontraktorë dhe kompani: sasitë, afatet dhe oferta për ndriçim, vegla Bosch, veshje pune dhe bombola zjarri.',
-      'For contractors and companies: quantities, lead times and a quote for lighting, Bosch tools, workwear and fire-safety gear.',
+      'Za izvođače i firme: količine, rokovi i ponuda za rasvetu, alat, radnu odeću i protivpožarnu opremu.',
+      'Për kontraktorë dhe kompani: sasitë, afatet dhe oferta për ndriçim, vegla, veshje pune dhe bombola zjarri.',
+      'For contractors and companies: quantities, lead times and a quote for lighting, tools, workwear and fire-safety gear.',
     ),
     durationMin: 45,
     capacity: 1,
     color: '#6b5b95',
     staffIds: ['st-gent', 'st-arta'],
-    location: 'loc-shtime',
+    location: 'loc-kryesor',
   },
 ];
 
 const BOOKING_PEOPLE: [string, string, string][] = [
-  ['Liridona Shala', '+383 44 441 902', 'Shtime'],
+  ['Liridona Shala', '+383 44 441 902', 'Fushë Kosovë'],
   ['Shpend Bytyqi', '+383 45 220 517', 'Lipjan'],
-  ['Valon Kryeziu', '+383 49 715 330', 'Shtime'],
+  ['Valon Kryeziu', '+383 49 715 330', 'Fushë Kosovë'],
   ['Besart Rexhepi', '+383 44 908 114', 'Ferizaj'],
   ['Teuta Avdiu', '+383 45 510 276', 'Prishtinë'],
   ['Egzona Hasani', '+383 49 304 681', 'Ferizaj'],
   ['Driton Mustafa', '+383 44 655 209', 'Suharekë'],
-  ['Mimoza Sadiku', '+383 45 147 993', 'Shtime'],
+  ['Mimoza Sadiku', '+383 45 147 993', 'Fushë Kosovë'],
   ['Kushtrim Zeka', '+383 49 822 460', 'Fushë Kosovë'],
   ['Granit Musliu', '+383 44 390 845', 'Lipjan'],
   ['Fatjona Ramadani', '+383 45 674 152', 'Prishtinë'],
   ['Ilir Morina', '+383 49 251 738', 'Kaçanik'],
   ['Vjosa Hoxha', '+383 44 118 506', 'Prishtinë'],
-  ['Arben Gashi', '+383 45 963 027', 'Shtime'],
+  ['Arben Gashi', '+383 45 963 027', 'Fushë Kosovë'],
   ['Blerta Krasniqi', '+383 49 437 615', 'Ferizaj'],
   ['Nikola Petrović', '+383 44 582 394', 'Graçanicë'],
 ];
@@ -822,7 +823,7 @@ const SLOTS: [number, number, number, string, string, string][] = [
   [7, 11, 0, 'sv-b2b', 'st-gent', 'Bombola zjarri për objekt afarist'],
   [8, 10, 0, 'sv-konsultacija', 'st-milica', 'Ngjyra për dhomat e fëmijëve'],
   [9, 12, 0, 'sv-pickup', 'st-milica', 'Marrje: kaminë me dru'],
-  [10, 9, 0, 'sv-b2b', 'st-arta', 'Disqe Bosch për montues panelesh'],
+  [10, 9, 0, 'sv-b2b', 'st-arta', 'Disqe Torvo për montues panelesh'],
   [12, 10, 0, 'sv-konsultacija', 'st-arta', 'Ngjyra për shtëpi të re — Lipjan'],
 ];
 
@@ -867,7 +868,7 @@ export function buildBookings(now: Date, inquiries: Inquiry[]): { bookings: Book
       durationMin: service.durationMin,
       status,
       note,
-      location: service.location ?? 'loc-shtime',
+      location: service.location ?? 'loc-kryesor',
       ...(service.location === 'onsite' ? { address: `${ONSITE_STREETS[i % ONSITE_STREETS.length]} ${12 + i * 3}` } : {}),
       createdAt: new Date(start.getTime() - (3 + (i % 5)) * DAY).toISOString(),
     };
@@ -966,14 +967,14 @@ export function enrichInquiries(now: Date, inquiries: Inquiry[]): Inquiry[] {
       phone: '+383 44 390 845',
       email: 'granit.musliu@example.com',
       city: 'Lipjan',
-      service: 'Vegla Bosch',
-      productId: 'p-disk-bosch-sandwich',
-      message: 'Montojmë panele sandwich për hale. Sa kushtojnë disqet Bosch EXPERT 270 mm dhe 350 mm nëse marrim 8 copë? A i keni në stok?',
+      service: 'Vegla',
+      productId: 'p-disk-sandwich',
+      message: 'Montojmë panele sandwich për hale. Sa kushtojnë disqet Torvo 270 mm dhe 350 mm nëse marrim 8 copë? A i keni në stok?',
       status: 'contacted',
       seen: true,
       source: 'phone',
       assignee: 'st-gent',
-      tags: ['b2b', 'vegla-bosch'],
+      tags: ['b2b', 'vegla'],
       followUpAt: iso(now, 1),
     },
   );
@@ -1000,10 +1001,10 @@ export const SEGMENTS: Segment[] = [
   },
   {
     id: 'seg-rajoni',
-    name: T('Štimlje i okolina', 'Shtime dhe rrethina', 'Shtime and surroundings'),
+    name: T('Priština i okolina', 'Prishtina dhe rrethina', 'Prishtina and surroundings'),
     description: T('Kupci iz zone dostave 1 — idealni za preuzimanje u radnji.', 'Klientë nga zona 1 e dërgesës — idealë për marrje në dyqan.', 'Customers in delivery zone 1 — ideal for in-store pickup.'),
     match: 'any',
-    rules: ['Shtime', 'Lipjan', 'Ferizaj', 'Suharekë'].map((c) => ({ field: 'city' as const, op: 'eq' as const, value: c })),
+    rules: ['Prishtinë', 'Fushë Kosovë', 'Obiliq', 'Lipjan', 'Graçanicë'].map((c) => ({ field: 'city' as const, op: 'eq' as const, value: c })),
   },
   {
     id: 'seg-diaspora',
@@ -1023,7 +1024,7 @@ export function buildPurchaseOrders(now: Date): PurchaseOrder[] {
       id: 'po-014',
       number: 'PO-2026-014',
       supplier: 'Elektro Import sh.p.k.',
-      location: 'loc-shtime',
+      location: 'loc-kryesor',
       status: 'partial',
       lines: [
         { productId: 'p-ndricues-tavani-36w', ordered: 60, received: 40, rejected: 0, cost: 6.9 },
@@ -1039,12 +1040,12 @@ export function buildPurchaseOrders(now: Date): PurchaseOrder[] {
       id: 'po-015',
       number: 'PO-2026-015',
       supplier: 'WorkWear Balkan sh.p.k.',
-      location: 'loc-shtime',
+      location: 'loc-kryesor',
       status: 'sent',
       lines: [
         { productId: 'p-jakne-softshell', ordered: 40, received: 0, rejected: 0, cost: 16.1 },
         { productId: 'p-duks-pune', ordered: 60, received: 0, rejected: 0, cost: 9.9 },
-        { productId: 'p-duks-kapriol', ordered: 20, received: 0, rejected: 0, cost: 21.7 },
+        { productId: 'p-duks-pro', ordered: 20, received: 0, rejected: 0, cost: 21.7 },
       ],
       reference: 'WB-2026/0932',
       note: 'Për sezonin e dimrit — madhësitë M–XXL, ngjyrat sipas listës së bashkëngjitur.',
@@ -1055,12 +1056,12 @@ export function buildPurchaseOrders(now: Date): PurchaseOrder[] {
       id: 'po-016',
       number: 'PO-2026-016',
       supplier: 'Vegla Pro Distribucion sh.p.k.',
-      location: 'loc-shtime',
+      location: 'loc-kryesor',
       status: 'draft',
       lines: [
-        { productId: 'p-disk-bosch-sandwich', ordered: 8, received: 0, rejected: 0, cost: 64.4 },
-        { productId: 'p-bosch-isio', ordered: 4, received: 0, rejected: 0, cost: 49.7 },
-        { productId: 'p-bosch-art23', ordered: 3, received: 0, rejected: 0, cost: 42.5 },
+        { productId: 'p-disk-sandwich', ordered: 8, received: 0, rejected: 0, cost: 64.4 },
+        { productId: 'p-prerese-shkurre', ordered: 4, received: 0, rejected: 0, cost: 49.7 },
+        { productId: 'p-trimer-kopshti', ordered: 3, received: 0, rejected: 0, cost: 42.5 },
       ],
       note: 'Para dërgimit: konfirmo me Musliu Panel Montim sa disqe 270 / 350 mm i duhen.',
       expectedAt: iso(now, 14),
@@ -1125,7 +1126,7 @@ export function buildDrafts(now: Date, products: Product[]): DraftOrder[] {
       .join('&')}|${inst ? 'i' : ''}`;
   const jacket = opts('p-jakne-softshell', 'grey');
   const sweat = opts('p-duks-pune', 'darkgrey');
-  const kapriol = opts('p-duks-kapriol');
+  const ferrano = opts('p-duks-pro');
   return [
     {
       id: 'dr-1001',
@@ -1151,7 +1152,7 @@ export function buildDrafts(now: Date, products: Product[]): DraftOrder[] {
       number: 'D-1002',
       createdAt: iso(now, -4, -1),
       customer: { firstName: 'Driton', lastName: 'Gashi', email: 'driton.gashi@example.com', phone: '+383 45 220 517', city: 'Prishtinë', address: 'Rr. Fehmi Agani 41' },
-      items: [{ key: key('p-duks-kapriol', kapriol, false), productId: 'p-duks-kapriol', qty: 4, options: kapriol, installation: false }],
+      items: [{ key: key('p-duks-pro', ferrano, false), productId: 'p-duks-pro', qty: 4, options: ferrano, installation: false }],
       customLines: [],
       discountCodes: [],
       delivery: 'pickup',
@@ -1258,8 +1259,8 @@ export function buildQuotes(now: Date): Quote[] {
       inquiryId: 'inq_123',
       customer: { name: 'Granit Musliu', company: 'Musliu Panel Montim', email: 'granit.musliu@example.com', phone: '+383 44 390 845' },
       lines: [
-        { productId: 'p-disk-bosch-sandwich', title: 'Disk Bosch EXPERT Sandwich Panel — 270 mm', qty: 6, price: ref('p-disk-bosch-sandwich', 0.94) },
-        { productId: 'p-disk-bosch-sandwich', title: 'Disk Bosch EXPERT Sandwich Panel — 350 mm', qty: 2, price: ref('p-disk-bosch-sandwich', 1.28) },
+        { productId: 'p-disk-sandwich', title: 'Disk Torvo Sandwich Panel — 270 mm', qty: 6, price: ref('p-disk-sandwich', 0.94) },
+        { productId: 'p-disk-sandwich', title: 'Disk Torvo Sandwich Panel — 350 mm', qty: 2, price: ref('p-disk-sandwich', 1.28) },
       ],
       validUntil: iso(now, 21),
       terms,
@@ -1274,8 +1275,8 @@ export function buildQuotes(now: Date): Quote[] {
       inquiryId: 'inq_122',
       customer: { name: 'Vjosa Hoxha', company: 'Hoxha Consulting sh.p.k.', email: 'vjosa.hoxha@example.com', phone: '+383 44 118 506' },
       lines: [
-        { productId: 'p-bombol-abc', title: 'Bombol zjarri me pluhur ABC — 5 kg', qty: 8, price: ref('p-bombol-abc', 1.1) },
-        { productId: 'p-bombol-abc', title: 'Bombol zjarri me pluhur ABC — 2 kg', qty: 4, price: ref('p-bombol-abc', 0.66) },
+        { productId: 'p-bombol-abc', title: 'Bombol zjarri me pluhur ABC — 5 kg', qty: 8, price: ref('p-bombol-abc', 1.65) },
+        { productId: 'p-bombol-abc', title: 'Bombol zjarri me pluhur ABC — 2 kg', qty: 4, price: ref('p-bombol-abc', 0.92) },
       ],
       validUntil: iso(now, 6),
       terms,
@@ -1290,7 +1291,7 @@ export function buildQuotes(now: Date): Quote[] {
       customer: { name: 'Kushtrim Bytyqi', company: 'Auto Servis Bytyqi', email: 'kushtrim.bytyqi@example.com', phone: '+383 45 220 914' },
       lines: [
         { productId: 'p-ndricues-rrugor-50w', title: 'Ndriçues LED rrugor 50W IP65 — oborri i servisit', qty: 6, price: ref('p-ndricues-rrugor-50w', 0.95) },
-        { productId: 'p-ndricues-novaled-50w', title: 'Ndriçues LED rrugor Novaled 50W — hyrja', qty: 2, price: ref('p-ndricues-novaled-50w', 0.95) },
+        { productId: 'p-ndricues-rrugor-pro', title: 'Ndriçues LED rrugor Luvara 50W — hyrja', qty: 2, price: ref('p-ndricues-rrugor-pro', 0.95) },
         { productId: 'p-ndricues-muri-24w', title: 'Ndriçues muri 24W IP54 — fasada', qty: 4, price: ref('p-ndricues-muri-24w') },
       ],
       validUntil: iso(now, 10),
@@ -1306,7 +1307,7 @@ export function buildQuotes(now: Date): Quote[] {
       customer: { name: 'Teuta Avdiu', company: 'Kafe Restorant Avdiu', email: 'teuta.avdiu@example.com', phone: '+383 45 510 276' },
       lines: [
         { productId: 'p-kamina-dru', title: 'Kamina me dru — Modeli 2', qty: 2, price: ref('p-kamina-dru') },
-        { productId: 'p-bombol-abc', title: 'Bombol zjarri me pluhur ABC — 3 kg', qty: 2, price: ref('p-bombol-abc', 0.8) },
+        { productId: 'p-bombol-abc', title: 'Bombol zjarri me pluhur ABC — 3 kg', qty: 2, price: ref('p-bombol-abc', 1.2) },
       ],
       validUntil: iso(now, -3),
       terms,
@@ -1359,7 +1360,7 @@ export function buildMenus(): Menu[] {
       title: 'Fundi i faqes',
       items: [
         url('mi-f-shop', T('Kupovina', 'Blerja', 'Shop'), '/proizvodi', categories('f-')),
-        url('mi-f-company', T('Denisi Color', 'Denisi Color', 'Denisi Color'), '/o-nama', [
+        url('mi-f-company', T('{shop}', '{shop}', '{shop}'), '/o-nama', [
           url('mi-f-about', T('O nama', 'Rreth nesh', 'About'), '/o-nama'),
           page('mi-f-paints', paints, 'pg-ngjyra'),
           url('mi-f-studio', T('Probajte boju', 'Provo ngjyrën', 'Try a colour'), '/ngjyra'),
@@ -1476,16 +1477,16 @@ export function buildAudit(now: Date, orders: Order[]): AuditEntry[] {
     a(9, 50, 'st-drita', 'create', 'placement', 'pl-s4', 'Hero — Sezoni i dimrit'),
     a(10, 70, 'st-milica', 'create', 'booking', 'bk-103', 'Takim B2B — e martë 10:00'),
     a(11, 74, 'st-arta', 'send', 'quote', 'q-031', 'Q-2026-031 v2'),
-    a(12, 96, 'st-blerim', 'adjust', 'inventory', 'p-bombol-abc', 'DC-KZ-701 −1 (damaged)'),
+    a(12, 96, 'st-blerim', 'adjust', 'inventory', 'p-bombol-abc', 'DY-KZ-701 −1 (damaged)'),
     a(13, 98, 'st-gent', 'send', 'draft', 'dr-1002', 'D-1002 — faturë paraprake'),
     a(14, 120, 'st-arta', 'receive', 'purchaseOrder', 'po-014', 'PO-2026-014: +98'),
-    a(15, 146, 'st-ana', 'publish', 'home', 'home', 'Ballina — blloku promo i vjeshtës'),
+    a(15, 146, 'st-ana', 'publish', 'home', 'home', 'Ballina — blloku promo i ngjyrave'),
     a(16, 150, 'st-ana', 'update', 'page', 'pg-dostava', 'Dërgesa'),
     a(17, 170, 'st-arta', 'status', 'quote', 'q-033', 'Q-2026-033: sent → accepted'),
     a(18, 200, 'st-gent', 'update', 'settings', 'settings', 'shippingZones'),
     a(19, 230, 'st-arta', 'refund', 'return', 'rt-1001', 'RT-1001'),
     a(20, 505, 'st-gent', 'publish', 'offer', 'of-veshje', 'Veshje pune për ekipe'),
-    a(21, 508, 'st-drita', 'create', 'discount', 'd-veshje10', 'Vjeshtë — veshje pune −10% nga 3 copë (automatike)'),
+    a(21, 508, 'st-drita', 'create', 'discount', 'd-veshje10', 'Ekipe — veshje pune −10% nga 3 copë (automatike)'),
     a(22, 510, 'st-drita', 'create', 'collection', 'col-veshje-pune', 'Veshje pune'),
   ];
   return list;

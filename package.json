@@ -1,8 +1,8 @@
 {
-  "name": "denisi-color-web",
+  "name": "dyqani-koncept",
   "private": true,
   "version": "0.1.0",
-  "description": "Denisi Color (Shtime, Kosovë) — e-commerce + CMS demo: vegla, ndriçim, LED, veshje pune",
+  "description": "Koncept dyqani online + CMS për vegla, ndriçim, veshje pune dhe ngjyra — white-label",
   "type": "module",
   "scripts": {
     "dev": "vite",

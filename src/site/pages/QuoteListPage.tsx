@@ -20,7 +20,7 @@ import { site } from '@/i18n/site';
 import { useUi } from '@/store/ui';
 import { useDb, type InquiryInput } from '@/store/db';
 import { useActiveProducts, useSettings } from '@/store/hooks';
-import { allCities, optionsLabel } from '@/lib/pricing';
+import { allCities, optionsLabel, variantImage } from '@/lib/pricing';
 import { num, unitLabel } from '@/lib/format';
 import type { Inquiry, Product } from '@/lib/types';
 import { cn } from '@/lib/utils';
@@ -392,7 +392,7 @@ function Success({ sent, onRestore }: { sent: Sent; onRestore: () => void }) {
                 const opts = optionsLabel(p, item.options, lang);
                 return (
                   <li key={item.key} className="flex items-center gap-3 bg-white px-3.5 py-3">
-                    <AdImage src={p.images[0]} small className="h-11 w-11 shrink-0 rounded-lg ring-1 ring-line" />
+                    <AdImage src={variantImage(p, item.options)} small className="h-11 w-11 shrink-0 rounded-lg ring-1 ring-line" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[13.5px] font-semibold text-ink">{l(p.name)}</span>
                       {(opts || item.note) && <span className="block truncate text-[12px] text-muted">{[opts, item.note && `${tq('note')}: ${item.note}`].filter(Boolean).join(' · ')}</span>}

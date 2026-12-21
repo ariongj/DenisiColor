@@ -10,7 +10,7 @@ export const isPeriod = (v: unknown): v is Period => PERIODS.includes(v as Perio
 export const periodDays = (p: Period) => (p === 'today' ? 1 : Number(p));
 
 /** Pipeline order of order statuses. */
-/** Denisi doesn't install — the legacy `installation` status is folded into `shipped` (see windowStats). */
+/** The shop doesn't install — the legacy `installation` status is folded into `shipped` (see windowStats). */
 export const STATUS_ORDER: OrderStatus[] = ['new', 'confirmed', 'processing', 'shipped', 'completed', 'cancelled'];
 
 /** "Low stock" = tracked product with this many units or fewer — same rule as the products list filter (?zalihe=low). */

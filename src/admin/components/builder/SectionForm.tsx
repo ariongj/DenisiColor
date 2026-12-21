@@ -71,7 +71,7 @@ function HeroForm({ data, set }: { data: DataOf<'hero'>; set: SetData<'hero'> })
     const first = data.slides[0];
     return {
       id: uid('s'),
-      image: first?.image ?? '/images/hero/navy.webp',
+      image: first?.image ?? '/images/hero/dark.webp',
       eyebrow: emptyL10n(),
       title: { me: B.me.newSlideTitle, sq: B.sq.newSlideTitle, en: B.en.newSlideTitle },
       subtitle: emptyL10n(),

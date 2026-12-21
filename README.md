@@ -1,97 +1,79 @@
-# DENISI COLOR — e-commerce + CMS demo
+# Dyqan online + CMS — koncept white-label
 
-A complete, clickable demo of an online shop for **Denisi Color**, Shtime (Kosovë): *vegla, ndriçim, LED, veshje pune,
-ngrohje, kundër zjarrit — dhe ngjyra, llaqe & fasada*. Built on the same platform as the SELCA demo
-(https://ariongj.github.io/Selca/), re-branded and re-filled with Denisi Color's own catalogue.
+A complete, clickable online-shop concept for **tools, lighting, workwear and paint shops in Kosovo**, with its own
+management panel. It carries no client's brand: the shop name (`Punëtoria`), contact data, product lines, prices and
+orders are fictional placeholders, and every product picture is an original render.
 
-- **Storefront**: home page, catalogue with filters, product pages, cart, checkout (cash on delivery, bank transfer
-  or simulated card), order confirmation. There are also pages for paints & facade, how we work, about, contact, the
-  blog ("Këshilla"), CMS pages, search and a wishlist.
-- **Request-a-price products**: items without a published price show **"Kërko çmimin"** with an enquiry form (it
-  lands in the CMS) and a WhatsApp button, never "0 €".
-- **Made for how Denisi Color sells**:
-  - **Lista e ofertës** (`/lista-ofertes`): collect many request-a-price items with quantities and send ONE request by
-    form or WhatsApp. In the CMS it becomes a B2B quote in one click.
-  - **WhatsApp ordering**: a floating button with quick intents, plus "Porosit me WhatsApp" from the cart, checkout and
-    order confirmation. Each sends the full order as a ready message.
-  - **Provo ngjyrën** (`/ngjyra`): an interactive colour studio. Paint a house facade or a living room from 74 shades
-    (demo codes), compare, save favourites and send the combination for an offer.
-  - **Sa drita më duhen?** (`/ndricimi`): a lighting planner. Rooms and m² (with a × flats multiplier for contractors)
-    give a clearly labelled estimate of the shop's own fittings, added to the quote list in one click.
-- **CMS** (`/admin`): overview, orders, drafts and returns, products, collections and inventory, customers, discounts
-  and offers, the homepage builder, content and menus, markets, analytics, contacts with B2B quotes, appointments,
-  and settings with roles. Neutral design, Albanian by default.
-- **Languages**: Albanian (default) and English. Serbian is available and can be switched on under Konfigurimet →
-  Gjuhët.
+**Re-brand it in seconds.** The logo, texts, contact data and colours of every page follow one set of values:
 
-Everything runs in the browser (no backend needed for the demo). Data is stored in `localStorage` and every open tab
-stays in sync, so an order placed on the storefront appears in the CMS instantly.
+| Way | Use it for |
+| --- | --- |
+| **Personalised link**: `/?dyqani=Hekurishte%20Gashi&qyteti=Gjilan&tel=%2B38344111222&ngjyra=9a3412` | Sending a prospect a demo that already looks like their shop |
+| **CMS → Konfigurimet → Të dhënat demo → Personalizo konceptin** | Doing it live in a meeting; it also builds the link |
+| **`src/brand.ts`** | Starting a real client's version |
+
+A personalised link only changes the browser of whoever opens it. Link parameters: `dyqani`, `qyteti`, `adresa`, `tel`,
+`email`, `ngjyra` (HEX without `#`).
+
+## What is inside
+
+- **Storefront** (Albanian, English switch): catalogue with filters, product pages with colours and sizes, cart,
+  checkout (cash on delivery / bank / simulated card), search, wishlist, blog, info pages.
+- **Four sales tools**
+  - **Lista e ofertës**: many products with quantities in one price request, by form or WhatsApp; one click turns it into
+    a B2B quote in the CMS.
+  - **Porosi me WhatsApp**: floating button, plus cart, checkout and confirmation as a ready-made message.
+  - **Provo ngjyrën**: paint a facade or a living room from 74 shades and send the combination.
+  - **Planifiko ndriçimin**: rooms and m² become an estimated list of the shop's own lights.
+- **CMS** (`/admin`): orders, drafts, returns, products, collections, inventory, purchasing, customers, discounts and
+  offers, B2B quotes, appointments, homepage editor, menus, analytics, roles, settings.
+
+Everything runs in the browser: demo data lives in `localStorage`, and open tabs stay in sync.
 
 ## Run it
 
-Requirements: Node.js 20.19+.
+Node.js 20.19+.
 
 ```bash
 npm install
-npm run dev
+npm run dev        # http://localhost:5173 · CMS: /admin
+npm run build      # static files in dist/
 ```
 
-Open http://localhost:5173. The CMS is at http://localhost:5173/admin. **CMS demo login** (pre-filled):
-`admin@denisicolor.com` / `denisi2026`.
+CMS demo login (pre-filled): `admin@punetoria.example` / `demo2026`.
 
-Production build: `npm run build` (static files in `dist/`), then `npm run preview`.
+## Publish it
 
-## Deploy
+- **GitHub Pages**: every push to `main` builds and publishes to the `gh-pages` branch. The sub-path is taken from the
+  repository name, so the workflow needs no editing in a new repository. The first time, choose *Settings → Pages →
+  Deploy from a branch → gh-pages*, if GitHub has not switched it on by itself.
+- **Vercel / Netlify**: works as is at the root.
 
-- **GitHub Pages**: `.github/workflows/pages.yml` builds on every push to `main` with `BASE_PATH=/DenisiColor/` and
-  publishes the result to the `gh-pages` branch, which Pages serves at https://ariongj.github.io/DenisiColor/.
-- **Vercel / Netlify**: works as is at the root (`vercel.json` / `public/_redirects`).
+## Placeholders to replace for a real client
 
-## What is real and what is placeholder
+Contact data, NUI / TVSH, bank account · product list, prices, sizes, stock · product lines Torvo, Ferrano, Karro and
+Luvara (invented) · delivery zones and fees · return and warranty terms · paint codes `K-…` in the colour studio ·
+product renders (their own photos). All orders, customers, enquiries and staff are generated; card payment is simulated.
 
-| Real (from Denisi Color's public Facebook page, 27.10.2026) | Placeholder / to confirm with the shop |
+## From concept to production
+
+| Concept | Production |
 | --- | --- |
-| Name, address (Rr. Komandant Kumanova, Shtime), phone & WhatsApp +383 45 648 117, e-mail, hours Mon–Sat 07–19 | NUI / TVSH numbers, bank account (marked "Shembull" in Settings) |
-| 16 products in 7 categories, with specs as advertised | Stock levels, SKUs, sold counts, costs |
-| Prices: softshell jacket 26 €, Kapriol 35 €, work sweatshirt 16 € | All other prices ("Kërko çmimin"), whether VAT (18 %) is included |
-| Delivery across Kosovo, orders by message | Delivery fees (2/3/4 € zones), free-delivery threshold, return & warranty terms |
-| Product photos (their own ad graphics) | Rights to use the photos publicly, the original vector logo |
-| Paints / varnishes / facade as a business line | Actual paint products (deliberately none invented) |
+| `localStorage` | Hosted database + API |
+| Demo login | Real accounts with roles |
+| Simulated card payment | A bank's e-commerce gateway |
+| — | Courier, ATK fiscalisation, e-mail / WhatsApp notifications, own domain, SEO prerendering |
 
-Orders, customers, enquiries, quotes and staff are generated demo data (fictional names, `@example.com`).
-Card payment is simulated.
-
-## Before the meeting (2 minutes)
-
-1. **CMS → Konfigurimet → Të dhënat demo → Rivendos** regenerates the orders and enquiries relative to today.
-2. Optional: put the storefront and `/admin` side by side for the "live order" moment.
-
-See `DEMO_SCRIPT.md` for the walkthrough.
-
-## Path to production
-
-| Demo | Production |
-| --- | --- |
-| `localStorage` data | Hosted database + API |
-| Demo login | Real accounts with roles (owner, sales, warehouse) |
-| Simulated card payment | A Kosovo bank's e-commerce gateway, plus cash on delivery |
-| — | Courier integration, ATK fiscalisation, e-mail/WhatsApp notifications, own domain, SEO prerendering |
-| Facebook ad graphics | Clean product photos (white background), full product list with prices and sizes |
-
-## Tech
-
-Vite · React 19 · TypeScript · Tailwind CSS v4 · React Router 7 · Zustand · Motion · Recharts · Lucide icons ·
-Montserrat + Manrope fonts (self-hosted).
+## Code map
 
 ```
-src/
-  App.tsx              routes (storefront + /admin, CMS is code-split)
-  lib/                 types, pricing (VAT, shipping zones, discounts), formatting, search
-  i18n/                typed dictionaries (sq / en / sr — the Serbian slot is the `me` key)
-  data/                catalogue, homepage sections, pages, posts, CMS demo data, demo-order generator
-  store/               zustand stores (db = CMS data, ui = cart/lang/session) + cross-tab sync
-  components/          UI kit, logo, icons
-  site/                storefront layout, sections, pages
-  admin/               CMS layout, components, pages
-public/images/         WebP images (+ -sm thumbnails)
+src/brand.ts           the concept's identity (name, contacts, colour)
+src/i18n/              dictionaries + shop tokens: {shop}, {shopCity}, {shopAddress}, {shopPhone}, {shopEmail}
+src/lib/personalise.ts personalised links
+src/data/              example catalogue, pages, blog, CMS demo data
+src/site/              storefront        src/admin/   CMS
+src/store/             data + cart stores (zustand)
+public/images/         original renders and graphics (see CREDITS.md)
 ```
+
+Tech: Vite · React 19 · TypeScript · Tailwind CSS v4 · React Router 7 · Zustand · Motion · Recharts · Lucide.

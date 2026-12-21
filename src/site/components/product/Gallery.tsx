@@ -12,7 +12,7 @@ import { PD } from './dict';
  * Product gallery: swipeable main image (scroll-snap) with a subtle
  * cursor-following zoom on desktop, a thumbnail strip and a fullscreen lightbox.
  */
-export function Gallery({ images, alt, className }: { images: string[]; alt: string; className?: string }) {
+export function Gallery({ images, alt, className, active = 0 }: { images: string[]; alt: string; className?: string; active?: number }) {
   const t = useDict(PD);
   const [index, setIndex] = useState(0);
   const [lightbox, setLightbox] = useState(false);
@@ -29,6 +29,14 @@ export function Gallery({ images, alt, className }: { images: string[]; alt: str
     },
     [list.length],
   );
+
+  // picking a colour shows its photo
+  const shown = useRef(active);
+  useEffect(() => {
+    if (shown.current === active) return;
+    shown.current = active;
+    go(active);
+  }, [active, go]);
 
   // keep index in sync when the shopper swipes
   const onScroll = () => {

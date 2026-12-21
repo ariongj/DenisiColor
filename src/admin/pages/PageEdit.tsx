@@ -1,3 +1,4 @@
+import { BRAND } from '@/brand';
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { toast } from 'sonner';
@@ -16,7 +17,7 @@ import { Notice, StatusPill } from '@/admin/components/editorial/ui';
 import { addPageToFooter, menuRefs } from '@/admin/components/menus/links';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/misc';
-import { defineDict, useDict, useL, useLang, emptyL10n } from '@/i18n';
+import { interpolate, defineDict, useDict, useL, useLang, emptyL10n } from '@/i18n';
 import { adm } from '@/admin/i18n';
 import { useDb } from '@/store/db';
 import { useCan } from '@/store/hooks';
@@ -134,7 +135,7 @@ function PageEditor({ id }: { id: string }) {
   };
 
   const authors = useMemo(
-    () => Array.from(new Set(['Ekipi Denisi Color', ...staff.filter((s) => s.active).map((s) => s.name), ...posts.map((p) => p.author), ...pages.map((p) => p.author ?? '')].filter(Boolean))),
+    () => Array.from(new Set(['Ekipi {shop}', ...staff.filter((s) => s.active).map((s) => s.name), ...posts.map((p) => p.author), ...pages.map((p) => p.author ?? '')].filter(Boolean))),
     [staff, posts, pages],
   );
   const tagSuggestions = useMemo(() => Array.from(new Set(pages.flatMap((p) => p.tags ?? []))), [pages]);
@@ -271,7 +272,7 @@ function PageEditor({ id }: { id: string }) {
             onChange={(seo) => patch({ seo })}
             fallbackTitle={l(draft.title) || t('newPage')}
             fallbackDescription={l(excerpt) || mdSummary(l(draft.body))}
-            domain={adminEmail.split('@')[1] || 'denisicolor.com'}
+            domain={adminEmail.split('@')[1] || BRAND.domain}
             path={['stranica', draft.slug]}
             readOnly={readOnly}
             slugField={
@@ -315,7 +316,7 @@ function PageEditor({ id }: { id: string }) {
             template={draft.template ?? 'policy'}
             templates={PAGE_TEMPLATES.map((id) => ({ id, label: tc(`tpl_${id}`) }))}
             onTemplate={(template) => patch({ template })}
-            author={draft.author ?? ''}
+            author={interpolate(draft.author ?? '')}
             authors={authors}
             onAuthor={(author) => patch({ author })}
             tags={draft.tags ?? []}

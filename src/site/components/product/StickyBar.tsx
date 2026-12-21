@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Check, ClipboardPlus, FileText, ShoppingBag } from 'lucide-react';
 import { Img, QtyStepper } from '@/components/ui/misc';
 import { useDict, useL, useLang } from '@/i18n';
-import { optionsLabel } from '@/lib/pricing';
+import { optionsLabel, variantImage } from '@/lib/pricing';
 import { num, unitLabel } from '@/lib/format';
 import { WhatsAppIcon } from '@/components/brand/Social';
 import { needsQuote, useWhatsApp } from '@/site/components/quote';
@@ -53,7 +53,7 @@ export function StickyBar({ cfg, visible, onAdd, onQuote }: { cfg: Configurator;
         >
           <div className="container-x flex h-[76px] items-center gap-3 sm:gap-4">
             <div className="hidden h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-sand sm:block">
-              <Img src={p.images[0]} small alt="" className="h-full w-full object-cover" />
+              <Img src={variantImage(p, cfg.options)} small alt="" className="h-full w-full object-cover" />
             </div>
             <div className="min-w-0 flex-1">
               <div className="hidden truncate text-[14.5px] font-semibold text-ink sm:block">{l(p.name)}</div>

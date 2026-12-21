@@ -477,7 +477,7 @@ export const adm = defineDict({
 
 /**
  * Short code shown for a content language in the CMS. The `me` key is kept in the data model but is
- * Serbian (Latin, ekavian) for Denisi Color — Kosovo's other official language — so it reads "SR".
+ * Serbian (Latin, ekavian) for the shop — Kosovo's other official language — so it reads "SR".
  */
 export const LANG_SHORT: Record<'me' | 'sq' | 'en', string> = { me: 'SR', sq: 'SQ', en: 'EN' };
 export const langShort = (code: string) => LANG_SHORT[code as keyof typeof LANG_SHORT] ?? code.toUpperCase();

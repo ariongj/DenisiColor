@@ -1,7 +1,7 @@
 // Realistic demo activity (orders + inquiries) so the CMS dashboard looks alive.
 // Deterministic for a given seed, always relative to "now". All people and companies are fictional.
 import type { CartItem, Collection, Customer, Discount, Inquiry, Lang, Order, OrderEvent, OrderStatus, PaymentMethod, Product, Settings } from '@/lib/types';
-import { priceCart, defaultOptions } from '@/lib/pricing';
+import { priceCart, defaultOptions, variantImage } from '@/lib/pricing';
 import { lt } from '@/i18n';
 import { pick, rng, slugify, weighted } from '@/lib/utils';
 
@@ -23,7 +23,7 @@ const STREETS = [
 ];
 /** Weighted by distance from the shop — most customers live in delivery zones 1 and 2 (see DEFAULT_SETTINGS). */
 const CITIES: (readonly [string, number])[] = [
-  ['Shtime', 22], ['Ferizaj', 14], ['Prishtinë', 15], ['Lipjan', 10], ['Suharekë', 4], ['Fushë Kosovë', 5], ['Drenas', 2], ['Podujevë', 2],
+  ['Prishtinë', 26], ['Ferizaj', 12], ['Shtime', 4], ['Lipjan', 10], ['Suharekë', 4], ['Fushë Kosovë', 5], ['Drenas', 2], ['Podujevë', 2],
   ['Prizren', 5], ['Gjilan', 4], ['Pejë', 3], ['Gjakovë', 3], ['Mitrovicë', 3], ['Vushtrri', 2], ['Kaçanik', 3], ['Malishevë', 2], ['Rahovec', 1],
 ];
 /** Fictional small firms that buy workwear for their crews. */
@@ -47,13 +47,14 @@ function customer(r: () => number, company?: string): Customer {
   };
 }
 
-/** Crews buy 5–20 pieces of a model (Kapriol fewer — it is the premium top); households 1–2. */
+/** Crews buy 5–20 pieces of a model (Ferrano fewer — it is the premium top); households 1–2. */
 function lineFor(p: Product, crew: boolean, r: () => number): CartItem {
   const options = defaultOptions(p);
   for (const o of p.options) options[o.id] = pick(o.values, r).id;
   let qty: number;
-  if (!crew) qty = r() < 0.72 ? 1 : 2;
-  else if (p.id === 'p-duks-kapriol') qty = 3 + Math.floor(r() * 6);
+  if (!crew) qty = /ndricues|profil/.test(p.id) ? 1 + Math.floor(r() * 5) : r() < 0.72 ? 1 : 2;
+  else if (/karroce|prerese|trimer/.test(p.id)) qty = 1 + Math.floor(r() * 2);
+  else if (p.id === 'p-duks-pro') qty = 3 + Math.floor(r() * 6);
   else if (p.id === 'p-duks-pune') qty = 5 + Math.floor(r() * 16);
   else qty = 4 + Math.floor(r() * 10);
   return { key: '', productId: p.id, qty, options, installation: false };
@@ -73,7 +74,7 @@ const FLOW: OrderStatus[] = ['new', 'confirmed', 'processing', 'shipped', 'compl
 /**
  * Orders over the last 75 days. Only priced products are sold online (request-a-price products go
  * through enquiries and B2B quotes). Every cart goes through the real pricing + discount engine with
- * the order date as "now", so automatic rules only apply inside their window (e.g. the autumn workwear offer).
+ * the order date as "now", so automatic rules only apply inside their window (e.g. the crew-workwear offer).
  */
 export function generateOrders(products: Product[], settings: Settings, discounts: Discount[], collections: Collection[], now = new Date(), seed = 42): Order[] {
   const r = rng(seed);
@@ -83,7 +84,7 @@ export function generateOrders(products: Product[], settings: Settings, discount
   const past: Customer[] = [];
   let seq = 1001;
   const DAYS = 75;
-  const prefix = settings.orderPrefix || 'DC-';
+  const prefix = settings.orderPrefix || 'DY-';
   if (!sellable.length) return orders;
   for (let day = DAYS; day >= 0; day--) {
     // gentle growth trend (workwear season) + weekly rhythm (shop closed on Sundays, busy Saturdays)
@@ -131,7 +132,7 @@ export function generateOrders(products: Product[], settings: Settings, discount
       // returning customers: crews re-order, about one household order in eight is a repeat
       const cust = past.length > 4 && r() < (crew ? 0.35 : 0.12) ? { ...pick(past, r) } : customer(r, crew && r() < 0.75 ? pick(COMPANIES, r) : undefined);
       past.push(cust);
-      const pickupShare = cust.city === 'Shtime' ? 0.45 : cust.city === 'Lipjan' || cust.city === 'Ferizaj' ? 0.15 : 0.05;
+      const pickupShare = cust.city === 'Prishtinë' ? 0.45 : cust.city === 'Lipjan' || cust.city === 'Fushë Kosovë' ? 0.15 : 0.05;
       const delivery = r() < pickupShare ? 'pickup' : 'delivery';
       // Serbian-speaking customers get the Serbian store language; most others shop in Albanian, a few in English
       const roll = r();
@@ -169,7 +170,7 @@ export function generateOrders(products: Product[], settings: Settings, discount
           productId: l.product.id,
           sku: l.product.sku,
           name: lt(l.product.name, lang),
-          image: l.product.images[0] ?? '',
+          image: variantImage(l.product, l.item.options),
           unit: l.product.unit,
           packSize: l.product.packSize,
           qty: l.item.qty,
@@ -211,17 +212,17 @@ export function generateOrders(products: Product[], settings: Settings, discount
  * paint & facade questions, B2B requests — mostly Albanian, some English and Serbian.
  */
 const INQ_MSG: { type: Inquiry['type']; service?: string; productId?: string; message: string }[] = [
-  { type: 'quote', service: 'Ndriçim LED', productId: 'p-ndricues-tavani-36w', message: 'Përshëndetje, sa kushton ndriçuesi i tavanit 36W? Më duhen 14 copë për shtëpinë e re në Lipjan. A e keni edhe me ngjyrë të zezë?' },
-  { type: 'quote', service: 'Kundër zjarrit', productId: 'p-bombol-abc', message: 'Pershendetje! Sa e keni bombolen ABC 2 kg per veture? Edhe nje 5 kg per punetori. Faleminderit' },
+  { type: 'quote', service: 'Ndriçim LED', productId: 'p-ndricues-tavani-36w', message: 'Përshëndetje, më duhen 34 ndriçues tavani 36W për një objekt në Lipjan. A ka çmim më të mirë për këtë sasi dhe a i keni edhe me ngjyrë të zezë?' },
+  { type: 'quote', service: 'Kundër zjarrit', productId: 'p-bombol-abc', message: 'Pershendetje! Na duhen 10 bombola ABC 5 kg dhe 6 copa 2 kg per zyra. Sa del gjithsej me transport? Faleminderit' },
   { type: 'measurement', service: 'Ngjyra & fasada', message: 'Po e rregulloj fasadën e shtëpisë, rreth 180 m². Dua një konsultë për ngjyrat dhe materialet e fasadës — a mund të vij në dyqan të shtunën paradite?' },
-  { type: 'quote', service: 'Vegla Bosch', productId: 'p-disk-bosch-sandwich', message: 'Disku Bosch për panele sandwich 270 mm — a e keni në stok dhe sa kushton? Na duhen 4 copë për montim në Ferizaj.' },
+  { type: 'quote', service: 'Vegla', productId: 'p-disk-sandwich', message: 'Disku Torvo për panele sandwich 270 mm — a e keni në stok dhe sa kushton? Na duhen 4 copë për montim në Ferizaj.' },
   { type: 'contact', message: 'A dërgoni në Pejë? Dua 2 duksa pune të zeza, madhësia XL, me pagesë në dorëzim.' },
   { type: 'quote', service: 'Ngrohje', productId: 'p-kamina-dru', message: 'Sa kushton kamina me dru, Modeli 2? A e sillni deri në Malishevë dhe sa kushton transporti?' },
   { type: 'measurement', service: 'Ndriçim LED', message: 'Kemi një oborr rreth 600 m² dhe na duhet ndriçim rrugor LED. A mund të vijë dikush ta shohë vendin dhe të na japë ofertë?' },
   { type: 'quote', service: 'LED shirita', productId: 'p-led-shirit', message: 'Dua LED shirit 3000K për kuzhinë, rreth 6 metra, edhe profile alumini me kapak. Sa del gjithsej?' },
-  { type: 'quote', service: 'Kopshti', productId: 'p-bosch-art23', message: 'Dobar dan, da li imate Bosch ART 23 SL trimer na stanju i koja je cena? Hvala.' },
-  { type: 'contact', message: 'Hi, do you have the Kapriol work top in XXL? I am ordering for a crew of 8 in Prishtina — is there a discount for 8 pieces?' },
-  { type: 'quote', service: 'Vegla', productId: 'p-karroce-parkside', message: 'Sa kushton karroca PARKSIDE e palosshme? E dua për depo, a mban vërtet 100 kg?' },
+  { type: 'quote', service: 'Kopshti', productId: 'p-trimer-kopshti', message: 'Dobar dan, da li imate Torvo Trim 23 trimer na stanju i da li šaljete u Gračanicu? Hvala.' },
+  { type: 'contact', message: 'Hi, do you have the Ferrano work top in XXL? I am ordering for a crew of 8 in Prishtina — is there a discount for 8 pieces?' },
+  { type: 'quote', service: 'Vegla', productId: 'p-karroce-dore', message: 'A ka zbritje për 3 karroca Karro të palosshme? I duam për depo.' },
   { type: 'contact', message: 'A jeni hapur të dielën? Dua të kaloj për jakne softshell.' },
   { type: 'measurement', service: 'Ngjyra & fasada', message: 'Na duhen ngjyra për lyerjen e brendshme të një banese 90 m² në Ferizaj — a mund të na ndihmoni me zgjedhjen e nuancave dhe sasinë e bojës?' },
 ];

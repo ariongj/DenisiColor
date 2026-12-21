@@ -52,10 +52,10 @@ export function newDiscount(kind: DiscountKind, now = new Date()): Discount {
   return base;
 }
 
-const WORDS = ['DENISI', 'VEGLA', 'VJESHTE', 'DIMRI', 'LED', 'MIRESEVINI', 'KANTIER', 'EKIPI', 'PUNA', 'DRITA'];
+const WORDS = ['OFERTA', 'VEGLA', 'VJESHTE', 'DIMRI', 'LED', 'MIRESEVINI', 'KANTIER', 'EKIPI', 'PUNA', 'DRITA'];
 const ALNUM = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
-/** A memorable, unique code — WORD + value (DENISI15) when free, otherwise WORD-XXXX. */
+/** A memorable, unique code — WORD + value (OFERTA15) when free, otherwise WORD-XXXX. */
 export function generateCode(d: Pick<Discount, 'id' | 'valueType' | 'value' | 'kind'>, all: Discount[], current?: string) {
   const v = d.kind === 'shipping' || d.kind === 'bxgy' ? '' : String(Math.round(d.value || 0) || '');
   const words = [...WORDS].sort(() => Math.random() - 0.5);
@@ -66,10 +66,10 @@ export function generateCode(d: Pick<Discount, 'id' | 'valueType' | 'value' | 'k
   for (let i = 0; i < 50; i++) {
     let s = '';
     for (let k = 0; k < 5; k++) s += ALNUM[Math.floor(Math.random() * ALNUM.length)];
-    const c = `DENISI-${s}`;
+    const c = `OFERTA-${s}`;
     if (!isDuplicateCode(c, all, d.id)) return c;
   }
-  return `DENISI-${Date.now().toString(36).toUpperCase()}`;
+  return `OFERTA-${Date.now().toString(36).toUpperCase()}`;
 }
 
 export const CODE_RE = /^[A-Z0-9_-]{3,32}$/;

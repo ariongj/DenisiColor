@@ -96,7 +96,7 @@ export function FilterPanel({ filters, setFilters, sale, setSale, facets, catego
         </Section>
       )}
 
-      {/* Sale / installation rows only when some product qualifies (Denisi: usually none) */}
+      {/* Sale / installation rows only when some product qualifies (the shop: usually none) */}
       {(sale || filters.install || facets.sale > 0 || facets.install > 0) && (
         <Section title={t('offer')}>
           <div className="flex flex-col">

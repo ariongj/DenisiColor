@@ -64,6 +64,15 @@ export function defaultOptions(p: Product) {
   return out;
 }
 
+/** Gallery index of the chosen colour: one photo per swatch, in the same order; otherwise the cover. */
+export function variantIndex(p: Product, options: Record<string, string> = {}) {
+  const swatch = p.options.find((o) => o.type === 'swatch' && o.values.length > 1 && o.values.length === p.images.length);
+  return swatch ? Math.max(0, swatch.values.findIndex((v) => v.id === options[swatch.id])) : 0;
+}
+
+/** Photo of the chosen variant (cart, quote list, orders). */
+export const variantImage = (p: Product, options?: Record<string, string>) => p.images[variantIndex(p, options)] ?? '';
+
 export interface PricedLine {
   item: CartItem;
   product: Product;

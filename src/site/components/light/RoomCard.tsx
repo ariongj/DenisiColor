@@ -157,7 +157,7 @@ export function RoomCard({ plan, label, onChange, onDuplicate, onRemove }: { pla
                 onChange={(v) => onChange({ street: v })}
                 options={[
                   { id: 'std', label: t('streetStd') },
-                  { id: 'novaled', label: t('streetNovaled') },
+                  { id: 'luvara', label: t('streetLuvara') },
                 ]}
               />
             </div>

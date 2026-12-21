@@ -1,8 +1,8 @@
 import { cn } from '@/lib/utils';
 
 /**
- * The diagonal bar motif from Denisi Color's social ads: two light bars and one amber highlight.
- * Purely decorative — position it absolutely inside a navy block.
+ * The concept's diagonal bar motif: two light bars and one amber highlight.
+ * Purely decorative — position it absolutely inside a dark brand block.
  */
 export function Stripes({ className, tone = 'light' }: { className?: string; tone?: 'light' | 'navy' }) {
   const bar = tone === 'light' ? '#ffffff' : 'var(--color-brand-700)';

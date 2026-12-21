@@ -149,7 +149,7 @@ export function ShippingSection({ s, set, setExt, errors }: SecProps) {
                     <TextField className="col-span-2 sm:col-span-1" label={tl('zoneName')} value={z.name} onChange={(v) => patchZone(z.id, { name: v })} placeholder={tl('newZone')} error={errors[`zone_${z.id}`]} autoFocus={focusId === z.id} />
                     <NumberField label={tl('zoneFee')} value={z.fee} onChange={(n) => patchZone(z.id, { fee: n })} trailing="€" />
                     <TextField label={tl('zoneDays')} value={z.days} onChange={(v) => patchZone(z.id, { days: v })} placeholder="1–2" />
-                    <ListField className="col-span-2 sm:col-span-3" label={tl('zoneCities')} value={z.cities} onChange={(v) => patchZone(z.id, { cities: v })} rows={2} placeholder="Shtime, Lipjan, Ferizaj, …" />
+                    <ListField className="col-span-2 sm:col-span-3" label={tl('zoneCities')} value={z.cities} onChange={(v) => patchZone(z.id, { cities: v })} rows={2} placeholder="Prishtinë, Lipjan, Ferizaj, …" />
                   </div>
                 </li>
               ))}

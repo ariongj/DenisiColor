@@ -1,4 +1,5 @@
 // Step 2 — "Paraqit dhe publiko" (PDF p.29): badge, landing page, placements, device preview, test cart, checks.
+import { BRAND } from '@/brand';
 import type { ReactNode } from 'react';
 import { toast } from 'sonner';
 import { Copy, ExternalLink } from 'lucide-react';
@@ -104,7 +105,7 @@ export function PresentStep(p: PresentProps) {
       >
         <div id="of-landing" className="scroll-mt-32" />
         <div className="mb-4 flex min-w-0 items-center gap-2 rounded-lg bg-canvas/70 px-3 py-2 font-mono text-[12.5px] text-ink-soft">
-          <span className="truncate">denisicolor.com{url}</span>
+          <span className="truncate">{BRAND.domain}{url}</span>
         </div>
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_260px]">
           <div className="space-y-4">

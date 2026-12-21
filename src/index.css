@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ */
-/*  Design tokens — cool "workshop" palette built around Denisi navy    */
+/*  Design tokens — cool "workshop" palette; brand from src/brand.ts*/
 /*  Brand scale is overridable at runtime from Admin → Postavke.        */
 /* ------------------------------------------------------------------ */
 @theme {
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Montserrat Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --color-brand-50: #f0f4f9;
-  --color-brand-100: #dde6f1;
-  --color-brand-200: #bccde3;
-  --color-brand-300: #8eaacf;
-  --color-brand-400: #5a80b3;
-  --color-brand-500: #3b6398;
-  --color-brand-600: #264a78;
-  --color-brand-700: #1f3d63;
-  --color-brand-800: #1a3150;
-  --color-brand-900: #13243b;
+  --color-brand-50: #f4fbfa;
+  --color-brand-100: #e5f6f4;
+  --color-brand-200: #c5edea;
+  --color-brand-300: #93e1dc;
+  --color-brand-400: #2cbdb3;
+  --color-brand-500: #23948c;
+  --color-brand-600: #1b736d;
+  --color-brand-700: #145652;
+  --color-brand-800: #0e3d3a;
+  --color-brand-900: #092523;
 
   --color-ink: #121a24;
   --color-ink-soft: #2e3a48;
@@ -146,7 +146,7 @@
   .mask-fade-x {
     mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   }
-  /* Diagonal stripe motif from Denisi's social ads (navy / white, amber highlight) */
+  /* Diagonal stripe motif (brand / white, amber highlight) */
   .bg-stripes {
     background-image: repeating-linear-gradient(-55deg, rgb(255 255 255 / 0.055) 0 2px, transparent 2px 26px);
   }

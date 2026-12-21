@@ -14,7 +14,7 @@ import { NotFoundBlock } from '@/site/components/content/NotFoundBlock';
 import { C } from '@/site/components/content/dict';
 import { headingsOf, postHref, tagKey, usePublishedPosts } from '@/site/components/content/posts';
 import { usePageTitle } from '@/site/layout/SiteLayout';
-import { defineDict, useDict, useL, useLang } from '@/i18n';
+import { defineDict, interpolate, useDict, useL, useLang } from '@/i18n';
 import { useDb } from '@/store/db';
 import { siteDate } from '@/site/components/dates';
 import { cn } from '@/lib/utils';
@@ -31,7 +31,7 @@ const T = defineDict({
     nf_title: 'Ovaj savet je *zalutao*',
     nf_text: 'Članak je možda uklonjen ili mu je promenjena adresa. Pogledajte ostale savete.',
     nf_suggest: 'Možda vas zanima',
-    authorNote: 'Saveti iz prakse — iz prodavnice u Štimlju, za kupce širom Kosova.',
+    authorNote: 'Saveti iz prakse — iz prodavnice u {shopCity}, za kupce širom Kosova.',
   },
   sq: {
     blog: 'Këshilla',
@@ -44,7 +44,7 @@ const T = defineDict({
     nf_title: 'Kjo këshillë *ka humbur rrugën*',
     nf_text: 'Artikulli mund të jetë hequr ose adresa i është ndryshuar. Shikoni këshillat e tjera.',
     nf_suggest: 'Mund t’ju interesojë',
-    authorNote: 'Këshilla nga praktika — nga dyqani në Shtime, për klientë në të gjithë Kosovën.',
+    authorNote: 'Këshilla nga praktika — nga dyqani në {shopCity}, për klientë në të gjithë Kosovën.',
   },
   en: {
     blog: 'Advice',
@@ -57,7 +57,7 @@ const T = defineDict({
     nf_title: 'This article has *wandered off*',
     nf_text: 'It may have been removed or its address changed. Have a look at our other guides.',
     nf_suggest: 'You might like',
-    authorNote: 'Practical advice — from our shop in Shtime, for customers across Kosovo.',
+    authorNote: 'Practical advice — from our shop in {shopCity}, for customers across Kosovo.',
   },
 });
 
@@ -244,7 +244,7 @@ export default function PostPage() {
                 <span className="h-1 w-1 rounded-full bg-muted/40" />
                 <span className="inline-flex items-center gap-2 text-ink">
                   <AuthorAvatar name={post.author} className="h-8 w-8" />
-                  {post.author}
+                  {interpolate(post.author)}
                 </span>
                 <ShareButtons title={title} variant="pill" className="lg:hidden" />
               </div>
@@ -275,7 +275,7 @@ export default function PostPage() {
                   <AuthorAvatar name={post.author} className="h-14 w-14" />
                   <div>
                     <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">{t('by')}</div>
-                    <div className="mt-0.5 text-[16px] font-bold text-ink">{post.author}</div>
+                    <div className="mt-0.5 text-[16px] font-bold text-ink">{interpolate(post.author)}</div>
                     <div className="mt-0.5 max-w-[34ch] text-[13px] leading-snug text-muted">{t('authorNote')}</div>
                   </div>
                 </div>

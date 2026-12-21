@@ -5,14 +5,14 @@
 export type RoomType = 'living' | 'kitchen' | 'bedroom' | 'bathroom' | 'corridor' | 'office' | 'workshop' | 'terrace' | 'yard';
 export type Cct = 'warm' | 'neutral' | 'cool';
 export type StripType = '3000k' | '6500k-cob' | 'rgb';
-export type StreetModel = 'std' | 'novaled';
+export type StreetModel = 'std' | 'luvara';
 
 export const P = {
   sensor18: 'p-ndricues-senzor-18w',
   ceiling36: 'p-ndricues-tavani-36w',
   wall24: 'p-ndricues-muri-24w',
   street50: 'p-ndricues-rrugor-50w',
-  novaled50: 'p-ndricues-novaled-50w',
+  streetPro: 'p-ndricues-rrugor-pro',
   strip: 'p-led-shirit',
   profile: 'p-profil-alumini-led',
 } as const;
@@ -20,7 +20,7 @@ export const P = {
 /** Typical LED efficacy assumed for the ceiling / wall lights (lm per W). */
 export const EFFICACY = 90;
 /** Watts of each fixture (from the product specs). */
-export const WATTS: Record<string, number> = { [P.sensor18]: 18, [P.ceiling36]: 36, [P.wall24]: 24, [P.street50]: 50, [P.novaled50]: 50 };
+export const WATTS: Record<string, number> = { [P.sensor18]: 18, [P.ceiling36]: 36, [P.wall24]: 24, [P.street50]: 50, [P.streetPro]: 50 };
 
 export interface Preset {
   type: RoomType;
@@ -107,7 +107,7 @@ export function planRoom(room: Room, units: number): RoomPlan {
   const uf = utilisation(room);
   const mult = room.count * (room.type === 'yard' ? 1 : units);
   if (room.type === 'yard') {
-    const fixture = room.street === 'novaled' ? P.novaled50 : P.street50;
+    const fixture = room.street === 'luvara' ? P.streetPro : P.street50;
     return { room, preset: p, uf, lumens: null, fixture, perFixtureLm: null, qty: Math.max(1, Math.ceil(room.area / room.spacing)), stripM: 0, mult };
   }
   const lumens = (p.luxCalc * room.area) / uf;
@@ -158,7 +158,7 @@ export function buildLines(plans: RoomPlan[], housing: Housing): Line[] {
       add(P.profile, {}, 'm', pl.stripM * pl.mult, pl.room.id);
     }
   }
-  const order: string[] = [P.ceiling36, P.sensor18, P.wall24, P.street50, P.novaled50, P.strip, P.profile];
+  const order: string[] = [P.ceiling36, P.sensor18, P.wall24, P.street50, P.streetPro, P.strip, P.profile];
   return [...map.values()].sort((a, b) => order.indexOf(a.productId) - order.indexOf(b.productId) || a.key.localeCompare(b.key));
 }
 

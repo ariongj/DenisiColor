@@ -64,7 +64,7 @@ export function CategoryTiles({ variant = 'tile', limit, className }: { variant?
   return (
     <div className={cn('grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 xl:grid-cols-7', className)}>
       {list.map((c) => (
-        // Category pictures are crops of the shop's ads → shown whole, the label sits below
+        // Category pictures are shown whole, the label sits below
         <Link key={c.id} to={`/proizvodi/${c.slug}`} className="group flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-line transition-shadow hover:shadow-[0_20px_40px_-26px_rgba(19,36,59,0.5)]">
           <span className="relative block aspect-[4/5] overflow-hidden bg-sand">
             <Img src={c.image} small alt={l(c.name)} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]" />

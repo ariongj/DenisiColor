@@ -39,8 +39,8 @@ export function CategoryBanner({ category, products, sale }: { category: Categor
   const pill = 'inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-semibold text-white ring-1 ring-inset ring-white/15 backdrop-blur-md';
 
   return (
-    <section className="relative isolate overflow-hidden bg-brand-900">
-      <Img src="/images/hero/navy.webp" eager alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+    <section className="relative isolate overflow-hidden bg-brand-900 bg-linear-to-br from-brand-700 via-brand-800 to-brand-900">
+      <Img src="/images/hero/dark.webp" eager alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
       <div className="bg-stripes absolute inset-0 -z-10 opacity-70" />
       <div className="container-x grid items-center gap-10 pb-12 pt-7 sm:pb-14 sm:pt-9 lg:grid-cols-[1fr_auto]">
         <div>

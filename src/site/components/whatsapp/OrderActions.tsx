@@ -1,5 +1,5 @@
 // "Order by message" entry points: cart (drawer + page), checkout alternative, order-success follow-up.
-// Denisi Color already sells by WhatsApp — these turn the cart / order into a ready-made message.
+// The shop already sells by WhatsApp — these turn the cart / order into a ready-made message.
 import type { ReactNode } from 'react';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { useDict } from '@/i18n';

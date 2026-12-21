@@ -1,4 +1,4 @@
-// Ready-made WhatsApp messages for Denisi Color's "order by message" flow. Everything is plain text
+// Ready-made WhatsApp messages for the shop's "order by message" flow. Everything is plain text
 // (WhatsApp shows it as typed), built from the same totals the cart / checkout / order page show.
 import { useCallback } from 'react';
 import { useDict, useL, useLang } from '@/i18n';

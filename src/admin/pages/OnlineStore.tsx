@@ -1,6 +1,7 @@
 // Online Store → Tema (PDF pp.32, 37): current theme with a live thumbnail, theme settings for the PUBLIC site
 // (logo, brand colour, fonts, spacing — the CMS stays neutral), preferences (SEO, social image, maintenance mode,
 // languages), domain, and links to Editori + Slideshow & bannerë.
+import { TokenHint } from '@/admin/components/TokenHint';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { toast } from 'sonner';
@@ -15,7 +16,7 @@ import { Card, PageHeader, SaveBar, confirmDialog } from '@/admin/components/kit
 import { L10nInput } from '@/admin/components/L10nInput';
 import { ImageField } from '@/admin/components/media';
 import { adm } from '@/admin/i18n';
-import { LANGS, lt, useDict, useLang } from '@/i18n';
+import { interpolate, LANGS, lt, useDict, useLang } from '@/i18n';
 import { useDb } from '@/store/db';
 import { useCan, useSettings } from '@/store/hooks';
 import { activePlacements } from '@/lib/offers';
@@ -171,7 +172,7 @@ export default function OnlineStore() {
                   </div>
                   {normHex(form.brandColor) !== DEFAULT_BRAND && (
                     <Button variant="ghost" size="sm" shape="rounded" icon={<RotateCcw className="h-3.5 w-3.5" />} onClick={() => pickColor(DEFAULT_BRAND)}>
-                      {t('preset_denisi')}
+                      {t('preset_default')}
                     </Button>
                   )}
                 </div>
@@ -298,6 +299,7 @@ export default function OnlineStore() {
                   <div className="space-y-4">
                     <CountedInput id="seo-title" label={t('seoTitle')} value={form.seo.title} max={SEO_MAX.title} onChange={(v) => setForm((f) => ({ ...f, seo: { ...f.seo, title: v } }))} />
                     <CountedInput id="seo-desc" label={t('seoDesc')} value={form.seo.description} max={SEO_MAX.description} multiline onChange={(v) => setForm((f) => ({ ...f, seo: { ...f.seo, description: v } }))} />
+                    <TokenHint text={form.seo.title + form.seo.description} />
                   </div>
                   <div>
                     <div className="mb-1.5 text-[13px] font-semibold text-ink-soft">{t('seoPreview')}</div>
@@ -408,6 +410,7 @@ function ThemeCard() {
   const t = useDict(TH, 'admin');
   const ta = useDict(adm, 'admin');
   const lang = useLang('admin');
+  const shopName = useDb((s) => s.settings.companyName);
   const home = useDb((s) => s.home);
   const homeDraft = useDb((s) => s.homeDraft);
   const history = useDb((s) => s.homeHistory);
@@ -448,7 +451,7 @@ function ThemeCard() {
         <div className="flex flex-col p-5 sm:p-6">
           <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">{t('currentTheme')}</div>
           <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
-            <h2 className="text-[20px] font-bold tracking-tight text-ink">Denisi Color</h2>
+            <h2 className="text-[20px] font-bold tracking-tight text-ink">{shopName}</h2>
             <span className="inline-flex h-6 items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 text-[12px] font-semibold text-emerald-800 ring-1 ring-inset ring-emerald-700/15">
               <span className="h-2 w-2 rounded-full bg-emerald-600" /> {t('live')}
             </span>
@@ -637,7 +640,10 @@ function Palette({ hex }: { hex: string }) {
   );
 }
 
-const clip = (s: string, max: number) => (s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s);
+const clip = (raw: string, max: number) => {
+  const s = interpolate(raw);
+  return s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s;
+};
 
 function CountedInput({ id, label, value, max, onChange, multiline }: { id: string; label: string; value: string; max: number; onChange: (v: string) => void; multiline?: boolean }) {
   const t = useDict(TH, 'admin');

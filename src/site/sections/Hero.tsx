@@ -14,24 +14,24 @@ import { AdImage } from '@/site/components/AdImage';
 import { cn } from '@/lib/utils';
 
 const DURATION = 7000;
-const NAVY = '/images/hero/navy.webp';
+const DARK = '/images/hero/dark.webp';
 
 /**
  * A slide image is either a backdrop graphic (/images/hero/…) or a product / category picture.
- * Product pictures are square social-media ads with text baked in, so they are never stretched
- * full-bleed: they sit in a framed card next to the copy, over the navy backdrop.
+ * Product pictures are square studio shots, so they are never stretched
+ * full-bleed: they sit in a framed card next to the copy, over the brand backdrop.
  */
 function slideLayout(sl: HeroSlide) {
   const img = sl.image?.trim() ?? '';
   const backdrop = !img || img.includes('/images/hero/');
   return {
-    bg: backdrop && img ? img : NAVY,
+    bg: backdrop && img ? img : DARK,
     card: backdrop ? '' : img,
     light: backdrop && /\/hero\/light/.test(img),
   };
 }
 
-/** "*word*" → amber (dark slide) / navy (light slide) highlight with an underline bar. */
+/** "*word*" → amber (dark slide) / brand (light slide) highlight with an underline bar. */
 function Headline({ text, light }: { text: string; light: boolean }) {
   const parts = text.split(/(\*[^*]+\*)/g).filter(Boolean);
   return (
@@ -135,7 +135,7 @@ export function HeroSection({ slides, autoplay }: { slides: HeroSlide[]; autopla
 
   return (
     <section
-      className={cn('relative isolate overflow-hidden transition-colors duration-700', light ? 'bg-paper' : 'bg-brand-900')}
+      className={cn('relative isolate overflow-hidden transition-colors duration-700', light ? 'bg-paper' : 'bg-brand-900 bg-linear-to-br from-brand-700 via-brand-800 to-brand-900')}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >

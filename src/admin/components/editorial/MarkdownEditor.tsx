@@ -1,8 +1,9 @@
+import { TokenHint } from '@/admin/components/TokenHint';
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useActiveLangs } from '@/i18n/active';
 import { Bold, ChevronDown, CircleHelp, Columns2, Copy, Eye, Heading2, Heading3, Info, Italic, Link2, List, ListOrdered, PenLine, TextQuote } from 'lucide-react';
 import { Markdown } from '@/components/ui/Markdown';
-import { useDict, useLang } from '@/i18n';
+import { interpolate, useDict, useLang } from '@/i18n';
 import type { L10n, Lang } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { ed } from './i18n';
@@ -48,8 +49,8 @@ export function MarkdownEditor({
 
   const v = value ?? { me: '', sq: '', en: '' };
   const text = v[lang] ?? '';
-  const usingFallback = lang !== 'me' && !text.trim() && !!v.me.trim();
-  const previewSource = usingFallback ? v.me : text;
+  const usingFallback = lang !== 'sq' && !text.trim() && !!(v.sq || v.me).trim();
+  const previewSource = interpolate(usingFallback ? v.sq || v.me : text);
   const words = countWords(previewSource);
 
   const commit = (next: string, selStart?: number, selEnd?: number) => {
@@ -225,6 +226,8 @@ export function MarkdownEditor({
         </div>
       </header>
 
+      <TokenHint text={text} className="border-b border-line/70 bg-canvas/40 px-5 py-2 text-[12px] text-muted" />
+
       {/* Toolbar */}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line/70 bg-canvas/40 px-3 py-2 sm:px-4">
         <div className="flex rounded-lg bg-canvas p-0.5">
@@ -286,7 +289,7 @@ export function MarkdownEditor({
               onChange={(e) => commit(e.target.value)}
               onKeyDown={onKeyDown}
               spellCheck={lang !== 'sq'}
-              placeholder={usingFallback ? v.me.slice(0, 220) + '…' : '## …'}
+              placeholder={usingFallback ? (v.sq || v.me).slice(0, 220) + '…' : '## …'}
               className={cn(
                 'block w-full resize-y bg-white px-5 py-4 font-mono text-[13px] leading-[1.75] text-ink-soft outline-none placeholder:text-muted/45',
                 mode === 'split' && 'lg:h-full lg:resize-none',

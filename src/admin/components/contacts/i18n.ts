@@ -2,7 +2,7 @@ import { defineDict } from '@/i18n';
 
 /**
  * Labels shared by the contacts inbox, the inquiry drawer and the B2B quotes (PDF pp.43–44).
- * Albanian follows the proposal wording: E re · E caktuar · Në trajtim · E mbyllur; Kontakt · B2B · Takim · Konsultë (the `measurement` kind is Denisi's consultation request).
+ * Albanian follows the proposal wording: E re · E caktuar · Në trajtim · E mbyllur; Kontakt · B2B · Takim · Konsultë (the `measurement` kind is the shop's consultation request).
  */
 export const cx = defineDict({
   me: {

@@ -32,7 +32,7 @@ import { DensityToggle, FilterButton, FilterPills, SortSelect, type Pill } from 
 import { HelpBand } from '@/site/components/shop/HelpBand';
 
 const PAGE = 24;
-const DENSITY_KEY = 'denisi-shop-cols';
+const DENSITY_KEY = 'koncept-shop-cols';
 
 function readDensity(): 3 | 4 {
   try {

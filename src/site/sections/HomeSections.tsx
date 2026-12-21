@@ -263,7 +263,7 @@ export function FeaturedSection({ data }: { data: DataOf<'featured'> }) {
   const h = useDict(H);
   const products = useActiveProducts();
   const [mode, setMode] = useState<FeatMode>(data.mode);
-  // Only tabs that have products (Denisi rarely runs sales → no empty "On sale" tab)
+  // Only tabs that have products (the shop rarely runs sales → no empty "On sale" tab)
   const tabs = useMemo(
     () => (data.mode === 'manual' ? (['manual', 'bestsellers', 'sale', 'new'] as FeatMode[]) : (['bestsellers', 'sale', 'new'] as FeatMode[])).filter((m) => m === data.mode || pickProducts(products, m, data.productIds).length > 0),
     [data.mode, data.productIds, products],
@@ -323,7 +323,7 @@ export function PromoSection({ data }: { data: DataOf<'promo'> }) {
         <Reveal>
           <div className="relative grid overflow-hidden rounded-[28px] bg-brand-900 lg:grid-cols-2">
             <div className="bg-stripes pointer-events-none absolute inset-0" />
-            {/* Product ads are square → framed, not stretched */}
+            {/* Product pictures are square → framed, not stretched */}
             <div className="relative grid place-items-center p-6 sm:p-10 lg:order-2 lg:p-12">
               <Stripes className="absolute -right-8 top-0 h-full w-72 opacity-90" />
               <div className="relative w-full max-w-[420px] -rotate-2 overflow-hidden rounded-[22px] bg-white p-2 shadow-[0_40px_80px_-30px_rgb(5_14_28/0.7)]">
@@ -492,7 +492,7 @@ export function ServicesSection({ data }: { data: DataOf<'services'> }) {
 }
 
 /* ------------------------------------------------------------------ */
-/** Denisi Color has no project gallery (the /projekti route redirects) — the section renders nothing. */
+/** The shop has no project gallery (the /projekti route redirects) — the section renders nothing. */
 export function ProjectsSection(_props: { data: DataOf<'projects'> }) {
   return null;
 }
@@ -616,7 +616,7 @@ export function InstagramSection({ data }: { data: DataOf<'instagram'> }) {
   const l = useL();
   const h = useDict(H);
   const settings = useSettings();
-  // Instagram when the shop has one, otherwise their Facebook page (Denisi Color is on Facebook only)
+  // Instagram when the shop has one, otherwise their Facebook page (the shop is on Facebook only)
   const ig = settings.instagram.trim();
   const url = ig ? `https://www.instagram.com/${ig}/` : settings.facebook?.trim() ?? '';
   const images = data.images.filter(Boolean);

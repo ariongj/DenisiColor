@@ -1,3 +1,4 @@
+import { variantImage } from '@/lib/pricing';
 import { Link, useNavigate } from 'react-router';
 import { toast } from 'sonner';
 import { ClipboardList, ListPlus, RotateCcw } from 'lucide-react';
@@ -158,7 +159,7 @@ export function ListPanel({
               return (
                 <li key={x.key} className="flex gap-3 px-4 py-3.5 sm:px-5">
                   <Link to={`/proizvod/${p.slug}`} className="shrink-0">
-                    <AdImage src={p.images[0]} small alt={l(p.name)} className="h-14 w-14 rounded-xl ring-1 ring-line" />
+                    <AdImage src={variantImage(p, x.options)} small alt={l(p.name)} className="h-14 w-14 rounded-xl ring-1 ring-line" />
                   </Link>
                   <div className="min-w-0 flex-1">
                     <Link to={`/proizvod/${p.slug}`} className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink hover:text-brand-700">

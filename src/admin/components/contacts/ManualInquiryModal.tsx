@@ -245,7 +245,7 @@ export function ManualInquiryModal({ open, onClose, onCreated }: { open: boolean
               <option key={c} value={c} />
             ))}
           </datalist>
-          {kind === 'b2b' && <CInput label={t('company')} required value={form.company} onChange={set('company')} error={errors.company} wrapClassName="sm:col-span-2" placeholder="d.o.o." />}
+          {kind === 'b2b' && <CInput label={t('company')} required value={form.company} onChange={set('company')} error={errors.company} wrapClassName="sm:col-span-2" placeholder="sh.p.k." />}
           <CSelect label={t('service')} value={form.service} onChange={set('service')}>
             <option value="">{t('serviceAny')}</option>
             {categories.map((c) => (

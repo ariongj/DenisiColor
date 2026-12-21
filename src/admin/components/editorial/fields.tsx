@@ -2,7 +2,7 @@ import { useId, type InputHTMLAttributes, type ReactNode } from 'react';
 import { CircleAlert, CircleCheck, ExternalLink, RefreshCw, Sparkles, Trash2 } from 'lucide-react';
 import { Hint, Label, Switch } from '@/components/ui/Field';
 import { Button, buttonClass } from '@/components/ui/Button';
-import { useDict } from '@/i18n';
+import { interpolate, useDict } from '@/i18n';
 import type { L10n, Lang } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { href as withBase } from '@/lib/paths';
@@ -300,7 +300,7 @@ export function SearchPreview({ domain, path, title, description, className }: {
         <div className="flex items-center gap-2.5">
           <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white text-[11px] font-extrabold text-brand-700 ring-1 ring-line">S</span>
           <div className="min-w-0 leading-tight">
-            <div className="truncate text-[13px] font-medium text-ink">Denisi Color</div>
+            <div className="truncate text-[13px] font-medium text-ink">{interpolate('{shop}')}</div>
             <div className="truncate text-[12px] text-muted">
               https://{domain}
               {path.filter(Boolean).map((p, i) => (

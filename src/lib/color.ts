@@ -1,6 +1,7 @@
 // Build a 50–900 brand scale from a single hex so the client can re-colour the
 // whole site from Admin → Postavke and see it update live.
 import type { CSSProperties } from 'react';
+import { BRAND } from '@/brand';
 
 function hexToHsl(hex: string): [number, number, number] {
   const m = hex.replace('#', '');
@@ -57,7 +58,7 @@ export function brandScale(hex: string): Record<string, string> {
   };
 }
 
-export const DEFAULT_BRAND = '#264a78';
+export const DEFAULT_BRAND = BRAND.color;
 
 /* ------------------------------------------------------------------ */
 /* CMS v2: the admin is neutral — black, grey, white (proposal p.07).   */
@@ -65,7 +66,7 @@ export const DEFAULT_BRAND = '#264a78';
 /* 700 = #000) and the warm tokens to neutral ones, so every            */
 /* `bg-brand-600` / `Button variant="primary"` renders black there.     */
 /* The storefront (and the builder's preview iframe, which is its own   */
-/* document) keeps the Denisi Color brand.                              */
+/* document) keeps the the shop brand.                              */
 /* ------------------------------------------------------------------ */
 export const NEUTRAL_SCALE: Record<string, string> = {
   50: '#f7f7f7',
@@ -106,14 +107,14 @@ function setThemeColor(color: string) {
 
 /**
  * Apply the store's brand colour to the document. While the neutral admin theme is on, the colour is only
- * remembered (and applied when leaving /admin) — the CMS never turns red.
+ * remembered (and applied when leaving /admin) — the CMS stays neutral.
  */
 export function applyBrand(hex: string) {
   brandHex = isHex(hex) ? hex : DEFAULT_BRAND;
   if (!adminMode) setScale(brandScale(brandHex));
 }
 
-/** Switch the neutral CMS theme on (route starts with /admin) or off (storefront: Denisi brand restored). */
+/** Switch the neutral CMS theme on (route starts with /admin) or off (storefront: the shop brand restored). */
 export function setAdminTheme(on: boolean) {
   const root = document.documentElement;
   adminMode = on;
@@ -126,7 +127,7 @@ export function setAdminTheme(on: boolean) {
     for (const k of Object.keys(ADMIN_TOKENS)) root.style.removeProperty(k);
     delete root.dataset.admin;
     setScale(brandScale(brandHex));
-    setThemeColor('#F7F3EE');
+    setThemeColor(brandScale(brandHex)[900]);
   }
 }
 

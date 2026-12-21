@@ -1,3 +1,4 @@
+import { variantImage } from '@/lib/pricing';
 import { Link, useNavigate } from 'react-router';
 import { ShoppingBag, Trash2, Truck, Wrench, ArrowRight } from 'lucide-react';
 import { Drawer } from '@/components/ui/Overlay';
@@ -46,7 +47,7 @@ export function CartLine({ line, compact }: { line: PricedLine; compact?: boolea
   return (
     <div className="flex gap-4 py-5">
       <Link to={`/proizvod/${p.slug}`} onClick={() => setCartOpen(false)} className="h-24 w-20 shrink-0 overflow-hidden rounded-xl bg-sand sm:h-28 sm:w-24">
-        <Img src={p.images[0]} small alt="" className="h-full w-full object-cover" />
+        <Img src={variantImage(p, line.item.options)} small alt="" className="h-full w-full object-cover" />
       </Link>
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-3">

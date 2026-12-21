@@ -12,7 +12,7 @@ import { usePageTitle } from '@/site/layout/SiteLayout';
 import { useDict, useL, useLang } from '@/i18n';
 import { useUi } from '@/store/ui';
 import { useActiveProducts, useCategory, useProduct } from '@/store/hooks';
-import { optionsLabel } from '@/lib/pricing';
+import { optionsLabel, variantImage, variantIndex } from '@/lib/pricing';
 import { money, num, unitLabel } from '@/lib/format';
 import { PD, packWord } from '@/site/components/product/dict';
 import { useConfigurator } from '@/site/components/product/useConfigurator';
@@ -114,7 +114,7 @@ function ProductView({ product }: { product: Product }) {
         <div className="mt-6 grid gap-8 sm:mt-8 lg:grid-cols-12 lg:gap-12 xl:gap-16">
           <div className="lg:col-span-7">
             <div className="lg:sticky lg:top-[100px]">
-              <Gallery images={product.images} alt={l(product.name)} />
+              <Gallery images={product.images} alt={l(product.name)} active={variantIndex(product, cfg.options)} />
             </div>
           </div>
           <div className="lg:col-span-5">
@@ -147,7 +147,7 @@ function ProductView({ product }: { product: Product }) {
       <Modal open={quoteOpen} onClose={() => setQuoteOpen(false)} title={t('quoteTitle')} description={t('quoteText')} size="lg">
         <div className="p-4 sm:p-6">
           <div className="mb-4 flex items-center gap-3 rounded-2xl bg-sand/60 p-3">
-            <img src={product.images[0]} alt="" className="h-14 w-14 rounded-xl object-cover" />
+            <img src={variantImage(product, cfg.options)} alt="" className="h-14 w-14 rounded-xl object-cover" />
             <div className="min-w-0">
               <div className="truncate text-[14px] font-semibold text-ink">{l(product.name)}</div>
               <div className="truncate text-[12.5px] text-muted">{opts || `${t('sku')}: ${product.sku}`}</div>

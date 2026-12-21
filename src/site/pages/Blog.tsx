@@ -10,7 +10,7 @@ import { AuthorAvatar, PostCard, PostMeta } from '@/site/components/content/Post
 import { C } from '@/site/components/content/dict';
 import { postHref, tagKey, telHref, usePublishedPosts } from '@/site/components/content/posts';
 import { usePageTitle } from '@/site/layout/SiteLayout';
-import { defineDict, useDict, useL } from '@/i18n';
+import { defineDict, interpolate, useDict, useL } from '@/i18n';
 import { useSettings } from '@/store/hooks';
 import { cn } from '@/lib/utils';
 
@@ -101,7 +101,7 @@ function FeaturedPost({ post }: { post: Post }) {
         <div className="mt-auto flex items-center justify-between gap-4 border-t border-line pt-6 max-lg:mt-8">
           <span className="flex items-center gap-3 text-[14px] font-semibold text-ink">
             <AuthorAvatar name={post.author} className="h-10 w-10" />
-            {post.author}
+            {interpolate(post.author)}
           </span>
           <span className="inline-flex items-center gap-3 text-sm font-semibold text-ink">
             <span className="hidden sm:inline">{c('readArticle')}</span>

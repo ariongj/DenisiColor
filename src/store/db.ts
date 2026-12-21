@@ -6,11 +6,12 @@ import type {
   PaymentMethod, Post, Product, Project, ReturnRequest, ReturnStatus, Settings,
 } from '@/lib/types';
 import { createSeed, DB_VERSION } from '@/data/seed';
-import { priceCart } from '@/lib/pricing';
+import { priceCart, variantImage } from '@/lib/pricing';
 import { refundForLines } from '@/lib/orders';
 import { checkBooking, type BookingConflict } from '@/lib/bookings';
 import { isTracked } from '@/lib/inventory';
-import { lt } from '@/i18n';
+import { lt, setShopTokens } from '@/i18n';
+import { cleanSearch, personalSettings, readPersonal } from '@/lib/personalise';
 import { round2, uid } from '@/lib/utils';
 import { safeStorage } from './storage';
 import { useUi } from './ui';
@@ -234,7 +235,7 @@ function buildOrder(s: Db, input: PlaceOrderInput, extra: { customLines?: DraftO
     productId: l.product.id,
     sku: l.product.sku,
     name: lt(l.product.name, input.lang),
-    image: l.product.images[0] ?? '',
+    image: variantImage(l.product, l.item.options),
     unit: l.product.unit,
     packSize: l.product.packSize,
     qty: l.item.qty,
@@ -725,7 +726,7 @@ export const useDb = create<DbStore>()(
       },
     }),
     {
-      name: 'denisi-db',
+      name: 'koncept-db',
       version: DB_VERSION,
       storage: createJSONStorage(() => safeStorage),
       partialize: (s) => Object.fromEntries(DATA_KEYS.map((k) => [k, s[k]])) as unknown as DbStore,
@@ -734,6 +735,19 @@ export const useDb = create<DbStore>()(
     },
   ),
 );
+
+// Personalised demo link (/?dyqani=…) → saved into Settings once, then dropped from the address bar.
+const personal = typeof window === 'undefined' ? null : readPersonal(window.location.search);
+if (personal) {
+  useDb.getState().updateSettings(personalSettings(personal, useDb.getState().settings));
+  window.history.replaceState(window.history.state, '', window.location.pathname + cleanSearch(window.location.search) + window.location.hash);
+}
+
+// Texts resolve {shop}, town… from Settings — keep them in step with every change.
+setShopTokens(useDb.getState().settings);
+useDb.subscribe((s, prev) => {
+  if (s.settings !== prev.settings) setShopTokens(s.settings);
+});
 
 /** Convenience non-reactive accessor */
 export const db = () => useDb.getState();

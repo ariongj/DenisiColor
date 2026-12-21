@@ -2,6 +2,7 @@
 // dhe overrides të tregut … Shuma fikse në valuta të ndryshme kërkon politikë konvertimi dhe rrumbullakimi të ruajtur."
 // `Market` (lib/types) holds the core fields; the per-market overrides below are stored on the same objects
 // (MarketX is a structural extension, so it still saves through updateSettings({ markets })).
+import { BRAND } from '@/brand';
 import type { L10n, Lang, Market } from '@/lib/types';
 
 export type Rounding = 'none' | '0.99' | '1' | '10' | '100';
@@ -34,9 +35,9 @@ export const COUNTRIES: Record<string, L10n> = {
 };
 
 const DEFAULTS: Record<string, Partial<MarketX>> = {
-  'mk-xk': { domain: 'denisicolor.com', defaultLang: 'sq', fxRate: 1, rounding: 'none', shipping: { mode: 'zones' }, catalog: 'all' },
-  'mk-al': { domain: 'denisicolor.com/al', defaultLang: 'sq', fxRate: 100, rounding: '10', shipping: { mode: 'flat', fee: 1500, days: '2–4' }, catalog: 'stock' },
-  'mk-mk': { domain: 'denisicolor.com/mk', defaultLang: 'sq', fxRate: 61.5, rounding: '10', shipping: { mode: 'flat', fee: 600, days: '2–4' }, catalog: 'stock' },
+  'mk-xk': { domain: BRAND.domain, defaultLang: 'sq', fxRate: 1, rounding: 'none', shipping: { mode: 'zones' }, catalog: 'all' },
+  'mk-al': { domain: `${BRAND.domain}/al`, defaultLang: 'sq', fxRate: 100, rounding: '10', shipping: { mode: 'flat', fee: 1500, days: '2–4' }, catalog: 'stock' },
+  'mk-mk': { domain: `${BRAND.domain}/mk`, defaultLang: 'sq', fxRate: 61.5, rounding: '10', shipping: { mode: 'flat', fee: 600, days: '2–4' }, catalog: 'stock' },
 };
 const GENERIC: Partial<MarketX> = { domain: '', fxRate: 1, rounding: 'none', shipping: { mode: 'flat', fee: 0, days: '' }, catalog: 'stock' };
 

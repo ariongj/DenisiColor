@@ -1,3 +1,4 @@
+import { BRAND } from '@/brand';
 import type { CmsPage, Coupon, HomeSection, L10n, Post, Project, Settings } from '@/lib/types';
 
 const T = (me: string, sq: string, en: string): L10n => ({ me, sq, en });
@@ -6,63 +7,63 @@ const T = (me: string, sq: string, en: string): L10n => ({ me, sq, en });
 /* Settings (placeholders marked in Admin → Postavke)                  */
 /* ------------------------------------------------------------------ */
 export const DEFAULT_SETTINGS: Settings = {
-  companyName: 'Denisi Color',
-  legalName: 'Denisi Color',
+  companyName: BRAND.name,
+  legalName: BRAND.name,
   tagline: T('Alati, rasveta i radna odeća', 'Vegla, ndriçim dhe veshje pune', 'Tools, lighting & workwear'),
   about: T(
-    'Denisi Color je prodavnica iz Štimlja za alat, rasvetu, LED opremu, radnu odeću, grejanje i protivpožarnu opremu — uz boje, lakove i fasade. Porudžbine primamo porukom, telefonom i online, a dostavljamo širom Kosova.',
-    'Denisi Color është dyqan në Shtime për vegla, ndriçim, pajisje LED, veshje pune, ngrohje dhe pajisje kundër zjarrit — si dhe ngjyra, llaqe e fasada. Porositë i pranojmë me mesazh, telefon dhe online, dhe dërgojmë në të gjithë Kosovën.',
-    'Denisi Color is a shop in Shtime for tools, lighting, LED supplies, workwear, heating and fire-safety equipment — plus paints, varnishes and facade products. We take orders by message, phone and online, and deliver across Kosovo.',
+    '{shop} je prodavnica ({shopCity}) za alat, rasvetu, LED opremu, radnu odeću, grejanje i protivpožarnu opremu — uz boje, lakove i fasade. Porudžbine primamo porukom, telefonom i online, a dostavljamo širom Kosova.',
+    '{shop} është dyqan në {shopCity} për vegla, ndriçim, pajisje LED, veshje pune, ngrohje dhe pajisje kundër zjarrit — si dhe ngjyra, llaqe e fasada. Porositë i pranojmë me mesazh, telefon dhe online, dhe dërgojmë në të gjithë Kosovën.',
+    '{shop} is a shop in {shopCity} for tools, lighting, LED supplies, workwear, heating and fire-safety equipment — plus paints, varnishes and facade products. We take orders by message, phone and online, and deliver across Kosovo.',
   ),
-  email: 'denisicolor21@gmail.com',
-  phone: '+383 45 648 117',
+  email: BRAND.email,
+  phone: BRAND.phone,
   phone2: '',
-  whatsapp: '+383 45 648 117',
-  address: 'Rr. Komandant Kumanova',
-  city: 'Shtime',
-  mapUrl: 'https://maps.google.com/?q=Komandant+Kumanova,+Shtime,+Kosovo',
+  whatsapp: BRAND.phone,
+  address: BRAND.address,
+  city: BRAND.city,
+  mapUrl: `https://maps.google.com/?q=${encodeURIComponent(`${BRAND.city}, Kosovo`)}`,
   hours: T('Pon–Sub 07–19h · Ned zatvoreno', 'Hën–Sht 07:00–19:00 · E diel mbyllur', 'Mon–Sat 7am–7pm · Sun closed'),
   pib: 'NUI 81XXXXXXX',
   pdv: 'TVSH 33XXXXXX',
   bankName: 'Banka (shembull)',
   bankAccount: '1110-XXXX-XXXX-XXXX',
   instagram: '',
-  facebook: 'https://www.facebook.com/profile.php?id=100037567517631',
+  facebook: '',
   currency: 'EUR',
   vatRate: 18,
   freeShippingThreshold: 50,
   shippingZones: [
-    { id: 'z1', name: 'Shtime dhe rrethina', cities: ['Shtime', 'Lipjan', 'Ferizaj', 'Suharekë'], fee: 2, days: '1' },
-    { id: 'z2', name: 'Prishtina dhe qendra', cities: ['Prishtinë', 'Fushë Kosovë', 'Obiliq', 'Drenas', 'Podujevë', 'Graçanicë'], fee: 3, days: '1–2' },
+    { id: 'z1', name: 'Prishtina dhe rrethina', cities: ['Prishtinë', 'Fushë Kosovë', 'Obiliq', 'Lipjan', 'Graçanicë'], fee: 2, days: '1' },
+    { id: 'z2', name: 'Qendra dhe lindja', cities: ['Ferizaj', 'Shtime', 'Gjilan', 'Drenas', 'Podujevë', 'Vushtrri', 'Suharekë'], fee: 3, days: '1–2' },
     {
       id: 'z3',
       name: 'Pjesa tjetër e Kosovës',
-      cities: ['Prizren', 'Pejë', 'Gjakovë', 'Mitrovicë', 'Gjilan', 'Vushtrri', 'Rahovec', 'Malishevë', 'Skenderaj', 'Kamenicë', 'Viti', 'Deçan', 'Istog', 'Klinë', 'Kaçanik', 'Dragash'],
+      cities: ['Prizren', 'Pejë', 'Gjakovë', 'Mitrovicë', 'Rahovec', 'Malishevë', 'Skenderaj', 'Kamenicë', 'Viti', 'Deçan', 'Istog', 'Klinë', 'Kaçanik', 'Dragash'],
       fee: 4,
       days: '1–3',
     },
   ],
-  pickupAddress: 'Rr. Komandant Kumanova, Shtime',
+  pickupAddress: `${BRAND.address}, ${BRAND.city}`,
   payments: { cod: true, bank: true, card: true },
   languages: { me: false, sq: true, en: true },
   announcements: [
     T('Dostava širom Kosova — poručite online ili porukom', 'Dërgesë në të gjithë Kosovën — porositni online ose me mesazh', 'Delivery across Kosovo — order online or by message'),
-    T('Nove softshell jakne — 26 €', 'Jakne të reja Softshell — 26 €', 'New softshell jackets — €26'),
-    T('Pon–Sub 07–19h · +383 45 648 117', 'Hën–Sht 07:00–19:00 · +383 45 648 117', 'Mon–Sat 7am–7pm · +383 45 648 117'),
+    T('Nove softshell jakne — 32 €', 'Jakne të reja Softshell — 32 €', 'New softshell jackets — €32'),
+    T('Pon–Sub 07–19h · {shopPhone}', 'Hën–Sht 07:00–19:00 · {shopPhone}', 'Mon–Sat 7am–7pm · {shopPhone}'),
   ],
-  brandColor: '#264a78',
+  brandColor: BRAND.color,
   demoBanner: true,
   seo: {
-    title: 'Denisi Color — Vegla, ndriçim dhe veshje pune në Shtime',
-    description: 'Denisi Color, Shtime: vegla Bosch, ndriçim LED, LED shirita, veshje pune, kamina me dru dhe bombola zjarri. Porosi online dhe dërgesë në të gjithë Kosovën.',
+    title: '{shop} — Vegla, ndriçim dhe veshje pune në {shopCity}',
+    description: '{shop}, {shopCity}: vegla, ndriçim LED, LED shirita, veshje pune, kamina me dru dhe bombola zjarri. Porosi online dhe dërgesë në të gjithë Kosovën.',
   },
-  adminEmail: 'admin@denisicolor.com',
+  adminEmail: `admin@${BRAND.domain}`,
 
   /* ---- CMS v2 ---- */
   timezone: 'Europe/Belgrade',
-  orderPrefix: 'DC-',
+  orderPrefix: BRAND.orderPrefix,
   locations: [
-    { id: 'loc-shtime', name: 'Dyqani Shtime', address: 'Rr. Komandant Kumanova', city: 'Shtime', pickup: true, isDefault: true },
+    { id: 'loc-kryesor', name: 'Dyqani kryesor', address: BRAND.address, city: BRAND.city, pickup: true, isDefault: true },
   ],
   notifications: [
     { id: 'nt-order', event: 'order_placed', enabled: true, recipients: 'customer', subject: T('Primili smo vašu porudžbinu {number}', 'E morëm porosinë tuaj {number}', 'We received your order {number}') },
@@ -97,8 +98,7 @@ export const DEFAULT_SETTINGS: Settings = {
 /* ------------------------------------------------------------------ */
 /* Homepage sections                                                   */
 /* ------------------------------------------------------------------ */
-// Only facts from the shop's public page (range, brands, hours, delivery across Kosovo, the three
-// workwear prices). Sections that don't fit Denisi (portfolio, Instagram) stay in the list for the
+// Sections a small shop rarely needs on day one (portfolio, Instagram) stay in the list for the
 // homepage builder but are switched off; `services`, `process`, `stats` and `faq` also feed /usluge and /o-nama.
 export function buildHome(_now = new Date()): HomeSection[] {
   return [
@@ -111,13 +111,13 @@ export function buildHome(_now = new Date()): HomeSection[] {
         slides: [
           {
             id: 's1',
-            image: '/images/hero/navy.webp',
-            eyebrow: T('Denisi Color · Štimlje', 'Denisi Color · Shtime', 'Denisi Color · Shtime'),
+            image: '/images/hero/dark.webp',
+            eyebrow: T('{shop} · {shopCity}', '{shop} · {shopCity}', '{shop} · {shopCity}'),
             title: T('Alat, rasveta i *radna odeća*.', 'Vegla, ndriçim dhe *veshje pune*.', 'Tools, lighting & *workwear*.'),
             subtitle: T(
-              'U Štimlju i širom Kosova — poručite online, porukom na WhatsApp ili telefonom, a mi dostavljamo do vaših vrata.',
-              'Në Shtime dhe në gjithë Kosovën — porositni online, me mesazh në WhatsApp ose në telefon, dhe ne jua dërgojmë deri te dera.',
-              'In Shtime and across Kosovo — order online, by WhatsApp message or by phone, and we deliver to your door.',
+              'U {shopCity} i širom Kosova — poručite online, porukom na WhatsApp ili telefonom, a mi dostavljamo do vaših vrata.',
+              'Në {shopCity} dhe në gjithë Kosovën — porositni online, me mesazh në WhatsApp ose në telefon, dhe ne jua dërgojmë deri te dera.',
+              'In {shopCity} and across Kosovo — order online, by WhatsApp message or by phone, and we deliver to your door.',
             ),
             primary: { label: T('Pogledajte proizvode', 'Shikoni produktet', 'Browse products'), href: '/proizvodi' },
             secondary: { label: T('Probajte boju', 'Provo ngjyrën', 'Try a colour'), href: '/ngjyra' },
@@ -126,18 +126,18 @@ export function buildHome(_now = new Date()): HomeSection[] {
             id: 's2',
             image: '/images/hero/light.webp',
             eyebrow: T('Radna odeća', 'Veshje pune', 'Workwear'),
-            title: T('Softshell jakne — *26 €*.', 'Jakne Softshell — *26 €*.', 'Softshell jackets — *€26*.'),
+            title: T('Softshell jakne — *32 €*.', 'Jakne Softshell — *32 €*.', 'Softshell jackets — *€32*.'),
             subtitle: T(
-              'Radni duksevi od 16 € u četiri boje i Kapriol duks za 35 € — veličine potvrđujemo pri porudžbini.',
-              'Duksa pune nga 16 € në katër ngjyra dhe duksi Kapriol 35 € — madhësitë i konfirmojmë me porosinë.',
-              'Work sweatshirts from €16 in four colours and the Kapriol top at €35 — sizes confirmed with your order.',
+              'Radni duksevi od 19 € u četiri boje i Ferrano duks za 42 € — veličine od S do XXL.',
+              'Duksa pune nga 19 € në katër ngjyra dhe duksi Ferrano 42 € — madhësitë nga S deri XXL.',
+              'Work sweatshirts from €19 in four colours and the Ferrano top at €42 — sizes S to XXL.',
             ),
             primary: { label: T('Radna odeća', 'Shikoni veshjet', 'Shop workwear'), href: '/proizvodi/veshje-pune' },
             secondary: { label: T('Softshell jakna', 'Jakne Softshell', 'Softshell jacket'), href: '/proizvod/jakne-pune-softshell' },
           },
           {
             id: 's3',
-            image: '/images/hero/navy.webp',
+            image: '/images/hero/dark.webp',
             eyebrow: T('Rasveta i LED', 'Ndriçim & LED', 'Lighting & LED'),
             title: T('Pravo svetlo za *svaki prostor*.', 'Drita e duhur për *çdo hapësirë*.', 'The right light for *every space*.'),
             subtitle: T(
@@ -157,10 +157,10 @@ export function buildHome(_now = new Date()): HomeSection[] {
       enabled: true,
       data: {
         items: [
-          { icon: 'Truck', title: T('Dostava širom Kosova', 'Dërgesë në gjithë Kosovën', 'Delivery across Kosovo'), text: T('Ili preuzmite porudžbinu u Štimlju', 'Ose merreni porosinë në dyqan në Shtime', 'Or collect your order in Shtime') },
+          { icon: 'Truck', title: T('Dostava širom Kosova', 'Dërgesë në gjithë Kosovën', 'Delivery across Kosovo'), text: T('Ili preuzmite porudžbinu u {shopCity}', 'Ose merreni porosinë në dyqan në {shopCity}', 'Or collect your order in {shopCity}') },
           { icon: 'Phone', title: T('Porudžbina porukom', 'Porosi me mesazh', 'Order by message'), text: T('WhatsApp, Facebook, telefon ili online', 'WhatsApp, Facebook, telefon ose online', 'WhatsApp, Facebook, phone or online') },
-          { icon: 'Award', title: T('Poznati brendovi', 'Marka të njohura', 'Trusted brands'), text: T('Bosch, Kapriol, PARKSIDE, Novaled', 'Bosch, Kapriol, PARKSIDE, Novaled', 'Bosch, Kapriol, PARKSIDE, Novaled') },
-          { icon: 'Clock', title: T('Pon–Sub 07–19h', 'Hën–Sht 07:00–19:00', 'Mon–Sat 7am–7pm'), text: T('Rr. Komandant Kumanova, Štimlje', 'Rr. Komandant Kumanova, Shtime', 'Rr. Komandant Kumanova, Shtime') },
+          { icon: 'Award', title: T('Za svaki posao', 'Për çdo punë', 'For every job'), text: T('Alat, rasveta, radna odeća i boje', 'Vegla, ndriçim, veshje pune dhe ngjyra', 'Tools, lighting, workwear and paints') },
+          { icon: 'Clock', title: T('Pon–Sub 07–19h', 'Hën–Sht 07:00–19:00', 'Mon–Sat 7am–7pm'), text: T('{shopAddress}, {shopCity}', '{shopAddress}, {shopCity}', '{shopAddress}, {shopCity}') },
         ],
       },
     },
@@ -172,9 +172,9 @@ export function buildHome(_now = new Date()): HomeSection[] {
         eyebrow: T('Asortiman', 'Asortimenti', 'Our range'),
         title: T('Šta vam je potrebno *danas*?', 'Çfarë ju duhet *sot*?', 'What do you need *today*?'),
         subtitle: T(
-          'Sedam kategorija — od radne odeće i Bosch alata do LED rasvete, peći na drva i aparata za gašenje požara.',
-          'Shtatë kategori — nga veshjet e punës dhe veglat Bosch te ndriçimi LED, kaminat me dru dhe bombolat e zjarrit.',
-          'Seven categories — from workwear and Bosch tools to LED lighting, wood stoves and fire extinguishers.',
+          'Sedam kategorija — od radne odeće i alata do LED rasvete, peći na drva i aparata za gašenje požara.',
+          'Shtatë kategori — nga veshjet e punës dhe veglat te ndriçimi LED, kaminat me dru dhe bombolat e zjarrit.',
+          'Seven categories — from workwear and tools to LED lighting, wood stoves and fire extinguishers.',
         ),
       },
     },
@@ -187,8 +187,8 @@ export function buildHome(_now = new Date()): HomeSection[] {
         title: T('Naš izbor za *ovu sezonu*', 'Zgjedhjet tona për *këtë sezon*', 'Our picks for *this season*'),
         mode: 'manual',
         productIds: [
-          'p-jakne-softshell', 'p-duks-pune', 'p-duks-kapriol', 'p-ndricues-tavani-36w', 'p-ndricues-senzor-18w',
-          'p-led-shirit', 'p-kamina-dru', 'p-bombol-abc', 'p-bosch-isio', 'p-karroce-parkside',
+          'p-jakne-softshell', 'p-duks-pune', 'p-duks-pro', 'p-ndricues-tavani-36w', 'p-ndricues-senzor-18w',
+          'p-led-shirit', 'p-kamina-dru', 'p-bombol-abc', 'p-prerese-shkurre', 'p-karroce-dore',
         ],
       },
     },
@@ -230,9 +230,9 @@ export function buildHome(_now = new Date()): HomeSection[] {
           {
             title: T('Poručite ili pišite', 'Porositni ose na shkruani', 'Order or message us'),
             text: T(
-              'Dodajte u korpu ili nam pišite na WhatsApp, Facebook ili pozovite +383 45 648 117.',
-              'Shtojeni në shportë, ose na shkruani në WhatsApp, Facebook apo na telefononi në +383 45 648 117.',
-              'Add it to the cart, or message us on WhatsApp or Facebook, or call +383 45 648 117.',
+              'Dodajte u korpu ili nam pišite na WhatsApp, Facebook ili pozovite {shopPhone}.',
+              'Shtojeni në shportë, ose na shkruani në WhatsApp, Facebook apo na telefononi në {shopPhone}.',
+              'Add it to the cart, or message us on WhatsApp or Facebook, or call {shopPhone}.',
             ),
           },
           {
@@ -246,9 +246,9 @@ export function buildHome(_now = new Date()): HomeSection[] {
           {
             title: T('Dostava ili preuzimanje', 'Dërgesa ose marrja', 'Delivery or pickup'),
             text: T(
-              'Dostavljamo širom Kosova ili porudžbinu preuzimate u radnji u Štimlju.',
-              'Dërgojmë në të gjithë Kosovën, ose porosinë e merrni në dyqanin tonë në Shtime.',
-              'We deliver across Kosovo, or you collect your order from our shop in Shtime.',
+              'Dostavljamo širom Kosova ili porudžbinu preuzimate u radnji u {shopCity}.',
+              'Dërgojmë në të gjithë Kosovën, ose porosinë e merrni në dyqanin tonë në {shopCity}.',
+              'We deliver across Kosovo, or you collect your order from our shop in {shopCity}.',
             ),
           },
         ],
@@ -313,12 +313,12 @@ export function buildHome(_now = new Date()): HomeSection[] {
             ),
           },
           {
-            image: '/images/p/karroce-parkside-1.webp',
+            image: '/images/p/karroce-dore-1.webp',
             title: T('Dostava širom Kosova', 'Dërgesë në gjithë Kosovën', 'Delivery across Kosovo'),
             text: T(
-              'Šaljemo u svaku opštinu ili porudžbinu preuzimate u radnji u Štimlju, Pon–Sub 07–19h.',
-              'Dërgojmë në çdo komunë, ose porosinë e merrni në dyqan në Shtime, Hën–Sht 07:00–19:00.',
-              'We ship to every municipality, or you collect from our Shtime shop, Mon–Sat 7am–7pm.',
+              'Šaljemo u svaku opštinu ili porudžbinu preuzimate u radnji u {shopCity}, Pon–Sub 07–19h.',
+              'Dërgojmë në çdo komunë, ose porosinë e merrni në dyqan në {shopCity}, Hën–Sht 07:00–19:00.',
+              'We ship to every municipality, or you collect from our {shopCity} shop, Mon–Sat 7am–7pm.',
             ),
           },
         ],
@@ -351,7 +351,7 @@ export function buildHome(_now = new Date()): HomeSection[] {
         ),
         items: [
           { value: '7', label: T('kategorija proizvoda', 'kategori produktesh', 'product categories') },
-          { value: '4', label: T('poznata brenda: Bosch, Kapriol, PARKSIDE, Novaled', 'marka të njohura: Bosch, Kapriol, PARKSIDE, Novaled', 'known brands: Bosch, Kapriol, PARKSIDE, Novaled') },
+          { value: '4', label: T('online alata: boje, rasveta, lista, WhatsApp', 'mjete online: ngjyra, ndriçim, listë, WhatsApp', 'online tools: colours, lighting, list, WhatsApp') },
           { value: '6', label: T('dana u nedelji otvoreno, 07–19h', 'ditë në javë të hapur, 07:00–19:00', 'days a week open, 7am–7pm') },
           { value: '3', label: T('načina poručivanja: online, porukom, telefonom', 'mënyra porosie: online, mesazh, telefon', 'ways to order: online, message, phone') },
         ],
@@ -385,17 +385,17 @@ export function buildHome(_now = new Date()): HomeSection[] {
           {
             q: T('Šta znači „Zatražite cenu“?', 'Çfarë do të thotë „Kërko çmimin“?', 'What does “Request a price” mean?'),
             a: T(
-              'Za neke proizvode (rasveta, Bosch alat, peći, aparati za gašenje) cena zavisi od modela i količine. Pošaljite upit i javićemo vam tačnu cenu — bez obaveze kupovine.',
-              'Për disa produkte (ndriçim, vegla Bosch, kamina, bombola zjarri) çmimi varet nga modeli dhe sasia. Dërgoni kërkesë dhe ju tregojmë çmimin e saktë — pa detyrim blerjeje.',
-              'For some products (lighting, Bosch tools, stoves, extinguishers) the price depends on the model and quantity. Send an enquiry and we’ll tell you the exact price — no obligation.',
+              'Za neke proizvode (ulična rasveta, LED trake, diskovi, peći) cena zavisi od modela i količine. Pošaljite upit i javićemo vam tačnu cenu — bez obaveze kupovine.',
+              'Për disa produkte (ndriçim rrugor, LED shirita, disqe, kamina) çmimi varet nga modeli dhe sasia. Dërgoni kërkesë dhe ju tregojmë çmimin e saktë — pa detyrim blerjeje.',
+              'For some products (street lights, LED strips, blades, stoves) the price depends on the model and quantity. Send an enquiry and we’ll tell you the exact price — no obligation.',
             ),
           },
           {
             q: T('Da li dostavljate širom Kosova?', 'A dërgoni në gjithë Kosovën?', 'Do you deliver across Kosovo?'),
             a: T(
-              'Da. Cena i rok dostave zavise od grada i prikazuju se u korpi; tačne iznose potvrđujemo pri porudžbini. Porudžbinu možete i preuzeti u radnji u Štimlju.',
-              'Po. Çmimi dhe afati i dërgesës varen nga qyteti dhe shfaqen në shportë; shumat e sakta i konfirmojmë me porosinë. Porosinë mund ta merrni edhe në dyqan në Shtime.',
-              'Yes. Delivery cost and time depend on your town and are shown in the cart; we confirm the exact amounts with your order. You can also collect from our shop in Shtime.',
+              'Da. Cena i rok dostave zavise od grada i prikazuju se u korpi; tačne iznose potvrđujemo pri porudžbini. Porudžbinu možete i preuzeti u radnji u {shopCity}.',
+              'Po. Çmimi dhe afati i dërgesës varen nga qyteti dhe shfaqen në shportë; shumat e sakta i konfirmojmë me porosinë. Porosinë mund ta merrni edhe në dyqan në {shopCity}.',
+              'Yes. Delivery cost and time depend on your town and are shown in the cart; we confirm the exact amounts with your order. You can also collect from our shop in {shopCity}.',
             ),
           },
           {
@@ -417,9 +417,9 @@ export function buildHome(_now = new Date()): HomeSection[] {
           {
             q: T('Kako da izaberem veličinu radne odeće?', 'Si ta zgjedh madhësinë e veshjeve të punës?', 'How do I choose a workwear size?'),
             a: T(
-              'Veličine su po upitu. Napišite nam veličinu koju obično nosite (ili visinu i težinu), a mi potvrđujemo dostupnost pre slanja.',
-              'Madhësitë janë sipas kërkesës. Na shkruani madhësinë që mbani zakonisht (ose gjatësinë dhe peshën), dhe ne ua konfirmojmë disponueshmërinë para dërgesës.',
-              'Sizes are on request. Tell us the size you usually wear (or your height and weight) and we confirm availability before shipping.',
+              'Veličine su od S do XXL i birate ih na stranici proizvoda. Niste sigurni? Napišite nam visinu i težinu i predložićemo veličinu.',
+              'Madhësitë janë nga S deri XXL dhe i zgjidhni te faqja e produktit. Nuk jeni të sigurt? Na shkruani gjatësinë dhe peshën dhe ju propozojmë madhësinë.',
+              'Sizes run from S to XXL and you pick them on the product page. Not sure? Send us your height and weight and we’ll suggest a size.',
             ),
           },
         ],
@@ -435,9 +435,9 @@ export function buildHome(_now = new Date()): HomeSection[] {
           '/images/p/jakne-softshell-1.webp',
           '/images/p/ndricues-tavani-36w-1.webp',
           '/images/p/led-shirit-1.webp',
-          '/images/p/duks-kapriol-1.webp',
+          '/images/p/duks-pro-1.webp',
           '/images/p/bombol-abc-1.webp',
-          '/images/p/prerese-bosch-isio-1.webp',
+          '/images/p/prerese-shkurre-1.webp',
         ],
       },
     },
@@ -453,7 +453,7 @@ export function buildHome(_now = new Date()): HomeSection[] {
           'Lista e materialeve, sasitë ose një foto — ju kthejmë përgjigje me çmimin dhe afatin e dërgesës. Për biznese dhe kantiere përgatisim ofertë të veçantë.',
           'A materials list, quantities or a photo — we reply with the price and delivery time. For businesses and building sites we prepare a dedicated quote.',
         ),
-        image: '/images/hero/navy.webp',
+        image: '/images/hero/dark.webp',
       },
     },
   ];
@@ -462,7 +462,7 @@ export function buildHome(_now = new Date()): HomeSection[] {
 /* ------------------------------------------------------------------ */
 /* Projects / "Inspirime"                                              */
 /* ------------------------------------------------------------------ */
-// Denisi has no published project portfolio. The admin module and /projekti stay, filled with a few
+// The shop has no published project portfolio. The admin module and /projekti stay, filled with a few
 // clearly labelled examples built from the shop's own product photos — never presented as completed jobs.
 const TAG = {
   lighting: T('Rasveta', 'Ndriçim', 'Lighting'),
@@ -540,64 +540,64 @@ export const PROJECTS: Project[] = [
 // `uslovi-kupovine` keeps its slug because checkout links to it.
 export function buildPages(now = new Date()): CmsPage[] {
   const at = now.toISOString();
-  const wa = 'https://wa.me/38345648117';
+  const wa = 'https://wa.me/{shopWa}';
   return [
     {
       id: 'pg-dostava',
       slug: 'dergesa',
       title: T('Dostava', 'Dërgesa', 'Delivery'),
       body: T(
-        `Dostavljamo širom Kosova. Poručite online, porukom na WhatsApp ili Facebook ili telefonom — a porudžbinu možete preuzeti i u našoj radnji u Štimlju.
+        `Dostavljamo širom Kosova. Poručite online, porukom na WhatsApp ili Facebook ili telefonom — a porudžbinu možete preuzeti i u našoj radnji u {shopCity}.
 
-> Cene i rokovi ispod su primeri za ovaj demo i potvrđuje ih Denisi Color.
+> Cene i rokovi ispod su primeri za ovaj demo i potvrđuje ih {shop}.
 
 ## Zone i cene dostave (primer)
-- **Štimlje i okolina** (Lipljan, Uroševac, Suva Reka): 2 € · obično 1 radni dan
-- **Priština i centralni deo** (Kosovo Polje, Obilić, Glogovac, Podujevo, Gračanica): 3 € · 1–2 radna dana
+- **Priština i okolina** (Kosovo Polje, Obilić, Lipljan, Gračanica): 2 € · obično 1 radni dan
+- **Centralni i istočni deo** (Uroševac, {shopCity}, Gnjilane, Glogovac, Podujevo, Vučitrn, Suva Reka): 3 € · 1–2 radna dana
 - **Ostatak Kosova**: 4 € · 1–3 radna dana
 - Porudžbine preko 50 €: besplatna dostava (primer, potvrđuje se)
 
 ## Preuzimanje u radnji
-Rr. Komandant Kumanova, Štimlje · Pon–Sub 07:00–19:00, nedeljom zatvoreno. Javljamo vam kada je porudžbina spremna.
+{shopAddress}, {shopCity} · Pon–Sub 07:00–19:00, nedeljom zatvoreno. Javljamo vam kada je porudžbina spremna.
 
 ## Proizvodi „Zatražite cenu“
-Za proizvode bez objavljene cene (rasveta, Bosch alat, peći, aparati za gašenje) šaljemo vam cenu i rok dostave pre nego što potvrdite porudžbinu.
+Za proizvode bez objavljene cene (ulična rasveta, LED trake, diskovi, peći) šaljemo vam cenu i rok dostave pre nego što potvrdite porudžbinu.
 
 ## Veće porudžbine i gradilišta
 Za firme i veće količine dostavu i rok dogovaramo posebno. [Zatražite ponudu](/kontakt) ili nam pišite na [WhatsApp](${wa}).`,
-        `Dërgojmë në të gjithë Kosovën. Porositni online, me mesazh në WhatsApp ose Facebook, ose në telefon — porosinë mund ta merrni edhe në dyqanin tonë në Shtime.
+        `Dërgojmë në të gjithë Kosovën. Porositni online, me mesazh në WhatsApp ose Facebook, ose në telefon — porosinë mund ta merrni edhe në dyqanin tonë në {shopCity}.
 
-> Tarifat dhe afatet më poshtë janë shembuj për këtë demo dhe do t'i konfirmojë Denisi Color.
+> Tarifat dhe afatet më poshtë janë shembuj për këtë demo dhe do t'i konfirmojë {shop}.
 
 ## Zonat dhe tarifat (shembull)
-- **Shtime dhe rrethina** (Lipjan, Ferizaj, Suharekë): 2 € · zakonisht 1 ditë pune
-- **Prishtina dhe qendra** (Fushë Kosovë, Obiliq, Drenas, Podujevë, Graçanicë): 3 € · 1–2 ditë pune
+- **Prishtina dhe rrethina** (Fushë Kosovë, Obiliq, Lipjan, Graçanicë): 2 € · zakonisht 1 ditë pune
+- **Qendra dhe lindja** (Ferizaj, Shtime, Gjilan, Drenas, Podujevë, Vushtrri, Suharekë): 3 € · 1–2 ditë pune
 - **Pjesa tjetër e Kosovës**: 4 € · 1–3 ditë pune
 - Porositë mbi 50 €: dërgesë falas (shembull, për t'u konfirmuar)
 
 ## Marrja në dyqan
-Rr. Komandant Kumanova, Shtime · Hën–Sht 07:00–19:00, e diel mbyllur. Ju njoftojmë kur porosia të jetë gati.
+{shopAddress}, {shopCity} · Hën–Sht 07:00–19:00, e diel mbyllur. Ju njoftojmë kur porosia të jetë gati.
 
 ## Produktet „Kërko çmimin“
-Për produktet pa çmim të publikuar (ndriçim, vegla Bosch, kamina, bombola zjarri) ju dërgojmë çmimin dhe afatin e dërgesës para se ta konfirmoni porosinë.
+Për produktet pa çmim të publikuar (ndriçim rrugor, LED shirita, disqe, kamina) ju dërgojmë çmimin dhe afatin e dërgesës para se ta konfirmoni porosinë.
 
 ## Porosi të mëdha dhe kantiere
 Për biznese dhe sasi më të mëdha, dërgesën dhe afatin i caktojmë me marrëveshje. [Kërkoni ofertë](/kontakt) ose na shkruani në [WhatsApp](${wa}).`,
-        `We deliver across Kosovo. Order online, by message on WhatsApp or Facebook, or by phone — or collect your order from our shop in Shtime.
+        `We deliver across Kosovo. Order online, by message on WhatsApp or Facebook, or by phone — or collect your order from our shop in {shopCity}.
 
-> The fees and lead times below are examples for this demo and will be confirmed by Denisi Color.
+> The fees and lead times below are examples for this demo and will be confirmed by {shop}.
 
 ## Zones and fees (example)
-- **Shtime and surroundings** (Lipjan, Ferizaj, Suharekë): €2 · usually 1 working day
-- **Prishtina and central Kosovo** (Fushë Kosovë, Obiliq, Drenas, Podujevë, Graçanicë): €3 · 1–2 working days
+- **Prishtina and surroundings** (Fushë Kosovë, Obiliq, Lipjan, Graçanicë): €2 · usually 1 working day
+- **Central and eastern Kosovo** (Ferizaj, Shtime, Gjilan, Drenas, Podujevë, Vushtrri, Suharekë): €3 · 1–2 working days
 - **Rest of Kosovo**: €4 · 1–3 working days
 - Orders over €50: free delivery (example, to be confirmed)
 
 ## Collect in store
-Rr. Komandant Kumanova, Shtime · Mon–Sat 7am–7pm, closed Sunday. We let you know when your order is ready.
+{shopAddress}, {shopCity} · Mon–Sat 7am–7pm, closed Sunday. We let you know when your order is ready.
 
 ## “Request a price” products
-For products without a published price (lighting, Bosch tools, stoves, extinguishers) we send you the price and delivery time before you confirm the order.
+For products without a published price (street lights, LED strips, blades, stoves) we send you the price and delivery time before you confirm the order.
 
 ## Large orders and building sites
 For businesses and larger quantities, delivery and timing are agreed individually. [Request a quote](/kontakt) or message us on [WhatsApp](${wa}).`,
@@ -617,36 +617,36 @@ For businesses and larger quantities, delivery and timing are agreed individuall
 - **Pouzećem** — gotovinom kuriru pri preuzimanju porudžbine
 - **Uplatom na račun** — posle potvrde šaljemo vam podatke za uplatu ili predračun; podaci o banci su za sada primer
 - **Karticom online** — u ovom demou plaćanje karticom je simulirano i nijedna kartica se ne tereti
-- **U radnji** — pri preuzimanju u Štimlju (dostupni načini plaćanja se potvrđuju)
+- **U radnji** — pri preuzimanju u {shopCity} (dostupni načini plaćanja se potvrđuju)
 
 ## Firme
 Za firme izdajemo račun na naziv firme — upišite naziv firme i NUI pri porudžbini ili nam ih pošaljite porukom.
 
-> Sve navedeno je predlog za demo; konačne uslove plaćanja potvrđuje Denisi Color.`,
+> Sve navedeno je predlog za demo; konačne uslove plaćanja potvrđuje {shop}.`,
         `Çmimet janë në euro dhe përfshijnë TVSH 18% (për t'u konfirmuar nga dyqani). Për produktet „Kërko çmimin“ paguani vetëm pasi t'jua konfirmojmë çmimin.
 
 ## Mënyrat e pagesës
 - **Para në dorë në dorëzim** — i paguani korrierit kur e merrni porosinë
 - **Transfertë bankare** — pas konfirmimit ju dërgojmë të dhënat për pagesë ose parafaturën; të dhënat bankare janë për momentin shembull
 - **Kartelë online** — në këtë demo pagesa me kartelë është e simuluar dhe asnjë kartelë nuk ngarkohet
-- **Në dyqan** — kur e merrni porosinë në Shtime (mënyrat e pagesës në dyqan konfirmohen)
+- **Në dyqan** — kur e merrni porosinë në {shopCity} (mënyrat e pagesës në dyqan konfirmohen)
 
 ## Biznese
 Për biznese lëshojmë faturë në emër të biznesit — shkruani emrin e biznesit dhe NUI-n gjatë porosisë ose na i dërgoni me mesazh.
 
-> Gjithçka këtu është propozim për demo; kushtet përfundimtare të pagesës i konfirmon Denisi Color.`,
+> Gjithçka këtu është propozim për demo; kushtet përfundimtare të pagesës i konfirmon {shop}.`,
         `Prices are in euros and include 18% VAT (to be confirmed by the shop). For “Request a price” items you only pay once we have confirmed the price.
 
 ## Payment methods
 - **Cash on delivery** — pay the courier when you receive your order
 - **Bank transfer** — after confirmation we send you payment details or a pro-forma invoice; the bank details are an example for now
 - **Card online** — in this demo card payment is simulated and no card is charged
-- **In store** — when you collect in Shtime (in-store payment methods to be confirmed)
+- **In store** — when you collect in {shopCity} (in-store payment methods to be confirmed)
 
 ## Businesses
 We invoice businesses in the company's name — enter the company name and NUI (business number) at checkout or send them to us by message.
 
-> Everything here is a proposal for the demo; final payment terms will be confirmed by Denisi Color.`,
+> Everything here is a proposal for the demo; final payment terms will be confirmed by {shop}.`,
       ),
       published: true,
       showInFooter: true,
@@ -659,12 +659,12 @@ We invoice businesses in the company's name — enter the company name and NUI (
       body: T(
         `Ako nešto nije u redu sa porudžbinom, javite nam se — rešavamo zajedno.
 
-> Ovo je primer politike za demo. Konačne uslove povraćaja i garancije potvrđuje Denisi Color.
+> Ovo je primer politike za demo. Konačne uslove povraćaja i garancije potvrđuje {shop}.
 
 ## Kako prijaviti problem
-1. Pošaljite nam poruku ili e-mail sa brojem porudžbine (npr. DC-1042) i fotografijom
+1. Pošaljite nam poruku ili e-mail sa brojem porudžbine (npr. DY-1042) i fotografijom
 2. Javljamo vam se sa rešenjem — zamena, popravka ili povraćaj
-3. Po potrebi proizvod donosite u radnju u Štimlju ili ga preuzimamo
+3. Po potrebi proizvod donosite u radnju u {shopCity} ili ga preuzimamo
 
 ## Povraćaj (primer)
 - Nekorišćeni proizvodi u originalnom pakovanju — rok za povraćaj se potvrđuje
@@ -672,15 +672,15 @@ We invoice businesses in the company's name — enter the company name and NUI (
 - Isečene LED trake i korišćeni aparati za gašenje ne mogu se vratiti (primer)
 
 ## Garancija
-Za brendirane proizvode (npr. Bosch) važi garancija proizvođača prema njegovim uslovima; trajanje zavisi od proizvoda. Sačuvajte račun.`,
+Za brendirane proizvode važi garancija proizvođača prema njegovim uslovima; trajanje zavisi od proizvoda. Sačuvajte račun.`,
         `Nëse diçka nuk është në rregull me porosinë, na kontaktoni — e zgjidhim bashkë.
 
-> Kjo është politikë shembull për demo. Kushtet përfundimtare të kthimit dhe garancisë i konfirmon Denisi Color.
+> Kjo është politikë shembull për demo. Kushtet përfundimtare të kthimit dhe garancisë i konfirmon {shop}.
 
 ## Si ta paraqisni problemin
-1. Na dërgoni mesazh ose e-mail me numrin e porosisë (p.sh. DC-1042) dhe një foto
+1. Na dërgoni mesazh ose e-mail me numrin e porosisë (p.sh. DY-1042) dhe një foto
 2. Ju kthejmë përgjigje me zgjidhjen — ndërrim, riparim ose kthim
-3. Sipas nevojës, produktin e sillni në dyqan në Shtime ose e marrim ne
+3. Sipas nevojës, produktin e sillni në dyqan në {shopCity} ose e marrim ne
 
 ## Kthimi (shembull)
 - Produktet e papërdorura në paketimin origjinal — afati i kthimit për t'u konfirmuar
@@ -688,15 +688,15 @@ Za brendirane proizvode (npr. Bosch) važi garancija proizvođača prema njegovi
 - LED shiritat e prerë dhe bombolat e përdorura nuk kthehen (shembull)
 
 ## Garancia
-Për produktet e markave (p.sh. Bosch) vlen garancia e prodhuesit sipas kushteve të tij; kohëzgjatja varet nga produkti. Ruajeni faturën.`,
+Për produktet e markave vlen garancia e prodhuesit sipas kushteve të tij; kohëzgjatja varet nga produkti. Ruajeni faturën.`,
         `If something isn't right with your order, get in touch — we'll sort it out together.
 
-> This is an example policy for the demo. Final return and warranty terms will be confirmed by Denisi Color.
+> This is an example policy for the demo. Final return and warranty terms will be confirmed by {shop}.
 
 ## How to report a problem
-1. Send us a message or e-mail with your order number (e.g. DC-1042) and a photo
+1. Send us a message or e-mail with your order number (e.g. DY-1042) and a photo
 2. We reply with a solution — exchange, repair or refund
-3. If needed, bring the product to our Shtime shop or we collect it
+3. If needed, bring the product to our {shopCity} shop or we collect it
 
 ## Returns (example)
 - Unused products in original packaging — return period to be confirmed
@@ -704,7 +704,7 @@ Për produktet e markave (p.sh. Bosch) vlen garancia e prodhuesit sipas kushteve
 - Cut LED strips and used extinguishers cannot be returned (example)
 
 ## Warranty
-Branded products (e.g. Bosch) carry the manufacturer's warranty under its own terms; the length depends on the product. Keep your receipt.`,
+Branded products carry the manufacturer's warranty under its own terms; the length depends on the product. Keep your receipt.`,
       ),
       published: true,
       showInFooter: true,
@@ -715,7 +715,7 @@ Branded products (e.g. Bosch) carry the manufacturer's warranty under its own te
       slug: 'pyetje-te-shpeshta',
       title: T('Česta pitanja', 'Pyetje të shpeshta', 'FAQ'),
       body: T(
-        `Najčešća pitanja kupaca. Niste pronašli odgovor? Pozovite +383 45 648 117 ili nam pišite na [WhatsApp](${wa}).
+        `Najčešća pitanja kupaca. Niste pronašli odgovor? Pozovite {shopPhone} ili nam pišite na [WhatsApp](${wa}).
 
 ## Kako da poručim porukom?
 Pošaljite na WhatsApp ili Facebook naziv ili fotografiju proizvoda, količinu i grad. Potvrđujemo cenu i rok dostave — porudžbina važi kada se dogovorimo.
@@ -730,20 +730,20 @@ Cena zavisi od modela, veličine ili količine. Pošaljite upit i javljamo vam t
 Zavisi od grada — pogledajte stranicu [Dostava](/stranica/dergesa). Iznosi u ovom demou su primeri.
 
 ## Koje je radno vreme?
-Pon–Sub 07:00–19:00, nedeljom zatvoreno. Rr. Komandant Kumanova, Štimlje.
+Pon–Sub 07:00–19:00, nedeljom zatvoreno. {shopAddress}, {shopCity}.
 
 ## Da li imate ponude za firme?
 Da — za gradilišta, električare i firme pripremamo ponudu za veće količine rasvete, radne odeće i protivpožarne opreme. [Pošaljite spisak](/kontakt).
 
 ## Kako da izaberem veličinu radne odeće?
-Veličine su po upitu: napišite veličinu koju obično nosite (ili visinu i težinu) i potvrđujemo dostupnost pre slanja.
+Veličine su od S do XXL i birate ih na stranici proizvoda. Niste sigurni? Napišite nam visinu i težinu.
 
 ## Da li prodajete boje i fasade?
 Da, radimo sa bojama, lakovima i materijalom za fasade po upitu — pogledajte [Boje i fasade](/faqe/ngjyra-fasada).
 
 ## Kako mogu da platim?
 Pouzećem, uplatom na račun ili karticom online — detalji na stranici [Plaćanje](/stranica/pagesa).`,
-        `Pyetjet më të shpeshta të klientëve. Nuk e gjetët përgjigjen? Na telefononi në +383 45 648 117 ose na shkruani në [WhatsApp](${wa}).
+        `Pyetjet më të shpeshta të klientëve. Nuk e gjetët përgjigjen? Na telefononi në {shopPhone} ose na shkruani në [WhatsApp](${wa}).
 
 ## Si të porosis me mesazh?
 Na dërgoni në WhatsApp ose Facebook emrin ose foton e produktit, sasinë dhe qytetin. Ju konfirmojmë çmimin dhe afatin e dërgesës — porosia vlen pasi të merremi vesh.
@@ -758,20 +758,20 @@ Po. Produktet me çmim i shtoni në shportë dhe e përfundoni porosinë; për p
 Varet nga qyteti — shihni faqen [Dërgesa](/stranica/dergesa). Shumat në këtë demo janë shembuj.
 
 ## Cili është orari?
-Hën–Sht 07:00–19:00, e diel mbyllur. Rr. Komandant Kumanova, Shtime.
+Hën–Sht 07:00–19:00, e diel mbyllur. {shopAddress}, {shopCity}.
 
 ## A keni oferta për biznese?
 Po — për kantiere, elektricistë dhe biznese përgatisim ofertë për sasi më të mëdha ndriçimi, veshjesh pune dhe pajisjesh kundër zjarrit. [Na dërgoni listën](/kontakt).
 
 ## Si ta zgjedh madhësinë e veshjeve të punës?
-Madhësitë janë sipas kërkesës: na shkruani madhësinë që mbani zakonisht (ose gjatësinë dhe peshën) dhe ua konfirmojmë disponueshmërinë para dërgesës.
+Madhësitë janë nga S deri XXL dhe i zgjidhni te faqja e produktit. Nuk jeni të sigurt? Na shkruani gjatësinë dhe peshën.
 
 ## A shitni ngjyra dhe fasada?
 Po, punojmë me ngjyra, llaqe dhe materiale për fasada sipas kërkesës — shihni [Ngjyra & fasada](/faqe/ngjyra-fasada).
 
 ## Si mund të paguaj?
 Me para në dorë në dorëzim, me transfertë bankare ose me kartelë online — detajet te faqja [Pagesa](/stranica/pagesa).`,
-        `Our customers' most common questions. Didn't find your answer? Call +383 45 648 117 or message us on [WhatsApp](${wa}).
+        `Our customers' most common questions. Didn't find your answer? Call {shopPhone} or message us on [WhatsApp](${wa}).
 
 ## How do I order by message?
 Send the product name or a photo, the quantity and your town on WhatsApp or Facebook. We confirm the price and delivery time — the order stands once we agree.
@@ -786,13 +786,13 @@ The price depends on the model, size or quantity. Send an enquiry and we'll tell
 It depends on your town — see the [Delivery](/stranica/dergesa) page. The amounts in this demo are examples.
 
 ## What are your opening hours?
-Mon–Sat 7am–7pm, closed Sunday. Rr. Komandant Kumanova, Shtime.
+Mon–Sat 7am–7pm, closed Sunday. {shopAddress}, {shopCity}.
 
 ## Do you offer business quotes?
 Yes — for building sites, electricians and companies we quote larger quantities of lighting, workwear and fire-safety equipment. [Send us your list](/kontakt).
 
 ## How do I choose a workwear size?
-Sizes are on request: tell us the size you usually wear (or your height and weight) and we confirm availability before shipping.
+Sizes run from S to XXL and you pick them on the product page. Not sure? Send us your height and weight.
 
 ## Do you sell paints and facade products?
 Yes, we supply paints, varnishes and facade materials on request — see [Paints & facades](/faqe/ngjyra-fasada).
@@ -809,7 +809,7 @@ Cash on delivery, bank transfer or card online — details on the [Payment](/str
       slug: 'ngjyra-fasada',
       title: T('Boje, lakovi i fasade', 'Ngjyra, llaqe & fasada', 'Paints, varnishes & facades'),
       body: T(
-        `Kao što i ime kaže, Denisi Color ne prodaje samo alat i rasvetu — radimo i sa bojama za zidove, lakovima i materijalom za fasade.
+        `{shop} ne prodaje samo alat i rasvetu — radimo i sa bojama za zidove, lakovima i materijalom za fasade.
 
 > Asortiman i cene boja još nisu u online prodavnici. Recite nam šta vam treba i pripremićemo ponudu.
 
@@ -826,10 +826,10 @@ Cash on delivery, bank transfer or card online — details on the [Payment](/str
 - Grad za dostavu i kada vam je potrebno
 
 ## Kako do ponude
-- Pišite nam na [WhatsApp](${wa}) ili pozovite +383 45 648 117
+- Pišite nam na [WhatsApp](${wa}) ili pozovite {shopPhone}
 - Popunite [kontakt formu](/kontakt)
-- Ili svratite u radnju: Rr. Komandant Kumanova, Štimlje · Pon–Sub 07:00–19:00`,
-        `Siç e tregon edhe emri, Denisi Color nuk shet vetëm vegla dhe ndriçim — punojmë edhe me ngjyra për mure, llaqe dhe materiale për fasada.
+- Ili svratite u radnju: {shopAddress}, {shopCity} · Pon–Sub 07:00–19:00`,
+        `{shop} nuk shet vetëm vegla dhe ndriçim — punojmë edhe me ngjyra për mure, llaqe dhe materiale për fasada.
 
 > Gama dhe çmimet e ngjyrave nuk janë ende në dyqanin online. Na tregoni çfarë ju duhet dhe ju përgatisim ofertë.
 
@@ -846,10 +846,10 @@ Cash on delivery, bank transfer or card online — details on the [Payment](/str
 - Qytetin për dërgesë dhe kur ju duhet
 
 ## Si ta merrni ofertën
-- Na shkruani në [WhatsApp](${wa}) ose na telefononi në +383 45 648 117
+- Na shkruani në [WhatsApp](${wa}) ose na telefononi në {shopPhone}
 - Plotësoni [formularin e kontaktit](/kontakt)
-- Ose ejani në dyqan: Rr. Komandant Kumanova, Shtime · Hën–Sht 07:00–19:00`,
-        `As the name suggests, Denisi Color doesn't only sell tools and lighting — we also supply wall paints, varnishes and facade materials.
+- Ose ejani në dyqan: {shopAddress}, {shopCity} · Hën–Sht 07:00–19:00`,
+        `{shop} doesn't only sell tools and lighting — we also supply wall paints, varnishes and facade materials.
 
 > The paint range and prices aren't in the online shop yet. Tell us what you need and we'll prepare a quote.
 
@@ -866,9 +866,9 @@ Cash on delivery, bank transfer or card online — details on the [Payment](/str
 - Your town for delivery and when you need it
 
 ## How to get a quote
-- Message us on [WhatsApp](${wa}) or call +383 45 648 117
+- Message us on [WhatsApp](${wa}) or call {shopPhone}
 - Fill in the [contact form](/kontakt)
-- Or visit the shop: Rr. Komandant Kumanova, Shtime · Mon–Sat 7am–7pm`,
+- Or visit the shop: {shopAddress}, {shopCity} · Mon–Sat 7am–7pm`,
       ),
       published: true,
       showInFooter: false,
@@ -879,7 +879,7 @@ Cash on delivery, bank transfer or card online — details on the [Payment](/str
       slug: 'uslovi-kupovine',
       title: T('Uslovi kupovine', 'Kushtet e blerjes', 'Terms of purchase'),
       body: T(
-        `Ovi uslovi važe za kupovinu u online prodavnici Denisi Color, Rr. Komandant Kumanova, Štimlje, Kosovo.
+        `Ovi uslovi važe za kupovinu u online prodavnici {shop}, {shopAddress}, {shopCity}, Kosovo.
 
 > Tekst je primer za demo i biće usklađen sa radnjom pre objavljivanja.
 
@@ -896,8 +896,8 @@ Načini plaćanja opisani su na stranici [Plaćanje](/stranica/pagesa), a zone i
 Pogledajte [Povraćaj i garancija](/stranica/kthimi-garancia).
 
 ## Kontakt
-denisicolor21@gmail.com · +383 45 648 117`,
-        `Këto kushte vlejnë për blerjet në dyqanin online të Denisi Color, Rr. Komandant Kumanova, Shtime, Kosovë.
+{shopEmail} · {shopPhone}`,
+        `Këto kushte vlejnë për blerjet në dyqanin online të {shop}, {shopAddress}, {shopCity}, Kosovë.
 
 > Teksti është shembull për demo dhe do të përshtatet me dyqanin para publikimit.
 
@@ -914,8 +914,8 @@ Mënyrat e pagesës janë te faqja [Pagesa](/stranica/pagesa), ndërsa zonat dhe
 Shihni [Kthimi & garancia](/stranica/kthimi-garancia).
 
 ## Kontakt
-denisicolor21@gmail.com · +383 45 648 117`,
-        `These terms apply to purchases from the Denisi Color online shop, Rr. Komandant Kumanova, Shtime, Kosovo.
+{shopEmail} · {shopPhone}`,
+        `These terms apply to purchases from the {shop} online shop, {shopAddress}, {shopCity}, Kosovo.
 
 > This text is an example for the demo and will be aligned with the shop before publishing.
 
@@ -932,7 +932,7 @@ Payment methods are on the [Payment](/stranica/pagesa) page; zones and lead time
 See [Returns & warranty](/stranica/kthimi-garancia).
 
 ## Contact
-denisicolor21@gmail.com · +383 45 648 117`,
+{shopEmail} · {shopPhone}`,
       ),
       published: true,
       showInFooter: true,
@@ -960,7 +960,7 @@ Ne prodajemo vaše podatke i ne šaljemo reklamne poruke bez vaše saglasnosti.
 Sajt u pregledaču čuva korpu, listu želja i izabrani jezik kako bi radio ispravno.
 
 ## Vaša prava
-Možete zatražiti uvid, ispravku ili brisanje svojih podataka na denisicolor21@gmail.com.`,
+Možete zatražiti uvid, ispravku ili brisanje svojih podataka na {shopEmail}.`,
         `Të dhënat tuaja i përdorim vetëm për të përpunuar porosinë ose kërkesën dhe për t'ju kontaktuar lidhur me to.
 
 > Teksti është shembull për demo dhe do të rishikohet para publikimit.
@@ -978,7 +978,7 @@ Nuk i shesim të dhënat tuaja dhe nuk dërgojmë mesazhe reklamuese pa pëlqimi
 Faqja ruan në shfletues shportën, listën e dëshirave dhe gjuhën e zgjedhur, që të funksionojë si duhet.
 
 ## Të drejtat tuaja
-Mund të kërkoni qasje, korrigjim ose fshirje të të dhënave tuaja në denisicolor21@gmail.com.`,
+Mund të kërkoni qasje, korrigjim ose fshirje të të dhënave tuaja në {shopEmail}.`,
         `We use your data only to process your order or enquiry and to contact you about it.
 
 > This text is an example for the demo and will be reviewed before publishing.
@@ -996,7 +996,7 @@ We don't sell your data and we don't send marketing messages without your consen
 The site stores your cart, wishlist and chosen language in your browser so it works properly.
 
 ## Your rights
-You can request access to, correction or deletion of your data at denisicolor21@gmail.com.`,
+You can request access to, correction or deletion of your data at {shopEmail}.`,
       ),
       published: true,
       showInFooter: true,
@@ -1010,7 +1010,7 @@ You can request access to, correction or deletion of your data at denisicolor21@
 /* ------------------------------------------------------------------ */
 // General buying advice around the shop's own range. Safety-related posts give general guidance
 // only and point to local rules and qualified professionals.
-const AUTHOR = 'Ekipi Denisi Color';
+const AUTHOR = 'Ekipi {shop}';
 
 export function buildPosts(now = new Date()): Post[] {
   const d = (n: number) => new Date(now.getTime() - n * 86400000).toISOString();
@@ -1326,17 +1326,17 @@ Measure the length of each run. Strips can only be cut at the marked points.
 ## Sloj 1 — majica
 Pamučna ili tehnička majica uz telo.
 
-## Sloj 2 — radni duks (16 €)
+## Sloj 2 — radni duks (19 €)
 Topao duks sa rajsferšlusom i visokom kragnom. Lako se skida kada vam postane toplo. Imamo ga u svetlosivoj, tamnosivoj, crnoj i beloj.
 
-## Sloj 3 — softshell jakna (26 €)
+## Sloj 3 — softshell jakna (32 €)
 Softshell štiti od vetra i ne sputava pokrete. Za jaku kišu dodajte kabanicu. Boje: siva, crna, bela.
 
-## Za teže uslove — Kapriol (35 €)
-Kapriol radni duks sa ojačanim ramenima i džepovima za sitnice, za one koji rade ceo dan napolju.
+## Za teže uslove — Ferrano (42 €)
+Ferrano radni duks sa ojačanim ramenima i džepovima za sitnice, za one koji rade ceo dan napolju.
 
 ## Veličine
-Veličine su po upitu — napišite koju obično nosite. Za ekipe pripremamo ponudu za više komada.
+Veličine od S do XXL. Za ekipe pripremamo ponudu za više komada.
 
 > Saveti važe za uobičajene radne uslove; za specifične zahteve zaštite na radu pitajte svog poslodavca.`,
         `Në kantier ose në punëtori, në dimër temperatura ndryshon gjatë ditës. Disa shtresa më të holla janë më praktike se një jakne e trashë — i hiqni dhe i shtoni sipas nevojës.
@@ -1344,17 +1344,17 @@ Veličine su po upitu — napišite koju obično nosite. Za ekipe pripremamo pon
 ## Shtresa 1 — bluza
 Bluzë pambuku ose teknike afër trupit.
 
-## Shtresa 2 — duksi i punës (16 €)
+## Shtresa 2 — duksi i punës (19 €)
 Duks i ngrohtë me zinxhir dhe jakë të lartë. Hiqet lehtë kur ju bëhet ngrohtë. E kemi në hiri të çelët, hiri të errët, të zezë dhe të bardhë.
 
-## Shtresa 3 — jakne softshell (26 €)
+## Shtresa 3 — jakne softshell (32 €)
 Softshell-i mbron nga era dhe nuk i pengon lëvizjet. Për shi të fortë shtoni një mushama. Ngjyrat: hiri, e zezë, e bardhë.
 
-## Për kushte më të rënda — Kapriol (35 €)
-Duksi i punës Kapriol me supe të përforcuara dhe xhepa për gjërat e vogla, për ata që punojnë gjithë ditën jashtë.
+## Për kushte më të rënda — Ferrano (42 €)
+Duksi i punës Ferrano me supe të përforcuara dhe xhepa për gjërat e vogla, për ata që punojnë gjithë ditën jashtë.
 
 ## Madhësitë
-Madhësitë janë sipas kërkesës — na shkruani cilën mbani zakonisht. Për ekipe përgatisim ofertë për më shumë copë.
+Madhësitë nga S deri XXL. Për ekipe përgatisim ofertë për më shumë copë.
 
 > Këshillat vlejnë për kushte të zakonshme pune; për kërkesa specifike të sigurisë në punë pyesni punëdhënësin tuaj.`,
         `On a building site or in a workshop, winter temperatures change through the day. Several thinner layers are more practical than one thick jacket — take them off and add them as needed.
@@ -1362,17 +1362,17 @@ Madhësitë janë sipas kërkesës — na shkruani cilën mbani zakonisht. Për 
 ## Layer 1 — T-shirt
 A cotton or technical T-shirt next to the skin.
 
-## Layer 2 — work sweatshirt (€16)
+## Layer 2 — work sweatshirt (€19)
 A warm full-zip sweatshirt with a high collar. Easy to take off when you warm up. Available in light grey, dark grey, black and white.
 
-## Layer 3 — softshell jacket (€26)
+## Layer 3 — softshell jacket (€32)
 Softshell blocks the wind and moves with you. For heavy rain, add a rain jacket. Colours: grey, black, white.
 
-## For tougher conditions — Kapriol (€35)
-The Kapriol work top with reinforced shoulders and pockets for small items, for those who work outside all day.
+## For tougher conditions — Ferrano (€42)
+The Ferrano work top with reinforced shoulders and pockets for small items, for those who work outside all day.
 
 ## Sizes
-Sizes are on request — tell us the size you usually wear. For crews we prepare a quote for multiple pieces.
+Sizes run from S to XXL. For crews we prepare a quote for multiple pieces.
 
 > This advice is for ordinary working conditions; for specific workplace-safety requirements, ask your employer.`,
       ),
@@ -1385,11 +1385,11 @@ Sizes are on request — tell us the size you usually wear. For crews we prepare
     },
     {
       id: 'post-kopshti',
-      slug: 'kopshti-me-bosch-isio-dhe-art-23',
+      slug: 'kopshti-me-prerese-dhe-trimer',
       title: T(
-        'Uredna bašta sa Bosch ISIO i ART 23 SL',
-        'Kopsht i rregullt me Bosch ISIO dhe ART 23 SL',
-        'A tidy garden with the Bosch ISIO and ART 23 SL',
+        'Uredna bašta sa makazama i trimerom',
+        'Kopsht i rregullt me prerëse dhe trimer',
+        'A tidy garden with shears and a trimmer',
       ),
       excerpt: T(
         'Ivice travnjaka, staze i niska živa ograda — koji alat za šta i kako da ga sačuvate preko zime.',
@@ -1397,12 +1397,12 @@ Sizes are on request — tell us the size you usually wear. For crews we prepare
         'Lawn edges, paths and low hedges — which tool does what and how to store it over winter.',
       ),
       body: T(
-        `Kosilica odradi veći deo posla, ali uredna bašta se vidi po ivicama. Za to su dovoljna dva laka Bosch alata.
+        `Kosilica odradi veći deo posla, ali uredna bašta se vidi po ivicama. Za to su dovoljna dva laka alata.
 
-## Bosch ART 23 SL — trimer
+## Torvo Trim 23 — trimer
 Lagani električni trimer za ivice duž staza, zidova i leja i za manje travnjake. Radi na kabl, pa nema punjenja baterije.
 
-## Bosch ISIO — makaze
+## Torvo Clip — makaze
 Akumulatorske makaze za oblikovanje ivica travnjaka i tankog žbunja. Litijum-jonska baterija i ergonomska drška.
 
 ## Jesen: poslednje sređivanje
@@ -1412,16 +1412,16 @@ Akumulatorske makaze za oblikovanje ivica travnjaka i tankog žbunja. Litijum-jo
 
 ## Čuvanje preko zime
 - Alat čuvajte na suvom mestu
-- Bateriju ISIO-a čuvajte delimično napunjenu, na sobnoj temperaturi
+- Bateriju Torvo Clip-a čuvajte delimično napunjenu, na sobnoj temperaturi
 - Proverite kabl trimera pre prve upotrebe na proleće
 
 > Pre upotrebe pročitajte uputstvo proizvođača. Za cenu i dostupnost pošaljite upit.`,
-        `Kositësja e bën pjesën më të madhe të punës, por kopshti i rregullt dallohet nga anët. Për këtë mjaftojnë dy vegla të lehta Bosch.
+        `Kositësja e bën pjesën më të madhe të punës, por kopshti i rregullt dallohet nga anët. Për këtë mjaftojnë dy vegla të lehta.
 
-## Bosch ART 23 SL — trimeri
+## Torvo Trim 23 — trimeri
 Trimer elektrik i lehtë për anët përgjatë shtigjeve, mureve dhe lulishteve dhe për lëndina të vogla. Punon me kabllo, pa nevojë për karikim baterie.
 
-## Bosch ISIO — prerësja
+## Torvo Clip — prerësja
 Prerëse me bateri për formimin e anëve të lëndinës dhe të shkurreve të holla. Bateri litium-jon dhe dorezë ergonomike.
 
 ## Vjeshta: rregullimi i fundit
@@ -1431,16 +1431,16 @@ Prerëse me bateri për formimin e anëve të lëndinës dhe të shkurreve të h
 
 ## Ruajtja gjatë dimrit
 - Ruajini veglat në vend të thatë
-- Baterinë e ISIO-s ruajeni pjesërisht të karikuar, në temperaturë dhome
+- Baterinë e Torvo Clip-s ruajeni pjesërisht të karikuar, në temperaturë dhome
 - Kontrolloni kabllon e trimerit para përdorimit të parë në pranverë
 
 > Para përdorimit lexoni udhëzimet e prodhuesit. Për çmimin dhe disponueshmërinë dërgoni kërkesë.`,
-        `The mower does most of the work, but a tidy garden shows in its edges. Two light Bosch tools are all you need.
+        `The mower does most of the work, but a tidy garden shows in its edges. Two light tools are all you need.
 
-## Bosch ART 23 SL — trimmer
+## Torvo Trim 23 — trimmer
 A light electric trimmer for edges along paths, walls and beds, and for small lawns. It's corded, so there's no battery to charge.
 
-## Bosch ISIO — shears
+## Torvo Clip — shears
 Cordless shears for shaping lawn edges and thin shrubs. Lithium-ion battery and an ergonomic handle.
 
 ## Autumn: the last tidy-up
@@ -1450,12 +1450,12 @@ Cordless shears for shaping lawn edges and thin shrubs. Lithium-ion battery and 
 
 ## Winter storage
 - Keep the tools somewhere dry
-- Store the ISIO battery partly charged, at room temperature
+- Store the Torvo Clip battery partly charged, at room temperature
 - Check the trimmer cable before the first spring use
 
 > Read the manufacturer's instructions before use. For price and availability, send an enquiry.`,
       ),
-      cover: '/images/p/prerese-bosch-isio-1.webp',
+      cover: '/images/p/prerese-shkurre-1.webp',
       tag: T('Bašta', 'Kopshti', 'Garden'),
       author: AUTHOR,
       readMinutes: 3,

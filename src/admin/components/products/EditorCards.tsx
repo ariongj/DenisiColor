@@ -187,8 +187,8 @@ export function OrganizationCard({
           </SelectInput>
         </FormField>
         <FormField label={t('f_vendor')}>
-          <TextInput value={vendor} onChange={(e) => onVendor(e.target.value)} placeholder={t('f_vendor_ph')} list="denisi-vendors" aria-label={t('f_vendor')} />
-          <datalist id="denisi-vendors">
+          <TextInput value={vendor} onChange={(e) => onVendor(e.target.value)} placeholder={t('f_vendor_ph')} list="koncept-vendors" aria-label={t('f_vendor')} />
+          <datalist id="koncept-vendors">
             {vendors.map((v) => (
               <option key={v} value={v} />
             ))}
@@ -306,7 +306,7 @@ export function InstallCard({
   return (
     <Card title={t('c_install')}>
       <div className="space-y-4">
-        {/* Denisi Color sells without installation — the add-on toggle only appears for a product that already carries one */}
+        {/* The shop sells without installation — the add-on toggle only appears for a product that already carries one */}
         {installation.available && (
           <>
             <ToggleRow label={t('f_install')} hint={t('f_install_h')} checked={installation.available} onChange={(v) => onInstallation({ ...installation, available: v })} icon={<Wrench className="h-4 w-4" />} />

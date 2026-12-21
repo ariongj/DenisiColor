@@ -151,7 +151,7 @@ export const useUi = create<UiState>()(
       setQuoteOpen: (quoteOpen) => set({ quoteOpen }),
     }),
     {
-      name: 'denisi-ui',
+      name: 'koncept-ui',
       version: UI_VERSION,
       storage: createJSONStorage(() => safeStorage),
       partialize: (s) => ({

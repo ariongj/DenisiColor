@@ -677,7 +677,7 @@ export function QuoteEditor({ id, inquiryId }: { id: string; inquiryId?: string 
           {/* Customer */}
           <Card title={t('customer')}>
             <div className="space-y-3">
-              <CInput label={t('company')} value={draft.customer.company} onChange={(e) => setCustomer('company', e.target.value)} disabled={locked} placeholder="d.o.o." />
+              <CInput label={t('company')} value={draft.customer.company} onChange={(e) => setCustomer('company', e.target.value)} disabled={locked} placeholder="sh.p.k." />
               <CInput label={t('name')} required value={draft.customer.name} onChange={(e) => setCustomer('name', e.target.value)} disabled={locked} error={errors.name} />
               <CInput label={t('email')} type="email" value={draft.customer.email} onChange={(e) => setCustomer('email', e.target.value)} disabled={locked} error={errors.email} />
               <CInput label={t('phone')} type="tel" value={draft.customer.phone} onChange={(e) => setCustomer('phone', e.target.value)} disabled={locked} />

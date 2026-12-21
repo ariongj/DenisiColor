@@ -201,7 +201,7 @@ export default function Contact() {
             </Reveal>
           </div>
 
-          {/* Social strip — Facebook (Denisi's main channel) + WhatsApp; Instagram only when set */}
+          {/* Social strip — Facebook (the shop's main channel) + WhatsApp; Instagram only when set */}
           {(fb || igHandle || waDigits) && (
             <Reveal className="mt-5">
               <div className="relative flex flex-col gap-6 overflow-hidden rounded-3xl bg-brand-900 p-6 text-white sm:p-8 lg:flex-row lg:items-center lg:justify-between">

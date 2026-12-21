@@ -12,6 +12,7 @@ import { cn, download } from '@/lib/utils';
 import { T } from './i18n';
 import { S } from './strings';
 import { ToggleRow } from './fields';
+import { PersonaliseCard } from './PersonaliseCard';
 import type { SecProps } from './model';
 import { Block, Gate, Panel } from './ui';
 
@@ -47,7 +48,7 @@ function validate(x: unknown, current: Db): Db | null {
 function storageUsed(): number {
   let stored = 0;
   try {
-    stored = window.localStorage.getItem('denisi-db')?.length ?? 0;
+    stored = window.localStorage.getItem('koncept-db')?.length ?? 0;
   } catch {
     /* storage unavailable */
   }
@@ -105,7 +106,7 @@ export function DemoDataSection({ s, set, readOnly, onReplaced }: SecProps & { o
   ];
 
   const onExport = () => {
-    download(`denisi-demo-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(snapshot(), null, 2));
+    download(`koncept-demo-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(snapshot(), null, 2));
     toast.success(t('exportDone'));
   };
 
@@ -142,6 +143,8 @@ export function DemoDataSection({ s, set, readOnly, onReplaced }: SecProps & { o
 
   return (
     <Panel lead title={ts('sec_data')} description={ts('sec_data_d')}>
+      <PersonaliseCard readOnly={readOnly} onApplied={onReplaced} />
+
       <Block>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {stats.map((x) => (

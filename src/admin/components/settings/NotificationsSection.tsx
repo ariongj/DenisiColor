@@ -1,3 +1,4 @@
+import { BRAND } from '@/brand';
 import { useMemo, useState } from 'react';
 import { Eye, Mail, MessageSquareText, Send, TriangleAlert, UserRound, Users } from 'lucide-react';
 import { adm, langShort } from '@/admin/i18n';
@@ -5,7 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { Switch } from '@/components/ui/Field';
 import { Modal } from '@/components/ui/Overlay';
 import { LANGS, defineDict, interpolate, useDict, useLang } from '@/i18n';
-import { dateTime, money, timeAgo } from '@/lib/format';
+import { date, dateTime, money, timeAgo } from '@/lib/format';
 import type { Lang, NotificationEvent, NotificationTemplate } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { useDb } from '@/store/db';
@@ -269,21 +270,20 @@ function useSamples(lang: Lang) {
     const b = [...bookings].filter((x) => new Date(x.start).getTime() >= now).sort((x, y) => x.start.localeCompare(y.start))[0] ?? bookings[0];
     const svc = services.find((s) => s.id === b?.serviceId);
     const start = b ? new Date(b.start) : new Date();
-    const locale = lang === 'sq' ? 'sq-AL' : lang === 'en' ? 'en-GB' : 'sr-Latn-ME';
     return {
       order: {
         number: o?.number ?? 'SC-1042',
         total: money(o?.total ?? 249, lang),
-        name: o ? `${o.customer.firstName} ${o.customer.lastName}` : 'Ana Petrović',
-        email: o?.customer.email ?? 'kupac@example.com',
-        tracking: 'MNE-48213',
+        name: o ? `${o.customer.firstName} ${o.customer.lastName}` : 'Blerta Krasniqi',
+        email: o?.customer.email ?? 'klienti@example.com',
+        tracking: 'KS-48213',
       },
-      inquiry: { name: q?.name ?? 'Vesna Bulatović', email: q?.email ?? 'kupac@example.com' },
+      inquiry: { name: q?.name ?? 'Driton Gashi', email: q?.email ?? 'klienti@example.com' },
       booking: {
-        name: b?.customerName ?? 'Marko Đurović',
-        email: b?.email ?? 'kupac@example.com',
-        date: start.toLocaleDateString(locale, { day: 'numeric', month: 'long' }),
-        time: start.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' }),
+        name: b?.customerName ?? 'Arben Hoxha',
+        email: b?.email ?? 'klienti@example.com',
+        date: date(start, lang, { day: 'numeric', month: 'long' }),
+        time: date(start, lang, { hour: '2-digit', minute: '2-digit' }),
         service: svc ? svc.name[lang] || svc.name.me : N[lang].sampleService,
       },
     };
@@ -419,7 +419,7 @@ export function NotificationsSection({ s, set, errors, readOnly }: SecProps) {
   const [open, setOpen] = useState(false);
 
   const list = s.notifications;
-  const sender = `info@${s.ext.domain || 'denisicolor.com'}`;
+  const sender = `info@${s.ext.domain || BRAND.domain}`;
   const on = (ev: NotificationEvent) => list.find((n) => n.event === ev)?.enabled ?? false;
   const patch = (id: string, p: Partial<NotificationTemplate>) => set('notifications', list.map((n) => (n.id === id ? { ...n, ...p } : n)));
 

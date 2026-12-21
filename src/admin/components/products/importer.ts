@@ -255,16 +255,16 @@ export function buildProduct(row: ImportRow, opts: ImportOptions, categories: Ca
 }
 
 /**
- * A ready-made sample in Denisi Color's catalogue: two existing SKUs (stock update), two clearly marked example
+ * A ready-made sample in the shop's catalogue: two existing SKUs (stock update), two clearly marked example
  * products, one duplicate SKU and one row without a price (error). No real prices are invented — the existing
  * rows repeat the published ones, the new rows say "Shembull" / "Primer".
  */
 export const SAMPLE_CSV = [
   'Naziv (SR);Emri (SQ);SKU;Barkodi;Kategoria;Çmimi;Çmimi referues;Kosto;Stoku;Furnitori;Etiketat',
-  'Radna jakna Softshell;Jakne pune Softshell;DC-VP-101;;Veshje pune;26,00;;;30;;softshell|dimër',
-  'Radni duks;Duks pune;DC-VP-103;;Veshje pune;16,00;;;48;;duks',
-  'Primer — radne rukavice;Shembull — doreza pune;DC-VP-190;;Veshje pune;4,50;;2,60;100;;doreza|shembull',
-  'Primer — LED reflektor 30W IP65;Shembull — reflektor LED 30W IP65;DC-ND-490;;Ndriçim;19,90;;11,20;20;Novaled;led|shembull',
-  'Primer — LED reflektor 30W IP65;Shembull — reflektor LED 30W IP65;DC-ND-490;;Ndriçim;19,90;;11,20;12;Novaled;led|shembull',
-  'Primer — aparat CO2 5 kg;Shembull — bombol CO2 5 kg;DC-KZ-790;;Kundër zjarrit;;;;6;;co2|shembull',
+  'Radna jakna Softshell;Jakne pune Softshell;DY-VP-101;;Veshje pune;32,00;;;30;;softshell|dimër',
+  'Radni duks;Duks pune;DY-VP-103;;Veshje pune;19,00;;;48;;duks',
+  'Primer — radne rukavice;Shembull — doreza pune;DY-VP-190;;Veshje pune;4,50;;2,60;100;;doreza|shembull',
+  'Primer — LED reflektor 30W IP65;Shembull — reflektor LED 30W IP65;DY-ND-490;;Ndriçim;19,90;;11,20;20;Luvara;led|shembull',
+  'Primer — LED reflektor 30W IP65;Shembull — reflektor LED 30W IP65;DY-ND-490;;Ndriçim;19,90;;11,20;12;Luvara;led|shembull',
+  'Primer — aparat CO2 5 kg;Shembull — bombol CO2 5 kg;DY-KZ-790;;Kundër zjarrit;;;;6;;co2|shembull',
 ].join('\n');

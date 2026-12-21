@@ -1,6 +1,7 @@
 // Tregjet — CMS proposal p.37 (Kanalet dhe tregjet): Online Store is the base channel; markets = countries/regions with
 // status, currency, languages, domain, catalogue and shipping rules; default configuration + per-market overrides;
 // fixed amounts in other currencies need a stored conversion + rounding policy.
+import { BRAND } from '@/brand';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { toast } from 'sonner';
@@ -52,7 +53,7 @@ const T = defineDict({
     countries: 'Države i regioni',
     addCountry: 'Dodaj državu…',
     domain: 'Domen',
-    domainHint: 'Primarni domen ili putanja za ovo tržište, npr. denisicolor.com/al.',
+    domainHint: 'Primarni domen ili putanja za ovo tržište, npr. {shopDomain}/al.',
     currency: 'Valuta i cijene',
     currencyDesc: 'Cijene se čuvaju u EUR; tržište ih prikazuje u svojoj valuti po sačuvanom kursu.',
     currencyField: 'Valuta',
@@ -137,7 +138,7 @@ const T = defineDict({
     countries: 'Shtete dhe rajone',
     addCountry: 'Shto shtet…',
     domain: 'Domeni',
-    domainHint: 'Domeni primar ose shtegu për këtë treg, p.sh. denisicolor.com/al.',
+    domainHint: 'Domeni primar ose shtegu për këtë treg, p.sh. {shopDomain}/al.',
     currency: 'Valuta dhe çmimet',
     currencyDesc: 'Çmimet ruhen në EUR; tregu i shfaq në valutën e vet sipas kursit të ruajtur.',
     currencyField: 'Valuta',
@@ -222,7 +223,7 @@ const T = defineDict({
     countries: 'Countries and regions',
     addCountry: 'Add country…',
     domain: 'Domain',
-    domainHint: 'Primary domain or path for this market, e.g. denisicolor.com/al.',
+    domainHint: 'Primary domain or path for this market, e.g. {shopDomain}/al.',
     currency: 'Currency and prices',
     currencyDesc: 'Prices are stored in EUR; the market shows them in its own currency at the stored rate.',
     currencyField: 'Currency',
@@ -319,7 +320,7 @@ export default function Markets() {
   const samples = useMemo(() => {
     const pick = (id: string) => products.find((p) => p.id === id && p.status === 'active');
     // priced items only — request-a-price products (price 0) have nothing to convert
-    const list = [pick('p-jakne-softshell'), pick('p-duks-kapriol'), pick('p-duks-pune')].filter((p): p is NonNullable<typeof p> => !!p && p.price > 0);
+    const list = [pick('p-jakne-softshell'), pick('p-duks-pro'), pick('p-duks-pune')].filter((p): p is NonNullable<typeof p> => !!p && p.price > 0);
     return list.length ? list : products.filter((p) => p.status === 'active' && p.price > 0).slice(0, 3);
   }, [products]);
 
@@ -483,7 +484,7 @@ export default function Markets() {
                     />
                   </span>
                 </div>
-                <Input label={t('domain')} value={current.domain ?? ''} onChange={(e) => patch({ domain: e.target.value.trim() })} hint={t('domainHint')} placeholder="denisicolor.com" />
+                <Input label={t('domain')} value={current.domain ?? ''} onChange={(e) => patch({ domain: e.target.value.trim() })} hint={t('domainHint')} placeholder={BRAND.domain} />
                 <div className="sm:col-span-2">
                   <span className="mb-1.5 block text-[13px] font-semibold text-ink-soft">{t('countries')}</span>
                   <div className="flex flex-wrap items-center gap-2">

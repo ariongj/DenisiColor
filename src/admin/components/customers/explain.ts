@@ -18,7 +18,7 @@ export function ruleValid(r: SegmentRule) {
 /**
  * Plain-language explanation of a segment (PDF p.19 "shpjegimi i kushteve"):
  *   "Përfshin klientët ku shpenzimet totale janë mbi 4.000 € dhe numri i porosive është më i madh se 1."
- * In ANY mode consecutive "is" rules on the same field are grouped: "qyteti është Shtime, Lipjan ose Ferizaj".
+ * In ANY mode consecutive "is" rules on the same field are grouped: "qyteti është Prishtinë, Lipjan ose Ferizaj".
  */
 export function useExplain() {
   const t = useDict(cx, 'admin');

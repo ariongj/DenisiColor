@@ -32,7 +32,7 @@ const T = defineDict({
     s1: 'Kontakt i adresa',
     s1d: 'Na ove podatke šaljemo potvrdu i dogovaramo dostavu.',
     s2: 'Način preuzimanja',
-    s2d: 'Dostavljamo širom Kosova ili preuzmite u prodavnici u Štimlju.',
+    s2d: 'Dostavljamo širom Kosova ili preuzmite u prodavnici u {shopCity}.',
     s3: 'Način plaćanja',
     s3d: 'Platite kako vam odgovara — bez skrivenih troškova.',
     demoFill: 'Popuni demo podacima',
@@ -93,7 +93,7 @@ const T = defineDict({
     s1: 'Kontakti dhe adresa',
     s1d: 'Në këto të dhëna dërgojmë konfirmimin dhe caktojmë dërgesën.',
     s2: 'Mënyra e marrjes',
-    s2d: 'Dërgojmë në të gjithë Kosovën ose merreni në dyqanin në Shtime.',
+    s2d: 'Dërgojmë në të gjithë Kosovën ose merreni në dyqanin në {shopCity}.',
     s3: 'Mënyra e pagesës',
     s3d: 'Paguani si ju përshtatet — pa kosto të fshehura.',
     demoFill: 'Plotëso me të dhëna demo',
@@ -154,7 +154,7 @@ const T = defineDict({
     s1: 'Contact & address',
     s1d: 'We send the confirmation here and arrange delivery with you.',
     s2: 'Delivery method',
-    s2d: 'We deliver across Kosovo, or pick up at our shop in Shtime.',
+    s2d: 'We deliver across Kosovo, or pick up at our shop in {shopCity}.',
     s3: 'Payment method',
     s3d: 'Pay the way that suits you — no hidden costs.',
     demoFill: 'Fill with demo details',
@@ -236,7 +236,7 @@ const DEMO: Record<Lang, Omit<FormState, 'isCompany' | 'company' | 'pib' | 'note
   en: { firstName: 'Blerta', lastName: 'Gashi', phone: '+383 49 220 418', email: 'blerta.gashi@example.com', city: 'Lipjan', address: 'Rr. Skënderbeu 8' },
 };
 
-const DRAFT_KEY = 'denisi-checkout-draft';
+const DRAFT_KEY = 'koncept-checkout-draft';
 interface Draft {
   form: FormState;
   delivery: DeliveryMethod;

@@ -1,3 +1,4 @@
+import { BRAND } from '@/brand';
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { toast } from 'sonner';
@@ -15,7 +16,7 @@ import { POST_TEMPLATES, contentState, visibilityOf, withVisibility, type PostTe
 import { Notice, StatusPill } from '@/admin/components/editorial/ui';
 import { ButtonLink } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/misc';
-import { defineDict, interpolate, useDict, useL, useLang, emptyL10n, lt } from '@/i18n';
+import { interpolate, defineDict, useDict, useL, useLang, emptyL10n, lt } from '@/i18n';
 import { adm } from '@/admin/i18n';
 import { useDb } from '@/store/db';
 import { useCan } from '@/store/hooks';
@@ -106,7 +107,7 @@ const blankPost = (): PostX => ({
   body: emptyL10n(),
   cover: '',
   tag: emptyL10n(),
-  author: 'Ekipi Denisi Color',
+  author: 'Ekipi {shop}',
   readMinutes: 3,
   publishedAt: new Date().toISOString(),
   published: false,
@@ -161,7 +162,7 @@ function PostEditor({ id }: { id: string }) {
     posts.forEach((p) => p.tag.me.trim() && !seen.has(p.tag.me.trim().toLowerCase()) && seen.set(p.tag.me.trim().toLowerCase(), p.tag));
     return [...seen.values()];
   }, [posts]);
-  const authors = useMemo(() => Array.from(new Set(['Ekipi Denisi Color', ...staff.filter((s) => s.active).map((s) => s.name), ...posts.map((p) => p.author)].filter(Boolean))), [staff, posts]);
+  const authors = useMemo(() => Array.from(new Set(['Ekipi {shop}', ...staff.filter((s) => s.active).map((s) => s.name), ...posts.map((p) => p.author)].filter(Boolean))), [staff, posts]);
   const tagSuggestions = useMemo(() => Array.from(new Set(posts.flatMap((p) => p.tags ?? []))), [posts]);
 
   const suggestedMinutes = readMinutesFor(draft.body.me);
@@ -228,7 +229,7 @@ function PostEditor({ id }: { id: string }) {
             <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
               <span className="font-mono text-[12.5px] text-ink-soft">{url}</span>
               <span className="text-ink/20">•</span>
-              <span>{tc('by', { name: source!.author })}</span>
+              <span>{tc('by', { name: interpolate(source!.author) })}</span>
               <span className="text-ink/20">•</span>
               <span>{timeAgo(source!.publishedAt, lang)}</span>
             </span>
@@ -289,7 +290,7 @@ function PostEditor({ id }: { id: string }) {
                       {tag && <span className="eyebrow">{tag}</span>}
                       <span>{date(draft.publishedAt, lng)}</span>
                       <span>·</span>
-                      <span>{draft.author}</span>
+                      <span>{interpolate(draft.author)}</span>
                       <span>·</span>
                       <span>{interpolate(T[lng].readMeta, { n: draft.readMinutes || 1 })}</span>
                     </div>
@@ -307,7 +308,7 @@ function PostEditor({ id }: { id: string }) {
             onChange={(seo) => patch({ seo })}
             fallbackTitle={l(draft.title) || t('newPost')}
             fallbackDescription={l(draft.excerpt)}
-            domain={adminEmail.split('@')[1] || 'denisicolor.com'}
+            domain={adminEmail.split('@')[1] || BRAND.domain}
             path={['savjeti', draft.slug]}
             readOnly={readOnly}
             slugField={
@@ -352,7 +353,7 @@ function PostEditor({ id }: { id: string }) {
             template={draft.template ?? 'article'}
             templates={POST_TEMPLATES.map((id) => ({ id, label: tc(`tpl_${id}`) }))}
             onTemplate={(template) => patch({ template })}
-            author={draft.author}
+            author={interpolate(draft.author)}
             authors={authors}
             onAuthor={(author) => patch({ author })}
             tags={draft.tags ?? []}

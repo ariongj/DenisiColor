@@ -62,16 +62,16 @@ export function Breadcrumbs({ items, tone = 'dark' }: { items: { label: string; 
 }
 
 /**
- * Top-of-page hero for secondary pages. With `image` it renders a navy header with the stripe motif:
- * a backdrop graphic (/images/hero/…) fills it, any other picture (square product ads) sits in a
+ * Top-of-page hero for secondary pages. With `image` it renders a dark brand header with the stripe motif:
+ * a backdrop graphic (/images/hero/…) fills it, any other picture (square product pictures) sits in a
  * framed card on the right. Without an image, a calm paper header.
  */
 export function PageHero({ eyebrow, title, subtitle, image, crumbs, children }: { eyebrow?: string; title: string; subtitle?: string; image?: string; crumbs?: { label: string; to?: string }[]; children?: ReactNode }) {
   if (image) {
     const backdrop = image.includes('/images/hero/');
     return (
-      <section className="relative isolate overflow-hidden bg-brand-900">
-        <Img src={backdrop ? image : '/images/hero/navy.webp'} eager alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+      <section className="relative isolate overflow-hidden bg-brand-900 bg-linear-to-br from-brand-700 via-brand-800 to-brand-900">
+        <Img src={backdrop ? image : '/images/hero/dark.webp'} eager alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
         <div className="bg-stripes absolute inset-0 -z-10 opacity-70" />
         <div className="container-x grid items-center gap-10 pb-14 pt-12 sm:pb-20 sm:pt-16 lg:grid-cols-[1fr_auto]">
           <div>

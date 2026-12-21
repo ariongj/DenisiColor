@@ -1,11 +1,12 @@
 // Live preview of a slide / banner / announcement with the storefront's real styling (PDF p.35
 // "Parapamje Desktop / Mobile"). Rendered at the device's real width and scaled down to the panel, inside a
-// wrapper that restores the Denisi brand + storefront tokens (the CMS itself stays neutral).
+// wrapper that restores the the shop brand + storefront tokens (the CMS itself stays neutral).
+import { BRAND } from '@/brand';
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { ArrowRight, ChevronLeft, ChevronRight, ClipboardList, Phone } from 'lucide-react';
 import type { Lang, L10n } from '@/lib/types';
-import { lt } from '@/i18n';
+import { interpolate, lt } from '@/i18n';
 import { site } from '@/i18n/site';
 import { Accent } from '@/components/ui/misc';
 import { buttonClass } from '@/components/ui/Button';
@@ -67,7 +68,7 @@ export function PlacementPreview({
   font = 'classic',
   index = 1,
   count = 1,
-  domain = 'denisicolor.com',
+  domain = BRAND.domain,
   placeholders,
 }: {
   p: PlacementX;
@@ -266,7 +267,7 @@ function AnnouncementBody({ p, device, lang }: { p: PlacementX; device: Device; 
         <div className={cn('flex h-9 items-center justify-between gap-4 text-[12.5px]', mobile ? 'px-4' : 'px-8')}>
           {!mobile && (
             <span className="flex items-center gap-1.5 text-paper/75">
-              <Phone className="h-3.5 w-3.5" /> +383 45 648 117
+              <Phone className="h-3.5 w-3.5" /> {interpolate('{shopPhone}')}
             </span>
           )}
           <p className={cn('flex-1 truncate text-center font-medium', !msg && 'opacity-50')}>

@@ -21,7 +21,7 @@ export function PalettePanel({ current, onPick, className }: { current?: Paint; 
     return SWATCHES.filter((s) => {
       if (family !== 'all' && !f && s.family !== family) return false;
       if (!f) return true;
-      return [s.name.sq, s.name.en, s.name.me, s.code, s.code.replace('DC-', ''), s.hex.slice(1)].some((v) => foldText(v).includes(f));
+      return [s.name.sq, s.name.en, s.name.me, s.code, s.code.replace('K-', ''), s.hex.slice(1)].some((v) => foldText(v).includes(f));
     });
   }, [q, family]);
 

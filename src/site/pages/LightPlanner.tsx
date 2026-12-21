@@ -20,7 +20,7 @@ import { HowWeEstimate, IpExplainer } from '@/site/components/light/Info';
 // "Sa drita më duhen?" (route /ndricimi): rooms → lux/lumen estimate → the shop's own LED range →
 // one click into the quote list. The plan is kept in this browser only (per-visitor convenience).
 
-const STORE_KEY = 'denisi-light-plan';
+const STORE_KEY = 'koncept-light-plan';
 
 interface Saved {
   rooms: Room[];
@@ -121,7 +121,7 @@ export default function LightPlanner() {
     { n: 2, key: 'step2', id: 'rekomandimi' },
     { n: 3, key: 'step3', id: 'lista' },
   ];
-  const heroImage = products[P.ceiling36]?.images[0] ?? '/images/hero/navy.webp';
+  const heroImage = products[P.ceiling36]?.images[0] ?? '/images/hero/dark.webp';
 
   return (
     <>

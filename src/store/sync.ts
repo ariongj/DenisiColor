@@ -8,8 +8,8 @@ import { useUi } from './ui';
  */
 export function startCrossTabSync() {
   const onStorage = (e: StorageEvent) => {
-    if (e.key === 'denisi-db') void useDb.persist.rehydrate();
-    if (e.key === 'denisi-ui') void useUi.persist.rehydrate();
+    if (e.key === 'koncept-db') void useDb.persist.rehydrate();
+    if (e.key === 'koncept-ui') void useUi.persist.rehydrate();
   };
   window.addEventListener('storage', onStorage);
   return () => window.removeEventListener('storage', onStorage);

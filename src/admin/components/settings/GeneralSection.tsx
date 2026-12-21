@@ -1,10 +1,12 @@
+import { TokenHint } from '@/admin/components/TokenHint';
+import { BRAND } from '@/brand';
 import { useEffect, useMemo, useState } from 'react';
 import { AtSign, Clock, ExternalLink, Globe, Hash, Mail, MapPin, Megaphone, MessageCircle, Palette, Phone, Search, TriangleAlert } from 'lucide-react';
 import { L10nInput } from '@/admin/components/L10nInput';
 import { Select } from '@/components/ui/Field';
 import { FacebookIcon } from '@/components/brand/Social';
 import { LogoMark } from '@/components/brand/Logo';
-import { defineDict, useDict, useLang } from '@/i18n';
+import { defineDict, interpolate, useDict, useLang } from '@/i18n';
 import { unitLabel } from '@/lib/format';
 import type { Unit } from '@/lib/types';
 import { useDb } from '@/store/db';
@@ -145,7 +147,10 @@ const G = defineDict({
 
 const ico = 'h-4 w-4';
 const UNITS: Unit[] = ['kom', 'm', 'set'];
-const clip = (s: string, max: number) => (s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s);
+const clip = (raw: string, max: number) => {
+  const s = interpolate(raw);
+  return s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s;
+};
 
 function useClock(zone: string) {
   const [now, setNow] = useState(() => new Date());
@@ -220,7 +225,7 @@ export function GeneralSection({ s, set, setExt, errors }: SecProps) {
             <TextField label={tl('whatsapp')} type="tel" optional value={s.whatsapp ?? ''} onChange={(v) => set('whatsapp', v)} leading={<MessageCircle className={ico} />} example placeholder="+383 4_ ___ ___" />
             <L10nInput className="sm:col-span-2" label={tl('hours')} value={s.hours} onChange={(v) => set('hours', v)} />
             <TextField label={tl('facebook')} hint={tl('facebook_h')} value={s.facebook ?? ''} onChange={(v) => set('facebook', v)} leading={<FacebookIcon className={ico} />} placeholder="https://facebook.com/…" />
-            <TextField label={tl('instagram')} optional hint={tl('instagram_h')} value={s.instagram} onChange={(v) => set('instagram', v.replace(/^@+/, '').trim())} leading={<AtSign className={ico} />} placeholder="denisicolor" />
+            <TextField label={tl('instagram')} optional hint={tl('instagram_h')} value={s.instagram} onChange={(v) => set('instagram', v.replace(/^@+/, '').trim())} leading={<AtSign className={ico} />} placeholder="dyqani.juaj" />
           </div>
         </Block>
 
@@ -315,9 +320,9 @@ export function GeneralSection({ s, set, setExt, errors }: SecProps) {
               <div className="flex h-10 items-center gap-3 rounded-lg bg-[#f6f6f6] px-3.5 ring-1 ring-inset ring-black/[0.05]">
                 <span className="text-[12.5px] text-muted">{t('nextOrder')}</span>
                 <span className="font-mono text-[14px] font-semibold tracking-wide text-ink">
-                  {(prefixOk ? s.orderPrefix : 'DC-') + nextNumber}
+                  {(prefixOk ? s.orderPrefix : 'DY-') + nextNumber}
                 </span>
-                <span className="hidden font-mono text-[12.5px] text-muted sm:inline">· {(prefixOk ? s.orderPrefix : 'DC-') + (nextNumber + 1)} …</span>
+                <span className="hidden font-mono text-[12.5px] text-muted sm:inline">· {(prefixOk ? s.orderPrefix : 'DY-') + (nextNumber + 1)} …</span>
               </div>
             </div>
           </div>
@@ -338,13 +343,14 @@ export function GeneralSection({ s, set, setExt, errors }: SecProps) {
               <StateText tone="ok">{t('domainOk')}</StateText>
             </div>
           </div>
-          <p className="mt-2 text-[12.5px] text-muted">{t('redirect', { domain: s.ext.domain || 'denisicolor.com' })}</p>
+          <p className="mt-2 text-[12.5px] text-muted">{t('redirect', { domain: s.ext.domain || BRAND.domain })}</p>
         </Block>
 
         <Block title="SEO">
           <div className="grid gap-5">
             <TextField label={tl('seoTitle')} value={seo.title} onChange={(v) => set('seo', { ...seo, title: v })} hint={<CharCount n={seo.title.length} max={60} />} />
             <TextAreaField label={tl('seoDesc')} rows={3} value={seo.description} onChange={(v) => set('seo', { ...seo, description: v })} hint={<CharCount n={seo.description.length} max={160} />} />
+            <TokenHint text={seo.title + seo.description} />
           </div>
           <div className="mt-5 rounded-lg border border-line bg-[#f7f7f7] p-3 sm:p-4">
             <div className="mb-3 flex items-center gap-2 px-1 text-[12px] font-semibold text-muted">
@@ -356,8 +362,8 @@ export function GeneralSection({ s, set, setExt, errors }: SecProps) {
                   <LogoMark className="h-3.5!" />
                 </span>
                 <span className="min-w-0 leading-tight">
-                  <span className="block truncate text-[14px] text-[#202124]">{s.companyName || 'Denisi Color'}</span>
-                  <span className="block truncate text-[12px] text-[#4d5156]">https://{s.ext.domain || 'denisicolor.com'}</span>
+                  <span className="block truncate text-[14px] text-[#202124]">{s.companyName || BRAND.name}</span>
+                  <span className="block truncate text-[12px] text-[#4d5156]">https://{s.ext.domain || BRAND.domain}</span>
                 </span>
               </div>
               <div className="mt-2 text-[19px] leading-[1.3] text-[#1a0dab] sm:text-[20px]">{clip(seo.title || s.companyName, 62)}</div>

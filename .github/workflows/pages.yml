@@ -1,4 +1,4 @@
-# Build the demo for GitHub Pages under https://<user>.github.io/DenisiColor/ and publish it to the gh-pages branch
+# Build the demo for GitHub Pages under https://<user>.github.io/<repository>/ and publish it to the gh-pages branch
 # (Pages serves that branch). Root deployments (Vercel / Netlify) keep using vercel.json and public/_redirects with "/".
 name: Deploy to GitHub Pages
 
@@ -27,12 +27,12 @@ jobs:
 
       - run: npm ci
 
-      - name: Build (base /DenisiColor/)
+      - name: Build (sub-path = repository name)
         run: npm run build
         env:
-          BASE_PATH: /DenisiColor/
+          BASE_PATH: /${{ github.event.repository.name }}/
 
-      # SPA fallback: GitHub Pages serves 404.html for deep links such as /DenisiColor/admin/porosite,
+      # SPA fallback: GitHub Pages serves 404.html for deep links such as /<repository>/admin/narudzbe,
       # so it must be the app shell. .nojekyll keeps files that start with "_" in the site.
       - name: SPA fallback
         run: |

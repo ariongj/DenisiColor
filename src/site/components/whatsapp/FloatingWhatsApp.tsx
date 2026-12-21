@@ -1,5 +1,5 @@
 // Site-wide floating WhatsApp button (bottom-right) with a small popover of quick intents that prefill
-// the message. Denisi Color takes most orders by message — this keeps that channel one tap away.
+// the message. The shop takes most orders by message — this keeps that channel one tap away.
 import { useEffect, useId, useRef, useState, type RefObject } from 'react';
 import { useLocation, useSearchParams } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';

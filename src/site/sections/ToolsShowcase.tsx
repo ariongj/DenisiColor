@@ -1,4 +1,4 @@
-// Home: the three online tools that set Denisi Color's shop apart — colour studio, lighting planner and
+// Home: the three online tools that set the shop's shop apart — colour studio, lighting planner and
 // the multi-product quote list. Rendered by Home.tsx right after the category grid (not a CMS section).
 import { Link } from 'react-router';
 import { ArrowUpRight, ClipboardList, Lightbulb, Palette } from 'lucide-react';

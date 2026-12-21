@@ -10,7 +10,7 @@ import { contentState, type ContentState, type PostX } from '@/admin/components/
 import { ActionMenu, SelectField, StateChip, StatusPill } from '@/admin/components/editorial/ui';
 import { ButtonLink } from '@/components/ui/Button';
 import { EmptyState, Img } from '@/components/ui/misc';
-import { defineDict, useDict, useL, useLang } from '@/i18n';
+import { defineDict, interpolate, useDict, useL, useLang } from '@/i18n';
 import { adm } from '@/admin/i18n';
 import { useDb } from '@/store/db';
 import { useCan } from '@/store/hooks';
@@ -295,7 +295,7 @@ export default function Posts() {
                         <Folder className="h-3.5 w-3.5 shrink-0 text-muted" />
                         <span className="truncate">{l(p.tag) || t('uncategorized')}</span>
                       </span>
-                      <span className="hidden truncate text-[13px] text-ink-soft lg:block">{p.author}</span>
+                      <span className="hidden truncate text-[13px] text-ink-soft lg:block">{interpolate(p.author)}</span>
                       <span className="hidden md:block">
                         <StatusPill state={state} />
                       </span>

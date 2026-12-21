@@ -28,7 +28,7 @@ interface Fav {
   at: string;
 }
 
-const FAV_KEY = 'denisi-color-studio';
+const FAV_KEY = 'koncept-color-studio';
 const MAX_FAVS = 3;
 
 function loadFavs(): Fav[] {

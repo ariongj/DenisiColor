@@ -6,7 +6,7 @@ import { AdImage } from '@/site/components/AdImage';
 import { needsQuote } from '@/site/components/quote';
 import { useDict, useL, useLang } from '@/i18n';
 import { useUi } from '@/store/ui';
-import { basePrice, optionsLabel } from '@/lib/pricing';
+import { basePrice, optionsLabel, variantImage } from '@/lib/pricing';
 import { money, unitLabel } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { QL } from './dict';
@@ -29,7 +29,7 @@ export function QuoteLine({ line, size = 'drawer', onNavigate }: { line: QuoteLi
   return (
     <div className={cn('flex gap-4', big ? 'py-5 sm:gap-5' : 'py-4')}>
       <Link to={href} onClick={onNavigate} className={cn('shrink-0 overflow-hidden rounded-xl ring-1 ring-line', big ? 'h-20 w-20 sm:h-24 sm:w-24' : 'h-[72px] w-[72px]')}>
-        <AdImage src={p.images[0]} small alt={l(p.name)} className="h-full w-full" />
+        <AdImage src={variantImage(p, item.options)} small alt={l(p.name)} className="h-full w-full" />
       </Link>
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-3">

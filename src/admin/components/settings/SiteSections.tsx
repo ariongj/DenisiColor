@@ -1,3 +1,4 @@
+import { BRAND } from '@/brand';
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowDown, ArrowUp, Check, Info, Languages, Megaphone, Palette, Plus, RotateCcw, Search, ShieldCheck, Sparkles, Trash2, Mail } from 'lucide-react';
@@ -5,7 +6,7 @@ import { L10nInput } from '@/admin/components/L10nInput';
 import { Button } from '@/components/ui/Button';
 import { Badge, Accent } from '@/components/ui/misc';
 import { Logo, LogoMark } from '@/components/brand/Logo';
-import { LANGS, emptyL10n, useDict, useL, useLang } from '@/i18n';
+import { emptyL10n, interpolate, LANGS, useDict, useL, useLang } from '@/i18n';
 import { brandScale, isHex } from '@/lib/color';
 import { money } from '@/lib/format';
 import { cn } from '@/lib/utils';
@@ -143,10 +144,10 @@ export function AnnouncementsSection({ s, set }: SectionProps) {
 /* ------------------------------------------------------------------ */
 /* Izgled                                                              */
 /* ------------------------------------------------------------------ */
-export const DEFAULT_BRAND = '#264a78';
+export const DEFAULT_BRAND = BRAND.color;
 
 const PRESETS: { hex: string; key: Key }[] = [
-  { hex: DEFAULT_BRAND, key: 'preset_denisi' },
+  { hex: DEFAULT_BRAND, key: 'preset_default' },
   { hex: '#17263d', key: 'preset_midnight' },
   { hex: '#1f5a63', key: 'preset_petrol' },
   { hex: '#2f3640', key: 'preset_graphite' },
@@ -202,7 +203,7 @@ export function AppearanceSection({ s, set, savedBrand }: SectionProps & { saved
             />
             {normHex(s.brandColor) !== DEFAULT_BRAND && (
               <Button variant="ghost" size="sm" shape="rounded" icon={<RotateCcw className="h-3.5 w-3.5" />} onClick={() => pick(DEFAULT_BRAND)}>
-                {t('preset_denisi')}
+                {t('preset_default')}
               </Button>
             )}
           </div>
@@ -266,7 +267,7 @@ export function AppearanceSection({ s, set, savedBrand }: SectionProps & { saved
           <div className="p-5">
             <p className="eyebrow">{t('sampleEyebrow')}</p>
             <p className="display mt-2 text-[28px] leading-[1.08] text-ink">
-              <Accent text={accentLast(l(s.tagline) || 'Denisi Color')} />
+              <Accent text={accentLast(l(s.tagline) || BRAND.name)} />
             </p>
             <div className="mt-4 flex items-center gap-2">
               <Badge tone="brand">{t('sampleBadge')}</Badge>
@@ -301,11 +302,14 @@ export function AppearanceSection({ s, set, savedBrand }: SectionProps & { saved
 /* ------------------------------------------------------------------ */
 /* SEO                                                                 */
 /* ------------------------------------------------------------------ */
-const clip = (s: string, max: number) => (s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s);
+const clip = (raw: string, max: number) => {
+  const s = interpolate(raw);
+  return s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s;
+};
 
 function siteHost() {
   const h = typeof window !== 'undefined' ? window.location.hostname : '';
-  return !h || h === 'localhost' || /^[\d.]+$/.test(h) ? 'denisicolor.com' : h;
+  return !h || h === 'localhost' || /^[\d.]+$/.test(h) ? BRAND.domain : h;
 }
 
 export function SeoSection({ s, set }: SectionProps) {
@@ -328,7 +332,7 @@ export function SeoSection({ s, set }: SectionProps) {
               <LogoMark className="h-3.5!" />
             </span>
             <span className="min-w-0 leading-tight">
-              <span className="block truncate text-[14px] text-[#202124]">{s.companyName || 'Denisi Color'}</span>
+              <span className="block truncate text-[14px] text-[#202124]">{s.companyName || BRAND.name}</span>
               <span className="block truncate text-[12px] text-[#4d5156]">https://{siteHost()}</span>
             </span>
           </div>

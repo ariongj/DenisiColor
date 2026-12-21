@@ -20,7 +20,7 @@ import { CRIT_KEY, CritSymbol, CriteriaCard, DecisionCard, ModChip, PhaseColumn,
 import { useMT } from '@/admin/components/modulemap/i18n';
 
 type Filter = 'all' | ModStatus;
-const STORE_KEY = 'denisi-module-decisions';
+const STORE_KEY = 'koncept-module-decisions';
 const CYCLE: Record<DecisionState, DecisionState> = { open: 'discussed', discussed: 'decided', decided: 'open' };
 const num = (i: number) => String(i + 1).padStart(2, '0');
 

@@ -43,7 +43,7 @@ export function useLightProducts(): Record<string, Product | undefined> {
 
 /** How the fixture sits in the room sketch. */
 export const mountOf = (productId: string): 'ceiling' | 'wall' | 'pole' =>
-  productId === P.wall24 ? 'wall' : productId === P.street50 || productId === P.novaled50 ? 'pole' : 'ceiling';
+  productId === P.wall24 ? 'wall' : productId === P.street50 || productId === P.streetPro ? 'pole' : 'ceiling';
 
 /** Small segmented control (pills). */
 export function Seg<T extends string | number>({ value, onChange, options, className }: { value: T; onChange: (v: T) => void; options: { id: T; label: ReactNode; title?: string }[]; className?: string }) {

@@ -6,7 +6,7 @@ import { Footer } from './Footer';
 import { CartDrawer } from './CartDrawer';
 import { SearchOverlay } from './SearchOverlay';
 import { FloatingWhatsApp } from '@/site/components/whatsapp/FloatingWhatsApp';
-import { useDict, LANGS, useLang } from '@/i18n';
+import { interpolate, useDict, LANGS, useLang } from '@/i18n';
 import { site } from '@/i18n/site';
 import { useSettings } from '@/store/hooks';
 import { useDb } from '@/store/db';
@@ -80,6 +80,6 @@ export function SiteLayout() {
 export function usePageTitle(title: string | undefined) {
   const settings = useSettings();
   useEffect(() => {
-    document.title = title ? `${title} — ${settings.companyName}` : settings.seo.title;
+    document.title = title ? `${title} — ${settings.companyName}` : interpolate(settings.seo.title);
   }, [title, settings.companyName, settings.seo.title]);
 }

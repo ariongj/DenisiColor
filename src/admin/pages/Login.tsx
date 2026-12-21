@@ -12,7 +12,7 @@ import { useDb } from '@/store/db';
 import { sleep } from '@/lib/utils';
 
 // Demo credentials (local demo only — not a real auth system)
-const DEMO_PASSWORD = 'denisi2026';
+const DEMO_PASSWORD = 'demo2026';
 
 export default function Login() {
   const t = useDict(adm, 'admin');
@@ -43,8 +43,8 @@ export default function Login() {
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-ink lg:block">
-        <img src="/images/hero/navy.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0d1b2e]/90 via-[#0d1b2e]/30 to-transparent" />
+        <img src="/images/hero/dark.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
         <div className="relative flex h-full flex-col justify-between p-12 text-white">
           <Logo tone="light" className="h-14 self-start" />
           <div>

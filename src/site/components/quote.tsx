@@ -1,4 +1,4 @@
-// "Request a price" helpers. Denisi Color only publishes prices for a few products; the rest are
+// "Request a price" helpers. The shop only publishes prices for a few products; the rest are
 // `quoteOnly` with price 0 and must never show "0 €" — they show "Kërko çmimin" and offer an
 // enquiry (MeasureForm type quote → CMS inquiry) plus a WhatsApp message to the shop.
 import type { Product, Settings } from '@/lib/types';

@@ -29,7 +29,7 @@ export function variantCount(p: Pick<Product, 'options'>): number {
 
 /**
  * Bulky goods (wood-burning stoves) go to a separate warehouse once the shop adds one in Settings → Locations;
- * until then — Denisi Color has a single shop in Shtime — everything is stocked at the default location.
+ * until then — the shop has a single shop in town — everything is stocked at the default location.
  */
 const CATEGORY_LOCATION: Record<string, string> = { 'cat-ngrohje': 'loc-magazina' };
 

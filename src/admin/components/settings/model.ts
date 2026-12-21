@@ -1,5 +1,6 @@
 // Settings space (Konfigurimet) — PDF pp.39–42, mock-up p.41.
 // Section registry, the settings draft type and the few settings the shared `Settings` type does not carry yet.
+import { BRAND } from '@/brand';
 import type { ComponentType } from 'react';
 import { Activity, Bell, Building2, CreditCard, Database, Languages, MapPin, Plug, ShieldCheck, ShoppingCart, Truck, Users } from 'lucide-react';
 import type { Lang, Settings } from '@/lib/types';
@@ -25,7 +26,7 @@ export interface SettingsExt {
 }
 
 export const EXT_DEFAULTS: SettingsExt = {
-  domain: 'denisicolor.com',
+  domain: BRAND.domain,
   weightUnit: 'kg',
   lengthUnit: 'cm',
   payProvider: 'pilot',
@@ -33,7 +34,7 @@ export const EXT_DEFAULTS: SettingsExt = {
   capture: 'auto',
   langDefault: 'sq',
   langFallback: 'sq',
-  localDelivery: { enabled: true, fee: 0, area: 'Shtime, Lipjan' },
+  localDelivery: { enabled: true, fee: 0, area: 'Prishtinë, Fushë Kosovë' },
 };
 
 /** The draft the settings screens edit: the shared settings + `ext`. */
