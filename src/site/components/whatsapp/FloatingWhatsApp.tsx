@@ -208,6 +208,7 @@ export function FloatingWhatsApp() {
 
       <button
         type="button"
+        data-tour="whatsapp"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls={open ? popId : undefined}

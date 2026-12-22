@@ -55,7 +55,7 @@ export function Gallery({ images, alt, className, active = 0 }: { images: string
   return (
     <div className={cn('flex flex-col gap-3 lg:flex-row-reverse lg:gap-4', className)}>
       <div className="group/gal relative min-w-0 flex-1">
-        <div ref={track} onScroll={onScroll} className="no-scrollbar flex aspect-square snap-x snap-mandatory overflow-x-auto overflow-y-hidden rounded-3xl bg-sand">
+        <div ref={track} onScroll={onScroll} style={{ viewTransitionName: 'product-photo' }} className="no-scrollbar flex aspect-square snap-x snap-mandatory overflow-x-auto overflow-y-hidden rounded-3xl bg-sand">
           {list.map((src, i) => (
             <button
               key={src + i}

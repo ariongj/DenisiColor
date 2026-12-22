@@ -72,7 +72,9 @@ export function BuyBox({ cfg, category, onAdd, onQuote, ctaRef }: { cfg: Configu
         <QuotePanel cfg={cfg} onQuote={onQuote} ctaRef={ctaRef} />
       ) : (
         <div className="space-y-6">
-          <OptionPicker options={p.options} value={cfg.options} onChange={cfg.setOption} />
+          <div data-tour="options">
+            <OptionPicker options={p.options} value={cfg.options} onChange={cfg.setOption} />
+          </div>
           <QuantityPicker cfg={cfg} />
           {cfg.canInstall && <InstallationCard cfg={cfg} />}
           <Summary cfg={cfg} onAdd={onAdd} ctaRef={ctaRef} />
@@ -425,7 +427,7 @@ function BulkRow({ cfg }: { cfg: Configurator }) {
   const inList = useQtyInList(p.id);
   const setQuoteOpen = useUi((s) => s.setQuoteOpen);
   return (
-    <div className="flex flex-wrap items-center gap-x-3.5 gap-y-3 rounded-2xl border border-dashed border-ink/20 bg-white/60 p-4">
+    <div data-tour="quote" className="flex flex-wrap items-center gap-x-3.5 gap-y-3 rounded-2xl border border-dashed border-ink/20 bg-white/60 p-4">
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-100 text-brand-800">
         <Building2 className="h-5 w-5" />
       </span>

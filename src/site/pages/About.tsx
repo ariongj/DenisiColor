@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils';
 const T = defineDict({
   me: {
     eyebrow: 'O nama',
-    title: 'Prodavnica iz Štimlja — *za celo Kosovo*.',
+    title: 'Prodavnica u {shopCity} — *za celo Kosovo*.',
     ourWork: 'Pogledaj proizvode',
     country: 'Kosovo',
     floatSub: 'Prodaja · Dostava · Savet',

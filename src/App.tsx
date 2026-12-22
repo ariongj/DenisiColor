@@ -8,6 +8,7 @@ import { useUi } from '@/store/ui';
 import { applyBrand, setAdminTheme } from '@/lib/color';
 import { startCrossTabSync } from '@/store/sync';
 import { defineDict } from '@/i18n';
+import { Tour, useTourFromLink } from '@/site/components/tour/Tour';
 import { RequirePerm } from '@/admin/layout/RequirePerm';
 import type { Action, Module } from '@/lib/permissions';
 
@@ -118,6 +119,7 @@ function Root() {
   useLayoutEffect(() => setAdminTheme(admin), [admin]);
   useEffect(() => applyBrand(brand), [brand]);
   useEffect(() => startCrossTabSync(), []);
+  useTourFromLink();
   // A language switched off in Settings (e.g. Serbian) falls back to Albanian, the shop's main language
   const languages = useDb((s) => s.settings.languages);
   const lang = useUi((s) => s.lang);
@@ -139,6 +141,7 @@ function Root() {
   return (
     <>
       <ScrollRestoration />
+      <Tour />
       <Suspense fallback={<Loader />}>
         <Outlet />
       </Suspense>

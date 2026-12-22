@@ -14,7 +14,8 @@ import { EmptyState, plain } from '@/components/ui/misc';
 import { Card, PageHeader, SaveBar, confirmDialog } from '@/admin/components/kit';
 import { L10nInput } from '@/admin/components/L10nInput';
 import { adm } from '@/admin/i18n';
-import { LANGS, lt, useDict, useL, useLang } from '@/i18n';
+import { lt, useDict, useL, useLang } from '@/i18n';
+import { useActiveLangs } from '@/i18n/active';
 import { useDb } from '@/store/db';
 import { useCan, useSettings } from '@/store/hooks';
 import { offerState, placementState } from '@/lib/offers';
@@ -82,6 +83,7 @@ function Editor({ base, isNew }: { base: PlacementX; isNew: boolean }) {
   const t = useDict(SE, 'admin');
   const ts = useDict(SD, 'admin');
   const ta = useDict(adm, 'admin');
+  const langs = useActiveLangs();
   const l = useL('admin');
   const adminLang = useLang('admin');
   const navigate = useNavigate();
@@ -276,7 +278,7 @@ function Editor({ base, isNew }: { base: PlacementX; isNew: boolean }) {
                     { id: 'mobile', label: <span className="max-sm:sr-only">{ts('mobile')}</span>, icon: Smartphone, title: ts('mobile') },
                   ]}
                 />
-                <Segmented<Lang> size="sm" label="Lang" value={previewLang} onChange={setPreviewLang} options={LANGS.map((x) => ({ id: x.code, label: x.short }))} />
+                <Segmented<Lang> size="sm" label="Lang" value={previewLang} onChange={setPreviewLang} options={langs.map((x) => ({ id: x.code, label: x.short }))} />
               </div>
             }
             bodyClassName="bg-[#f6f6f6] rounded-b-xl"

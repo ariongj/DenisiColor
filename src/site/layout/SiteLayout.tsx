@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
-import { LayoutDashboard } from 'lucide-react';
+import { LayoutDashboard, Play } from 'lucide-react';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { CartDrawer } from './CartDrawer';
 import { SearchOverlay } from './SearchOverlay';
+import { useTour } from '@/site/components/tour/store';
 import { FloatingWhatsApp } from '@/site/components/whatsapp/FloatingWhatsApp';
 import { interpolate, useDict, LANGS, useLang } from '@/i18n';
 import { site } from '@/i18n/site';
@@ -19,18 +20,18 @@ function DemoBadge() {
   const t = useDict(site);
   const settings = useSettings();
   const { pathname } = useLocation();
-  if (!settings.demoBanner) return null;
+  const startTour = useTour((s) => s.start);
+  // not inside the CMS preview frame, where the tour would run in miniature
+  if (!settings.demoBanner || window.self !== window.top) return null;
   return (
-    <Link
-      to="/admin"
-      className={`group fixed bottom-4 left-4 z-30 ${TOOL_PAGE.test(pathname) ? 'max-lg:hidden ' : ''} flex items-center gap-2.5 rounded-full bg-ink/90 py-1.5 pl-1.5 pr-4 text-[12px] font-semibold text-paper shadow-xl ring-1 ring-white/10 backdrop-blur transition-all hover:bg-ink`}
-    >
-      <span className="grid h-7 w-7 place-items-center rounded-full bg-brand-600">
-        <LayoutDashboard className="h-3.5 w-3.5" />
-      </span>
-      <span className="hidden sm:inline">{t('demoBanner')}</span>
-      <span className="text-amber-400 group-hover:text-white">{t('demoBannerCta')} →</span>
-    </Link>
+    <div className={`fixed bottom-4 left-4 z-30 ${TOOL_PAGE.test(pathname) ? 'max-lg:hidden ' : ''}flex items-center rounded-full bg-ink/90 p-1.5 text-[12.5px] font-semibold text-paper shadow-xl ring-1 ring-white/10 backdrop-blur`}>
+      <button type="button" onClick={startTour} className="flex h-9 items-center gap-2 rounded-full bg-amber-400 pl-3 pr-4 font-bold text-ink transition-colors hover:bg-amber-300">
+        <Play className="h-3.5 w-3.5 fill-current" /> {t('demoTour')}
+      </button>
+      <Link to="/admin" title={t('demoBanner')} className="flex h-9 items-center gap-2 rounded-full pl-3 pr-3.5 transition-colors hover:text-amber-400">
+        <LayoutDashboard className="h-3.5 w-3.5" /> {t('demoBannerCta')}
+      </Link>
+    </div>
   );
 }
 

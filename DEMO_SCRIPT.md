@@ -5,7 +5,11 @@
 2. **Rivendos** të dhënat demo nëse i keni ndryshuar më parë (rivendosja kthen edhe emrin e konceptit, prandaj bëjeni
    para personalizimit).
 
+**Pa takim:** lini të zgjedhur *Nis turin e udhëhequr* dhe dërgoni linkun. Koncepti prezantohet vetë në dhjetë hapa.
+
 ## 1. "Ky është dyqani juaj" (2 min)
+- Lëreni ballinën të hapet: produktet shpërthejnë nga ngjyra. Zbritni ngadalë te drita që hapet pjesë-pjesë dhe te
+  dhoma me tri ngjyra drite.
 - Hapni linkun e personalizuar: logoja, emri, qyteti, telefoni dhe ngjyra janë të klientit.
 - Shqip si gjuhë kryesore, anglisht me një klik.
 

@@ -12,6 +12,7 @@ import { Badge, EmptyState, Tabs, plain } from '@/components/ui/misc';
 import { Card, PageHeader, Table, Td, Th, Thumb, confirmDialog } from '@/admin/components/kit';
 import { adm, langShort } from '@/admin/i18n';
 import { LANGS, lt, useDict, useLang } from '@/i18n';
+import { useActiveLangs } from '@/i18n/active';
 import { useDb } from '@/store/db';
 import { useCan, useSettings } from '@/store/hooks';
 import { placementState } from '@/lib/offers';
@@ -38,6 +39,7 @@ interface Row {
 }
 
 export default function Slides() {
+  const langs = useActiveLangs();
   const ta = useDict(adm, 'admin');
   const t = useDict(SL, 'admin');
   const ts = useDict(SD, 'admin');
@@ -307,7 +309,7 @@ export default function Slides() {
             ))}
           </ChipSelect>
           <ChipSelect label={t('f_lang')} display={langShort(lang)} value={lang} onChange={(e) => setParam({ gjuha: e.target.value === adminLang ? null : e.target.value })}>
-            {LANGS.map((l) => (
+            {langs.map((l) => (
               <option key={l.code} value={l.code}>
                 {l.short} — {l.label}
               </option>

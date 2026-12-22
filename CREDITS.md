@@ -8,3 +8,5 @@
   availability of any name before using it commercially.
 - **Fonts**: [Montserrat](https://fonts.google.com/specimen/Montserrat) and [Manrope](https://fonts.google.com/specimen/Manrope)
   (SIL Open Font License), self-hosted via Fontsource. **Icons**: [Lucide](https://lucide.dev) (ISC).
+- `public/images/boom/*` (cut-outs and paint splash), `public/images/lamp/*` (36-frame exploded light) and
+  `public/images/room/*` (one room, four light settings) are original renders too, and illustrative only.

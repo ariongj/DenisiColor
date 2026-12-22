@@ -204,3 +204,100 @@ html[data-admin] ::selection {
   outline-offset: -3px;
   transition: outline-color 0.6s ease;
 }
+
+/* ------------------------------------------------------------------ */
+/* Hero explosion (ProductBurst). --x/--y pointer, --s scroll 0…1.      */
+/* ------------------------------------------------------------------ */
+.burst {
+  --x: 0; --y: 0; --s: 0;
+  container-type: size;
+  position: relative;
+}
+.burst-splash, .burst-ring, .burst-piece {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+.burst-splash {
+  width: 112cqmin;
+  max-width: none;
+  margin: -56cqmin 0 0 -56cqmin;
+  opacity: 0;
+  transform: scale(0.05) rotate(-50deg);
+  pointer-events: none;
+}
+.burst-on .burst-splash {
+  opacity: calc(1 - var(--s) * 0.8);
+  transform: translate3d(calc(var(--x) * -14px), calc(var(--y) * -14px), 0) scale(calc(1 + var(--s) * 0.45)) rotate(calc(var(--s) * 26deg));
+  animation: burst-splash 0.85s cubic-bezier(0.12, 0.9, 0.2, 1) backwards;
+}
+@keyframes burst-splash {
+  0% { opacity: 0; transform: scale(0.05) rotate(-50deg); }
+  35% { opacity: 1; }
+  70% { transform: scale(1.09) rotate(3deg); }
+}
+.burst-ring {
+  width: 60cqmin;
+  height: 60cqmin;
+  margin: -30cqmin 0 0 -30cqmin;
+  border-radius: 999px;
+  border: 3px solid #fbbf24;
+  opacity: 0;
+  pointer-events: none;
+}
+.burst-on .burst-ring { animation: burst-ring 1s cubic-bezier(0.1, 0.7, 0.2, 1) both; }
+.burst-on .burst-ring-2 { animation-delay: 0.12s; border-color: rgb(255 255 255 / 0.6); }
+@keyframes burst-ring {
+  0% { opacity: 0.9; transform: scale(0.1); border-width: 18px; }
+  100% { opacity: 0; transform: scale(3.1); border-width: 1px; }
+}
+/* outer box: where the piece lands + parallax + scroll push */
+.burst-piece {
+  width: calc(var(--size) * 100cqmin);
+  height: calc(var(--size) * 100cqmin);
+  margin: calc(var(--size) * -50cqmin) 0 0 calc(var(--size) * -50cqmin);
+  opacity: 0;
+  pointer-events: none;
+}
+.burst-on .burst-piece {
+  opacity: calc(1 - var(--s) * 0.55);
+  transform: translate3d(
+      calc(var(--tx) * (100cqmin + var(--s) * 90cqmin) + var(--x) * var(--depth) * -52px),
+      calc(var(--ty) * (100cqmin + var(--s) * 90cqmin) + var(--y) * var(--depth) * -40px),
+      0) rotate(calc(var(--rot) * (1 + var(--s) * 3)));
+  transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1), height 0.9s cubic-bezier(0.16, 1, 0.3, 1), margin 0.9s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s;
+  animation: burst-out 1.05s cubic-bezier(0.13, 1.15, 0.3, 1) calc(0.1s + var(--i) * 0.045s) backwards;
+}
+.burst-dim { filter: brightness(0.84) saturate(0.7); }
+@keyframes burst-out {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(calc(var(--rot) * 9 - 140deg)) scale(0.04); }
+  30% { opacity: 1; }
+}
+.burst-piece a {
+  display: block;
+  pointer-events: auto;
+  border-radius: 999px;
+  animation: burst-float calc(5.5s + var(--i) * 0.55s) ease-in-out calc(var(--i) * -0.8s) infinite alternate;
+}
+.burst-piece img {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 2.4cqmin 2.2cqmin rgb(4 18 17 / 0.42));
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.burst-piece a:hover img { transform: scale(1.1) rotate(3deg); }
+@keyframes burst-float {
+  from { transform: translate3d(0, -1.3cqmin, 0) rotate(-1.6deg); }
+  to { transform: translate3d(0, 1.3cqmin, 0) rotate(1.6deg); }
+}
+
+/* Product photo morphs from the card into the product page */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.28s; }
+::view-transition-group(product-photo) { animation-duration: 0.5s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .burst *, .burst-splash { animation: none !important; transition: none !important; }
+  .burst-ring { display: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

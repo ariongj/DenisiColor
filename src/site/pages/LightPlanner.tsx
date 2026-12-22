@@ -157,7 +157,7 @@ export default function LightPlanner() {
       </nav>
 
       <div className="bg-paper">
-        <div className="container-x grid gap-10 pb-16 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_400px]">
+        <div data-tour="planner" className="container-x grid gap-10 pb-16 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_400px]">
           <div className="min-w-0 space-y-14">
             {/* 1 — Rooms */}
             <section id="dhomat" className="scroll-mt-28">
@@ -197,7 +197,7 @@ export default function LightPlanner() {
                   </span>
                   <h3 className="mt-4 font-display text-lg font-bold text-ink">{t('emptyTitle')}</h3>
                   <p className="mt-1.5 max-w-sm text-[14px] text-muted">{t('emptyText')}</p>
-                  <Button variant="soft" className="mt-5" icon={<Sparkles className="h-4 w-4" />} onClick={loadExample}>
+                  <Button data-tour="planner-example" variant="soft" className="mt-5" icon={<Sparkles className="h-4 w-4" />} onClick={loadExample}>
                     {t('example')}
                   </Button>
                 </div>

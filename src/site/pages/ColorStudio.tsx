@@ -166,7 +166,7 @@ export default function ColorStudio() {
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_400px] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-7 lg:gap-y-6">
           {/* ---------- canvas (sticky on phones so the house stays in view while picking) ---------- */}
           <div className="z-20 max-lg:sticky max-lg:top-[76px] max-lg:-mx-4 max-lg:bg-paper/95 max-lg:px-4 max-lg:pb-2 max-lg:pt-2 max-lg:backdrop-blur-md lg:col-start-1 lg:row-start-1">
-            <div className="overflow-hidden rounded-[22px] bg-white shadow-[0_30px_60px_-40px_rgb(19_36_59/0.45)] ring-1 ring-line">
+            <div data-tour="studio" className="overflow-hidden rounded-[22px] bg-white shadow-[0_30px_60px_-40px_rgb(19_36_59/0.45)] ring-1 ring-line">
               {/* toolbar */}
               <div className="flex items-center justify-between gap-2 border-b border-line px-2 py-1.5 sm:px-3 sm:py-2">
                 <div className="inline-flex rounded-full bg-sand p-1" role="tablist" aria-label={t('scenes')}>
@@ -282,6 +282,7 @@ export default function ColorStudio() {
                   <button
                     key={s.id}
                     type="button"
+                    data-tour={s.id === 'med' ? 'studio-scheme' : undefined}
                     onClick={() => applyAll(ps)}
                     aria-pressed={on}
                     className={cn(

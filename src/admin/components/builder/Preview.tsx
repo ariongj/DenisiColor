@@ -2,7 +2,8 @@ import { BRAND } from '@/brand';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ExternalLink, Info, Lock, Monitor, RotateCw, Smartphone, Tablet } from 'lucide-react';
 import type { Lang } from '@/lib/types';
-import { LANGS, useDict } from '@/i18n';
+import { useDict } from '@/i18n';
+import { useActiveLangs } from '@/i18n/active';
 import { useUi } from '@/store/ui';
 import { useDb } from '@/store/db';
 import { cn } from '@/lib/utils';
@@ -54,6 +55,7 @@ export function Preview({
   className?: string;
 }) {
   const t = useDict(B, 'admin');
+  const langs = useActiveLangs();
   const siteLang = useUi((s) => s.lang);
   const setSiteLang = useUi((s) => s.setLang);
   const domain = useDb((s) => s.settings.adminEmail.split('@')[1] || BRAND.domain);
@@ -202,7 +204,7 @@ export function Preview({
           </div>
 
           <div className="flex items-center rounded-lg bg-[#F1F1F1] p-0.5" title={t('siteLang')}>
-            {LANGS.map((lg) => (
+            {langs.map((lg) => (
               <button
                 key={lg.code}
                 type="button"

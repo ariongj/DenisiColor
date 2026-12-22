@@ -34,7 +34,7 @@ export const DEFAULT_SETTINGS: Settings = {
   freeShippingThreshold: 50,
   shippingZones: [
     { id: 'z1', name: 'Prishtina dhe rrethina', cities: ['Prishtinë', 'Fushë Kosovë', 'Obiliq', 'Lipjan', 'Graçanicë'], fee: 2, days: '1' },
-    { id: 'z2', name: 'Qendra dhe lindja', cities: ['Ferizaj', 'Shtime', 'Gjilan', 'Drenas', 'Podujevë', 'Vushtrri', 'Suharekë'], fee: 3, days: '1–2' },
+    { id: 'z2', name: 'Qendra dhe lindja', cities: ['Ferizaj', 'Kaçanik', 'Gjilan', 'Drenas', 'Podujevë', 'Vushtrri', 'Suharekë'], fee: 3, days: '1–2' },
     {
       id: 'z3',
       name: 'Pjesa tjetër e Kosovës',
@@ -571,7 +571,7 @@ Za firme i veće količine dostavu i rok dogovaramo posebno. [Zatražite ponudu]
 
 ## Zonat dhe tarifat (shembull)
 - **Prishtina dhe rrethina** (Fushë Kosovë, Obiliq, Lipjan, Graçanicë): 2 € · zakonisht 1 ditë pune
-- **Qendra dhe lindja** (Ferizaj, Shtime, Gjilan, Drenas, Podujevë, Vushtrri, Suharekë): 3 € · 1–2 ditë pune
+- **Qendra dhe lindja** (Ferizaj, Kaçanik, Gjilan, Drenas, Podujevë, Vushtrri, Suharekë): 3 € · 1–2 ditë pune
 - **Pjesa tjetër e Kosovës**: 4 € · 1–3 ditë pune
 - Porositë mbi 50 €: dërgesë falas (shembull, për t'u konfirmuar)
 
@@ -589,7 +589,7 @@ Për biznese dhe sasi më të mëdha, dërgesën dhe afatin i caktojmë me marr�
 
 ## Zones and fees (example)
 - **Prishtina and surroundings** (Fushë Kosovë, Obiliq, Lipjan, Graçanicë): €2 · usually 1 working day
-- **Central and eastern Kosovo** (Ferizaj, Shtime, Gjilan, Drenas, Podujevë, Vushtrri, Suharekë): €3 · 1–2 working days
+- **Central and eastern Kosovo** (Ferizaj, Kaçanik, Gjilan, Drenas, Podujevë, Vushtrri, Suharekë): €3 · 1–2 working days
 - **Rest of Kosovo**: €4 · 1–3 working days
 - Orders over €50: free delivery (example, to be confirmed)
 

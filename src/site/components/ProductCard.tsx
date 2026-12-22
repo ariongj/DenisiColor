@@ -30,6 +30,15 @@ export function ProductBadges({ product, className }: { product: Product; classN
   );
 }
 
+/** The clicked card lends its photo to the product page (View Transitions; ignored where unsupported). */
+const lendPhoto = (e: { currentTarget: HTMLElement }) => {
+  document.querySelectorAll<HTMLElement>('[data-lent]').forEach((el) => { el.style.viewTransitionName = ''; delete el.dataset.lent; });
+  const photo = e.currentTarget.closest('article')?.querySelector<HTMLElement>('[data-photo]');
+  if (!photo) return;
+  photo.dataset.lent = '';
+  photo.style.viewTransitionName = 'product-photo';
+};
+
 export function ProductCard({ product, className, priority }: { product: Product; className?: string; priority?: boolean }) {
   const t = useDict(site);
   const l = useL();
@@ -51,8 +60,8 @@ export function ProductCard({ product, className, priority }: { product: Product
 
   return (
     <article className={cn('group relative flex flex-col', className)}>
-      <div className="relative aspect-square overflow-hidden rounded-2xl bg-white ring-1 ring-line/70">
-        <Link to={href} aria-label={l(product.name)} className="absolute inset-0">
+      <div data-photo className="relative aspect-square overflow-hidden rounded-2xl bg-white ring-1 ring-line/70">
+        <Link to={href} viewTransition onClick={lendPhoto} aria-label={l(product.name)} className="absolute inset-0">
           <AdImage src={product.images[0]} small eager={priority} alt={l(product.name)} className="absolute inset-0 transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]" />
           {product.images[1] && <AdImage src={product.images[1]} small className="absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100" />}
         </Link>
@@ -75,7 +84,7 @@ export function ProductCard({ product, className, priority }: { product: Product
               <Plus className="h-4 w-4" /> {t('addToCart')}
             </button>
           ) : (
-            <Link to={href} className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-white/95 text-sm font-semibold text-ink shadow-lg backdrop-blur hover:bg-ink hover:text-white">
+            <Link to={href} viewTransition onClick={lendPhoto} className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-white/95 text-sm font-semibold text-ink shadow-lg backdrop-blur hover:bg-ink hover:text-white">
               {quote ? <MessageCircle className="h-4 w-4" /> : null}
               {quote ? t('requestQuote') : t('chooseOptions')} {!quote && <ArrowUpRight className="h-4 w-4" />}
             </Link>
@@ -94,7 +103,7 @@ export function ProductCard({ product, className, priority }: { product: Product
           )}
         </div>
         <h3 className="mt-1.5 text-[15.5px] font-semibold leading-snug text-ink">
-          <Link to={href} className="link-u">
+          <Link to={href} viewTransition onClick={lendPhoto} className="link-u">
             {l(product.name)}
           </Link>
         </h3>

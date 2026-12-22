@@ -5,7 +5,8 @@ import { adm, langShort } from '@/admin/i18n';
 import { Button } from '@/components/ui/Button';
 import { Switch } from '@/components/ui/Field';
 import { Modal } from '@/components/ui/Overlay';
-import { LANGS, defineDict, interpolate, useDict, useLang } from '@/i18n';
+import { defineDict, interpolate, useDict, useLang } from '@/i18n';
+import { useActiveLangs } from '@/i18n/active';
 import { date, dateTime, money, timeAgo } from '@/lib/format';
 import type { Lang, NotificationEvent, NotificationTemplate } from '@/lib/types';
 import { cn } from '@/lib/utils';
@@ -307,6 +308,7 @@ function sampleTo(tpl: NotificationTemplate, sm: ReturnType<typeof useSamples>, 
 /* Template editor + preview                                           */
 /* ------------------------------------------------------------------ */
 function TemplateModal({ open, tpl, onClose, onApply, sender, staffEmail, company, phone, readOnly }: { open: boolean; tpl: NotificationTemplate; onClose: () => void; onApply: (t: NotificationTemplate) => void; sender: string; staffEmail: string; company: string; phone: string; readOnly: boolean }) {
+  const langs = useActiveLangs();
   const ta = useDict(adm, 'admin');
   const adminLang = useLang('admin');
   const [lang, setLang] = useState<Lang>(adminLang);
@@ -341,7 +343,7 @@ function TemplateModal({ open, tpl, onClose, onApply, sender, staffEmail, compan
     >
       <div className="space-y-5 px-6 py-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <Segmented label={tAdmin('lang')} value={lang} onChange={setLang} options={LANGS.map((l) => ({ id: l.code, label: l.short }))} />
+          <Segmented label={tAdmin('lang')} value={lang} onChange={setLang} options={langs.map((l) => ({ id: l.code, label: l.short }))} />
           <StateText tone={tpl.recipients === 'staff' ? 'info' : 'ok'}>{tAdmin(tpl.recipients === 'staff' ? 'r_staff' : 'r_customer')}</StateText>
         </div>
 

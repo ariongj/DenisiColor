@@ -11,6 +11,7 @@ import { common } from '@/i18n/common';
 import { useActiveProducts } from '@/store/hooks';
 import { Stripes } from '@/site/components/Stripes';
 import { AdImage } from '@/site/components/AdImage';
+import { ProductBurst, useBurstReady } from './ProductBurst';
 import { cn } from '@/lib/utils';
 
 const DURATION = 7000;
@@ -131,6 +132,9 @@ export function HeroSection({ slides, autoplay }: { slides: HeroSlide[]; autopla
   if (!count) return null;
   const s = slides[Math.min(i, count - 1)];
   const { card, light } = slideLayout(s);
+  const burst = useBurstReady() && !card;
+  // a slide that sells one category brings that category's products to the front
+  const focus = /^\/proizvodi\/([^/?#]+)/.exec(s.primary.href.trim())?.[1];
   const ctrl = light ? 'border-ink/20 text-ink hover:bg-ink hover:text-white' : 'border-white/30 text-white hover:bg-white hover:text-ink';
 
   return (
@@ -154,13 +158,15 @@ export function HeroSection({ slides, autoplay }: { slides: HeroSlide[]; autopla
       {!light && <div className="bg-stripes absolute inset-0 -z-10 opacity-60" />}
       <Stripes className="absolute -bottom-6 left-[-60px] -z-10 h-40 w-56 opacity-80 max-lg:hidden" tone={light ? 'navy' : 'light'} />
 
-      <div className="container-x grid items-center gap-10 pb-36 pt-12 sm:pt-16 lg:min-h-[640px] lg:grid-cols-12 lg:gap-8 lg:pb-36 lg:pt-14">
+      {burst && <ProductBurst focus={focus} pulse={i} className="absolute! bottom-[84px] right-0 top-2 -z-[5] w-[56%] max-lg:hidden" />}
+
+      <div className="container-x grid items-center gap-10 pb-36 pt-12 sm:pt-16 max-lg:has-[.burst]:gap-5 max-lg:has-[.burst]:pt-4 lg:min-h-[max(660px,min(820px,calc(100svh-190px)))] lg:grid-cols-12 lg:gap-8 lg:pb-36 lg:pt-14">
         <AnimatePresence mode="wait">
-          <motion.div key={s.id} initial="hidden" animate="show" exit="exit" className="lg:col-span-7">
+          <motion.div key={s.id} initial="hidden" animate="show" exit="exit" className={burst ? 'lg:col-span-6' : 'lg:col-span-7'}>
             <motion.div
               variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.05 } }, exit: { opacity: 0, y: -8, transition: { duration: 0.2 } } }}
               className={cn(
-                'mb-5 inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-[11.5px] font-extrabold uppercase tracking-[0.2em]',
+                'mb-3 inline-flex sm:mb-5 items-center gap-2 rounded-md px-3 py-1.5 text-[11.5px] font-extrabold uppercase tracking-[0.2em]',
                 light ? 'bg-brand-600 text-white' : 'bg-amber-400 text-brand-900',
               )}
             >
@@ -207,6 +213,9 @@ export function HeroSection({ slides, autoplay }: { slides: HeroSlide[]; autopla
           </motion.div>
         </AnimatePresence>
 
+        {burst ? (
+          <ProductBurst focus={focus} pulse={i} className="order-first -mx-4 h-[64vw] max-h-[460px] lg:hidden" />
+        ) : (
         <div className="relative lg:col-span-5">
           <AnimatePresence mode="wait">
             <motion.div
@@ -219,6 +228,7 @@ export function HeroSection({ slides, autoplay }: { slides: HeroSlide[]; autopla
             </motion.div>
           </AnimatePresence>
         </div>
+        )}
       </div>
 
       {/* Controls */}

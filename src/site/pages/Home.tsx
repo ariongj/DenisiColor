@@ -5,6 +5,8 @@ import { useDb } from '@/store/db';
 import { usePageTitle } from '@/site/layout/SiteLayout';
 import { HeroSection } from '@/site/sections/Hero';
 import { ToolsShowcase } from '@/site/sections/ToolsShowcase';
+import { ExplodedLamp } from '@/site/sections/ExplodedLamp';
+import { LightRoom } from '@/site/sections/LightRoom';
 import {
   BlogSection, CategoriesSection, CtaSection, FaqSection, FeaturedSection, InstagramSection, ProcessSection,
   ProjectsSection, PromoSection, ServicesSection, StatsSection, TrustSection,
@@ -74,6 +76,13 @@ export default function Home() {
           {renderSection(s, enabled[i - 1])}
           {/* The online tools sit right after the category grid */}
           {s.type === 'categories' && <ToolsShowcase />}
+          {/* the lighting story: a light opened up, then the same room in three light colours */}
+          {s.type === 'featured' && (
+            <>
+              <ExplodedLamp />
+              <LightRoom />
+            </>
+          )}
         </div>
       ))}
     </>

@@ -12,7 +12,8 @@ import { DraftBadge } from '@/admin/components/orders/status';
 import { ActionMenu, Check, CodeChip, NumberInput, SelectInput, Stepper, SumRow, TextArea, TextInput } from '@/admin/components/orders/ui';
 import { od } from '@/admin/components/orders/dict';
 import { adm } from '@/admin/i18n';
-import { LANGS, defineDict, useDict, useL, useLang } from '@/i18n';
+import { defineDict, useDict, useL, useLang } from '@/i18n';
+import { useActiveLangs } from '@/i18n/active';
 import { common } from '@/i18n/common';
 import { useDb } from '@/store/db';
 import { useCan, useCurrentStaff } from '@/store/hooks';
@@ -799,6 +800,7 @@ function PaymentCard({ draft, patch, totals, readOnly, t }: { draft: DraftOrder;
 /* Customer                                                            */
 /* ================================================================== */
 function CustomerCard({ draft, patch, patchCustomer, readOnly, problems, t }: { draft: DraftOrder; patch: (p: Partial<DraftOrder>) => void; patchCustomer: (p: Partial<DraftOrder['customer']>) => void; readOnly: boolean; problems: Problem[]; t: Dict }) {
+  const langs = useActiveLangs();
   const orders = useDb((s) => s.orders);
   const known = useMemo(() => knownCustomers(orders), [orders]);
   const [q, setQ] = useState('');
@@ -868,7 +870,7 @@ function CustomerCard({ draft, patch, patchCustomer, readOnly, problems, t }: { 
           <TextInput label={t('company')} value={c.company ?? ''} onChange={(e) => patchCustomer({ company: e.target.value || undefined })} disabled={readOnly} />
           <TextInput label={t('pib')} value={c.pib ?? ''} onChange={(e) => patchCustomer({ pib: e.target.value || undefined })} disabled={readOnly} />
           <SelectInput label={t('customerLang')} value={draft.lang ?? 'me'} onChange={(e) => patch({ lang: e.target.value as Lang })} disabled={readOnly} wrapClassName="col-span-2">
-            {LANGS.map((x) => (
+            {langs.map((x) => (
               <option key={x.code} value={x.code}>
                 {x.label}
               </option>
