@@ -9,30 +9,32 @@ import { applyBrand, setAdminTheme } from '@/lib/color';
 import { startCrossTabSync } from '@/store/sync';
 import { defineDict } from '@/i18n';
 import { Tour, useTourFromLink } from '@/site/components/tour/Tour';
+// Storefront: the homepage ships with the app; the other pages are separate files, fetched while the visitor is idle
+// (or on the way to them), so the first screen is light and later clicks are instant.
+import Home from '@/site/pages/Home';
+import { page, preloadPages } from '@/lib/page';
 import { RequirePerm } from '@/admin/layout/RequirePerm';
 import type { Action, Module } from '@/lib/permissions';
 
-// Storefront pages (eager — instant navigation)
-import Home from '@/site/pages/Home';
-import Shop from '@/site/pages/Shop';
-import ProductPage from '@/site/pages/ProductPage';
-import CartPage from '@/site/pages/CartPage';
-import Checkout from '@/site/pages/Checkout';
-import OrderSuccess from '@/site/pages/OrderSuccess';
-import Services from '@/site/pages/Services';
-import About from '@/site/pages/About';
-import Contact from '@/site/pages/Contact';
-import Blog from '@/site/pages/Blog';
-import PostPage from '@/site/pages/PostPage';
-import CmsPageView from '@/site/pages/CmsPageView';
-import SearchPage from '@/site/pages/SearchPage';
-import Wishlist from '@/site/pages/Wishlist';
-import CollectionPage from '@/site/pages/CollectionPage';
-import OfferPage from '@/site/pages/OfferPage';
-import NotFound from '@/site/pages/NotFound';
-import QuoteListPage from '@/site/pages/QuoteListPage';
-import ColorStudio from '@/site/pages/ColorStudio';
-import LightPlanner from '@/site/pages/LightPlanner';
+const Shop = page(() => import('@/site/pages/Shop'));
+const ProductPage = page(() => import('@/site/pages/ProductPage'));
+const CartPage = page(() => import('@/site/pages/CartPage'));
+const Checkout = page(() => import('@/site/pages/Checkout'));
+const OrderSuccess = page(() => import('@/site/pages/OrderSuccess'));
+const Services = page(() => import('@/site/pages/Services'));
+const About = page(() => import('@/site/pages/About'));
+const Contact = page(() => import('@/site/pages/Contact'));
+const Blog = page(() => import('@/site/pages/Blog'));
+const PostPage = page(() => import('@/site/pages/PostPage'));
+const CmsPageView = page(() => import('@/site/pages/CmsPageView'));
+const SearchPage = page(() => import('@/site/pages/SearchPage'));
+const Wishlist = page(() => import('@/site/pages/Wishlist'));
+const CollectionPage = page(() => import('@/site/pages/CollectionPage'));
+const OfferPage = page(() => import('@/site/pages/OfferPage'));
+const NotFound = page(() => import('@/site/pages/NotFound'));
+const QuoteListPage = page(() => import('@/site/pages/QuoteListPage'));
+const ColorStudio = page(() => import('@/site/pages/ColorStudio'));
+const LightPlanner = page(() => import('@/site/pages/LightPlanner'));
 
 // CMS (lazy — separate bundle)
 const AdminLayout = lazy(() => import('@/admin/layout/AdminLayout'));
@@ -120,6 +122,7 @@ function Root() {
   useEffect(() => applyBrand(brand), [brand]);
   useEffect(() => startCrossTabSync(), []);
   useTourFromLink();
+  useEffect(() => preloadPages(), []);
   // A language switched off in Settings (e.g. Serbian) falls back to Albanian, the shop's main language
   const languages = useDb((s) => s.settings.languages);
   const lang = useUi((s) => s.lang);

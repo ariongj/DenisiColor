@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router';
 import { useActiveProducts } from '@/store/hooks';
 import { useDb } from '@/store/db';
@@ -49,24 +49,49 @@ export function ProductBurst({ focus, pulse, className }: { focus?: string; puls
     };
   }, []);
 
-  // pointer + scroll → CSS variables, eased in one animation frame loop that sleeps when nothing moves
+  // the scene's size, before the first paint
+  useLayoutEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const fit = () => el.clientWidth && el.style.setProperty('--u', `${(Math.min(el.clientWidth, el.clientHeight) / 100).toFixed(2)}px`);
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // Pointer parallax (mouse), plus the scroll push where CSS scroll timelines are missing (see index.css). One frame loop
+  // that sleeps when nothing moves; everything stops while the hero is off screen.
   useEffect(() => {
     const el = root.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!el) return;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const native = CSS.supports('animation-timeline: scroll()');
+    const pieces = [...el.querySelectorAll<HTMLElement>('.burst-piece')].map((n) => ({ n, link: n.firstElementChild as HTMLElement, d: +n.dataset.d!, x: +n.dataset.x!, y: +n.dataset.y! }));
+    const splash = el.querySelector<HTMLElement>('.burst-splash');
     const cur = { x: 0, y: 0, s: 0 };
     const goal = { x: 0, y: 0, s: 0 };
     let raf = 0;
+    let live = false;
+    let unit = 0;
     const tick = () => {
       let moving = false;
       for (const k of ['x', 'y', 's'] as const) {
-        cur[k] += (goal[k] - cur[k]) * 0.09;
-        if (Math.abs(goal[k] - cur[k]) > 0.0008) moving = true;
-        el.style.setProperty(`--${k}`, cur[k].toFixed(4));
+        cur[k] += (goal[k] - cur[k]) * 0.12;
+        if (Math.abs(goal[k] - cur[k]) > 0.001) moving = true;
+        else cur[k] = goal[k];
       }
-      raf = moving ? requestAnimationFrame(tick) : 0;
+      for (const p of pieces) p.link.style.translate = `${(cur.x * p.d * -52).toFixed(1)}px ${(cur.y * p.d * -40).toFixed(1)}px`;
+      if (splash) splash.style.translate = `${(cur.x * -14).toFixed(1)}px ${(cur.y * -14).toFixed(1)}px`;
+      if (!native) {
+        const push = cur.s * unit * 0.55;
+        for (const p of pieces) p.n.style.translate = `${(p.x * push).toFixed(1)}px ${(p.y * push).toFixed(1)}px`;
+        if (splash) splash.style.scale = (1 + cur.s * 0.45).toFixed(3);
+      }
+      raf = moving && live ? requestAnimationFrame(tick) : 0;
     };
     const wake = () => {
-      if (!raf) raf = requestAnimationFrame(tick);
+      if (!raf && live) raf = requestAnimationFrame(tick);
     };
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
@@ -78,13 +103,28 @@ export function ProductBurst({ focus, pulse, className }: { focus?: string; puls
       goal.s = Math.min(1, window.scrollY / 700);
       wake();
     };
-    window.addEventListener('pointermove', onMove, { passive: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    const listen = (on: boolean) => {
+      if (on === live) return;
+      live = on;
+      el.classList.toggle('burst-rest', !on);
+      if (calm) return;
+      if (on) {
+        unit = Math.min(el.clientWidth, el.clientHeight);
+        window.addEventListener('pointermove', onMove, { passive: true });
+        if (native) return;
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      } else {
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('scroll', onScroll);
+      }
+    };
+    const io = new IntersectionObserver((e) => listen(e[e.length - 1].isIntersecting));
+    io.observe(el);
     return () => {
+      io.disconnect();
+      listen(false);
       cancelAnimationFrame(raf);
-      window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('scroll', onScroll);
     };
   }, []);
 
@@ -99,18 +139,21 @@ export function ProductBurst({ focus, pulse, className }: { focus?: string; puls
         const cat = categories.find((c) => c.id === product?.categoryId)?.slug;
         const lead = !!focus && cat === focus;
         const dim = !!focus && !lead && PIECES.some((o) => categories.find((c) => c.id === products.find((x) => x.id === o.id)?.categoryId)?.slug === focus);
+        // `scale` is applied before the landing position, so the position is divided by it
+        const size = lead ? 1.22 : dim ? 0.8 : 1;
+        const at = (lead ? 0.86 : 1) / size;
         const style = {
-          '--tx': p.x * (dim ? 1.01 : lead ? 0.86 : 1),
-          '--ty': p.y * (dim ? 1.01 : lead ? 0.86 : 1),
+          '--tx': p.x * at,
+          '--ty': p.y * at,
           '--rot': `${p.rot}deg`,
-          '--depth': p.d,
-          '--size': p.size * (lead ? 1.22 : dim ? 0.84 : 1),
+          '--size': p.size,
+          scale: size,
           '--i': i,
           zIndex: lead ? 20 : i === 0 ? 5 : 6 + i,
         } as CSSProperties;
         const name = product ? l(product.name) : undefined;
         return (
-          <div key={p.img} className={cn('burst-piece', dim && 'burst-dim')} style={style}>
+          <div key={p.img} className="burst-piece" data-d={p.d} data-x={p.x} data-y={p.y} style={style}>
             <Link to={product ? `/proizvod/${product.slug}` : (p.to ?? '/proizvodi')} aria-label={name} tabIndex={name ? undefined : -1} aria-hidden={name ? undefined : true} draggable={false}>
               <img src={`/images/boom/${p.img}.webp`} alt="" draggable={false} />
             </Link>

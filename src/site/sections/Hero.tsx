@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useState, type ReactNode, useRef } from 'react';
 import { Link } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, ChevronLeft, ChevronRight, Truck } from 'lucide-react';
@@ -122,12 +122,23 @@ export function HeroSection({ slides, autoplay }: { slides: HeroSlide[]; autopla
   const tc = useDict(common);
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [away, setAway] = useState(false);
+  const section = useRef<HTMLElement>(null);
   const count = slides.length;
   const go = useCallback((n: number) => setI(((n % count) + count) % count), [count]);
 
   useEffect(() => {
     if (i >= count) setI(0);
   }, [count, i]);
+
+  // no slide changes while the hero is scrolled out of view
+  useEffect(() => {
+    const el = section.current;
+    if (!el) return;
+    const io = new IntersectionObserver((e) => setAway(!e[e.length - 1].isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   if (!count) return null;
   const s = slides[Math.min(i, count - 1)];
@@ -139,6 +150,7 @@ export function HeroSection({ slides, autoplay }: { slides: HeroSlide[]; autopla
 
   return (
     <section
+      ref={section}
       className={cn('relative isolate overflow-hidden transition-colors duration-700', light ? 'bg-paper' : 'bg-brand-900 bg-linear-to-br from-brand-700 via-brand-800 to-brand-900')}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -242,8 +254,8 @@ export function HeroSection({ slides, autoplay }: { slides: HeroSlide[]; autopla
               {slides.map((sl, k) => (
                 <button key={sl.id} onClick={() => go(k)} className={cn('group relative h-[3px] w-12 overflow-hidden rounded-full', light ? 'bg-ink/15' : 'bg-white/25')} aria-label={tc('slideN', { n: k + 1 })}>
                   <span
-                    className={cn('absolute inset-y-0 left-0 rounded-full', light ? 'bg-brand-600' : 'bg-amber-400', k < i || (k === i && !autoplay) ? 'w-full' : 'w-0')}
-                    style={k === i && autoplay ? { animation: `heroprogress ${DURATION}ms linear forwards`, animationPlayState: paused ? 'paused' : 'running' } : undefined}
+                    className={cn('absolute inset-0 origin-left rounded-full', light ? 'bg-brand-600' : 'bg-amber-400', k < i || k === i ? 'scale-x-100' : 'scale-x-0')}
+                    style={k === i && autoplay ? { animation: `heroprogress ${DURATION}ms linear forwards`, animationPlayState: paused || away ? 'paused' : 'running' } : undefined}
                     onAnimationEnd={k === i && autoplay ? () => go(i + 1) : undefined}
                   />
                 </button>

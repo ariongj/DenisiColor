@@ -118,7 +118,7 @@ export function LightRoom() {
               <div className="font-display text-[24px] font-extrabold leading-tight sm:text-[30px]">{t(mode)}</div>
               <p className="mt-1 text-[14.5px] leading-snug text-white/85 sm:text-[16px]">{t(`${mode}T`)}</p>
             </div>
-            <div role="radiogroup" aria-label={t('eyebrow')} className="flex w-full gap-1 rounded-2xl bg-black/45 p-1.5 ring-1 ring-inset ring-white/15 backdrop-blur-md lg:w-auto">
+            <div role="radiogroup" aria-label={t('eyebrow')} className="flex w-full gap-1 rounded-2xl bg-black/65 p-1.5 ring-1 ring-inset ring-white/15 lg:w-auto">
               <button
                 type="button"
                 role="radio"

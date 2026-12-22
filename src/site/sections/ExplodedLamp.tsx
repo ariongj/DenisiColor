@@ -56,83 +56,120 @@ export function ExplodedLamp() {
   const product = useProduct('p-ndricues-tavani-36w');
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [frame, setFrame] = useState(0);
+  const labels = useRef<(HTMLDivElement | null)[]>([]);
   const [step, setStep] = useState(-1);
   const [still, setStill] = useState(false);
 
   useEffect(() => {
     const el = box.current;
     const cv = canvas.current;
-    if (!el || !cv) return;
+    const c = cv?.getContext('2d');
+    if (!el || !cv || !c) return;
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setStill(calm);
-    const imgs: (HTMLImageElement | undefined)[] = [];
+    // Frames are decoded ahead, off the main thread, at the size this screen shows: scrolling only copies pixels.
+    const px = Math.min(760, Math.max(360, Math.round(cv.clientWidth * Math.min(2, window.devicePixelRatio || 1))));
+    cv.width = cv.height = px;
+    const frames: (ImageBitmap | undefined)[] = [];
     let want = calm ? N - 1 : 0;
+    let shown = -1;
     let raf = 0;
-    let started = false;
+    let gone = false;
 
+    const place = (f: number) =>
+      labels.current.forEach((d, i) => {
+        if (!d) return;
+        const [x0, x1, y] = POS[f][PARTS[i]];
+        d.style.top = `${y * 100}%`;
+        if (i % 2 === 1) d.style.right = `${(1 - x0) * 100}%`;
+        else d.style.left = `${x1 * 100}%`;
+      });
     const draw = () => {
       raf = 0;
       // the nearest frame that has arrived
-      let k = want;
-      for (let d = 0; d < N; d++) {
-        if (imgs[want - d]?.complete && imgs[want - d]?.naturalWidth) { k = want - d; break; }
-        if (imgs[want + d]?.complete && imgs[want + d]?.naturalWidth) { k = want + d; break; }
-      }
-      const im = imgs[k];
-      const c = cv.getContext('2d');
-      if (!im?.naturalWidth || !c) return;
-      if (cv.width !== im.naturalWidth) cv.width = cv.height = im.naturalWidth;
-      c.clearRect(0, 0, cv.width, cv.height);
-      c.drawImage(im, 0, 0);
+      let k = -1;
+      for (let d = 0; d < N && k < 0; d++) k = frames[want - d] ? want - d : frames[want + d] ? want + d : -1;
+      if (k < 0 || k === shown) return;
+      shown = k;
+      c.clearRect(0, 0, px, px);
+      c.drawImage(frames[k]!, 0, 0, px, px);
+      place(k);
     };
     const ask = () => {
       if (!raf) raf = requestAnimationFrame(draw);
     };
-    const load = () => {
-      if (started) return;
-      started = true;
-      // ends first, then the gaps — a quick scroll still shows the movement
-      const order = calm ? [N - 1] : [0, N - 1, ...Array.from({ length: N }, (_, i) => i).filter((i) => i % 4 === 0), ...Array.from({ length: N }, (_, i) => i)];
-      for (const i of order) {
-        if (imgs[i]) continue;
-        const im = new Image();
-        im.onload = ask;
-        im.src = src(i);
-        imgs[i] = im;
-      }
+    const load = async () => {
+      // ends first, then every fourth, then the gaps — a quick scroll still shows the movement
+      const all = Array.from({ length: N }, (_, i) => i);
+      const queue = calm ? [N - 1] : [...new Set([0, N - 1, ...all.filter((i) => i % 4 === 0), ...all])];
+      const worker = async () => {
+        for (let i = queue.shift(); i !== undefined && !gone; i = queue.shift()) {
+          try {
+            const blob = await (await fetch(src(i))).blob();
+            const bmp = await createImageBitmap(blob, { resizeWidth: px, resizeHeight: px, resizeQuality: 'medium' });
+            if (gone) return bmp.close();
+            frames[i] = bmp;
+            ask();
+          } catch {
+            /* a missing frame is skipped: the nearest one is shown */
+          }
+        }
+      };
+      await Promise.all([worker(), worker(), worker()]);
+    };
+    // geometry is measured once and on resize, never while scrolling
+    let top = 0;
+    let span = 1;
+    const measure = () => {
+      top = el.getBoundingClientRect().top + window.scrollY;
+      span = Math.max(1, el.offsetHeight - window.innerHeight);
     };
     const onScroll = () => {
-      const r = el.getBoundingClientRect();
-      const p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - window.innerHeight)));
-      const open = Math.min(1, p / OPEN);
-      const f = Math.round(open * (N - 1));
+      const p = Math.max(0, Math.min(1, (window.scrollY - top) / span));
+      const f = Math.round(Math.min(1, p / OPEN) * (N - 1));
       if (f !== want) {
         want = f;
-        setFrame(f);
         ask();
       }
       setStep(p < 0.1 ? -1 : Math.min(PARTS.length - 1, Math.floor(((p - 0.1) / 0.86) * PARTS.length)));
     };
-    const io = new IntersectionObserver((e) => e[0].isIntersecting && load(), { rootMargin: '1400px 0px' });
-    io.observe(el);
-    if (calm) {
-      setFrame(N - 1);
-      setStep(PARTS.length - 1);
-    } else {
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
+    const remeasure = () => {
+      measure();
       onScroll();
-    }
+    };
+    const near = new IntersectionObserver(
+      (e) => {
+        if (!e.some((x) => x.isIntersecting)) return;
+        near.disconnect();
+        void load();
+      },
+      { rootMargin: '1800px 0px' },
+    );
+    near.observe(el);
+    // listen only while the section is on screen
+    const on = new IntersectionObserver((e) => {
+      window.removeEventListener('scroll', onScroll);
+      if (calm) return;
+      remeasure();
+      if (e[e.length - 1].isIntersecting) window.addEventListener('scroll', onScroll, { passive: true });
+    });
+    on.observe(el);
+    // sections above can change height (pictures, language)
+    const ro = new ResizeObserver(() => !calm && remeasure());
+    ro.observe(document.body);
+    place(want);
+    if (calm) setStep(PARTS.length - 1);
     return () => {
-      io.disconnect();
+      gone = true;
+      near.disconnect();
+      on.disconnect();
+      ro.disconnect();
       cancelAnimationFrame(raf);
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      frames.forEach((b) => b?.close());
     };
   }, []);
 
-  const pos = POS[frame];
   const current = step >= 0 ? PARTS[step] : null;
 
   return (
@@ -147,18 +184,20 @@ export function ExplodedLamp() {
         </div>
 
         <div className="container-x relative min-h-0 flex-1">
-          <div className="relative mx-auto aspect-square h-full max-w-full max-lg:h-auto max-lg:w-[min(100%,46svh)] lg:max-h-[640px]" style={{ filter: 'drop-shadow(0 40px 50px rgb(0 0 0 / .35))' }}>
+          <div className="relative mx-auto aspect-square h-full max-w-full max-lg:h-auto max-lg:w-[min(100%,46svh)] lg:max-h-[640px]">
             <canvas ref={canvas} width={10} height={10} className="h-full w-full" role="img" aria-label={PARTS.map((k) => t(k)).join(', ')} />
             {/* callouts: attached to each part, left and right in turn */}
             {PARTS.map((k, i) => {
-              const [x0, x1, y] = pos[k];
               const left = i % 2 === 1;
               const shown = step >= i;
               return (
                 <div
                   key={k}
+                  ref={(n) => {
+                    labels.current[i] = n;
+                  }}
                   className={cn('absolute hidden w-[290px] transition-[opacity,transform] duration-500 lg:block', shown ? 'opacity-100' : 'opacity-0', left ? 'text-right' : '')}
-                  style={left ? { right: `${(1 - x0) * 100}%`, top: `${y * 100}%`, transform: `translate(${shown ? 0 : -24}px,-50%)` } : { left: `${x1 * 100}%`, top: `${y * 100}%`, transform: `translate(${shown ? 0 : 24}px,-50%)` }}
+                  style={{ transform: `translate(${shown ? 0 : left ? -24 : 24}px,-50%)` }}
                 >
                   <span className={cn('absolute top-1/2 h-px w-[52px]', left ? 'right-0 bg-linear-to-l' : 'left-0 bg-linear-to-r', 'from-amber-400 to-amber-400/40')} />
                   <span className={cn('absolute top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-amber-400', left ? '-right-1' : '-left-1')} />
@@ -174,7 +213,7 @@ export function ExplodedLamp() {
 
         {/* phone + tablet: one card at a time */}
         <div className="container-x relative lg:hidden">
-          <div className="min-h-[104px] rounded-2xl bg-white/[0.08] p-4 ring-1 ring-inset ring-white/15 backdrop-blur" aria-live="polite">
+          <div className="min-h-[104px] rounded-2xl bg-white/[0.08] p-4 ring-1 ring-inset ring-white/15" aria-live="polite">
             {current ? (
               <div key={current} className="animate-fade-up">
                 <div className="flex items-baseline gap-2.5">

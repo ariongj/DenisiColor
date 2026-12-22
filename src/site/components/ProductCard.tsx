@@ -72,7 +72,7 @@ export function ProductCard({ product, className, priority }: { product: Product
           aria-label={t('wishlist')}
           aria-pressed={wish}
           className={cn(
-            'absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 shadow-sm backdrop-blur transition-all hover:scale-105',
+            'absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 shadow-sm transition-all hover:scale-105',
             wish ? 'text-brand-600' : 'text-ink/70 hover:text-ink',
           )}
         >
@@ -80,11 +80,11 @@ export function ProductCard({ product, className, priority }: { product: Product
         </button>
         <div className="pointer-events-none absolute inset-x-3 bottom-3 translate-y-2 opacity-0 transition-all duration-300 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 max-md:hidden">
           {simple ? (
-            <button type="button" onClick={quickAdd} className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-white/95 text-sm font-semibold text-ink shadow-lg backdrop-blur hover:bg-ink hover:text-white">
+            <button type="button" onClick={quickAdd} className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-white/95 text-sm font-semibold text-ink shadow-lg hover:bg-ink hover:text-white">
               <Plus className="h-4 w-4" /> {t('addToCart')}
             </button>
           ) : (
-            <Link to={href} viewTransition onClick={lendPhoto} className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-white/95 text-sm font-semibold text-ink shadow-lg backdrop-blur hover:bg-ink hover:text-white">
+            <Link to={href} viewTransition onClick={lendPhoto} className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-white/95 text-sm font-semibold text-ink shadow-lg hover:bg-ink hover:text-white">
               {quote ? <MessageCircle className="h-4 w-4" /> : null}
               {quote ? t('requestQuote') : t('chooseOptions')} {!quote && <ArrowUpRight className="h-4 w-4" />}
             </Link>

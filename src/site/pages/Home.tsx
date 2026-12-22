@@ -1,4 +1,4 @@
-import { useEffect, useMemo, type ReactNode } from 'react';
+import { startTransition, type ReactNode, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import type { HomeSection } from '@/lib/types';
 import { useDb } from '@/store/db';
@@ -45,7 +45,27 @@ function renderSection(s: HomeSection, prev: HomeSection | undefined): ReactNode
   }
 }
 
+/** First screen first: on a fresh visit the sections below the fold are built right after it, in small slices. A reload or
+ *  "back" needs the full height at once to restore the scroll position, and so does the CMS preview. */
+const FIRST = 2;
+let whole = (() => {
+  try {
+    return window.location.search.includes('preview=1') || !!window.location.hash || !!sessionStorage.getItem('react-router-scroll-positions');
+  } catch {
+    return true;
+  }
+})();
+
 export default function Home() {
+  const [full, setFull] = useState(whole);
+  useEffect(() => {
+    whole = true;
+    if (full) return;
+    let id = requestAnimationFrame(() => {
+      id = requestAnimationFrame(() => startTransition(() => setFull(true)));
+    });
+    return () => cancelAnimationFrame(id);
+  }, [full]);
   const live = useDb((s) => s.home);
   const draft = useDb((s) => s.homeDraft);
   // CMS preview (builder iframe / "Preview draft"): /?preview=1 shows the unpublished draft when there is one.
@@ -71,7 +91,7 @@ export default function Home() {
 
   return (
     <>
-      {enabled.map((s, i) => (
+      {(full ? enabled : enabled.slice(0, FIRST)).map((s, i) => (
         <div key={s.id} data-section={s.id} className="scroll-mt-24">
           {renderSection(s, enabled[i - 1])}
           {/* The online tools sit right after the category grid */}
