@@ -1,0 +1,1 @@
+import{$ as e,J as t}from"./Button-DG56aPAt.js";import{bn as n,xn as r,yn as i}from"./index-C15m_cQ2.js";var a=e(t(),1);function o(){!n.current&&i();let[e]=(0,a.useState)(r.current);return e}export{o as t};
