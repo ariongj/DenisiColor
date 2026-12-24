@@ -160,7 +160,7 @@ export function AdjustDialog({ row, locationName, onClose }: { row: InvRow | und
               <PackageOpen className="mt-0.5 h-5 w-5 shrink-0 text-muted" />
               <div>
                 <p>{t('adj_untracked')}</p>
-                <Link to={`/admin/proizvodi/${p.id}`} onClick={close} className="mt-2 inline-block font-semibold text-ink underline underline-offset-2">
+                <Link to={`/admin/produktet/${p.id}`} onClick={close} className="mt-2 inline-block font-semibold text-ink underline underline-offset-2">
                   {t('openProduct')}
                 </Link>
               </div>

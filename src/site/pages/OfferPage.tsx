@@ -38,7 +38,7 @@ export default function OfferPage() {
   const shown = products.slice(0, SHOWN);
   const n = products.length;
   const count = t((lang === 'me' ? n % 10 === 1 && n % 100 !== 11 : n === 1) ? 'prod_one' : 'prod_many', { n });
-  const viewAllTo = collectionSlug ? `/kolekcija/${collectionSlug}` : scope === 'all' ? '/proizvodi' : '/proizvodi';
+  const viewAllTo = collectionSlug ? `/koleksioni/${collectionSlug}` : scope === 'all' ? '/produktet' : '/produktet';
   const titleKey: OTKey = scope === 'all' ? 'prod_title_all' : scope === 'collection' ? 'prod_title_ed' : 'prod_title';
 
   return (

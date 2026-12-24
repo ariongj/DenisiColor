@@ -207,7 +207,7 @@ export default function Inventory() {
   return (
     <div className="pb-16">
       <PageHeader
-        breadcrumbs={[{ label: ta('nav_products'), to: '/admin/proizvodi' }, ta('nav_inventory')]}
+        breadcrumbs={[{ label: ta('nav_products'), to: '/admin/produktet' }, ta('nav_inventory')]}
         title={t('title')}
         description={t('subtitle')}
         actions={
@@ -221,7 +221,7 @@ export default function Inventory() {
               </Button>
             </Gate>
             {can('purchasing', 'edit') && (
-              <ButtonLink to="/admin/nabavke?id=novi" shape="rounded" size="sm" icon={<Plus className="h-4 w-4" />}>
+              <ButtonLink to="/admin/furnizimet?id=novi" shape="rounded" size="sm" icon={<Plus className="h-4 w-4" />}>
                 {t('newPo')}
               </ButtonLink>
             )}

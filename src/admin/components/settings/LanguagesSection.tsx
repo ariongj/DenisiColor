@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Info } from 'lucide-react';
 import { Select, Switch } from '@/components/ui/Field';
 import { LANGS, defineDict, useDict } from '@/i18n';
+import { useActiveLangs } from '@/i18n/active';
 import type { L10n, Lang } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { useDb } from '@/store/db';
@@ -52,7 +53,7 @@ const LG = defineDict({
     coverage_h: 'Emrat e produkteve, kategorive, koleksioneve, faqeve dhe artikujve të blogut.',
     missing: 'Pa përkthim: {n}',
     complete: 'I plotë',
-    adminNote: 'Faqja dhe paneli përdorin të njëjtat gjuhë: shqipja është gjuha kryesore, anglishtja zgjidhet me çelësin lart. Gjuhët e çaktivizuara zhduken nga zgjedhja e gjuhës në faqe dhe në panel — serbishtja tani për tani është joaktive dhe mund të aktivizohet kur përkthimet të jenë gati.',
+    adminNote: 'Faqja dhe paneli përdorin të njëjtat gjuhë: shqipja është gjuha kryesore, anglishtja zgjidhet me çelësin lart. Gjuhët e çaktivizuara zhduken nga zgjedhja e gjuhës në faqe dhe në panel.',
   },
   en: {
     colLang: 'Language',
@@ -74,7 +75,7 @@ const LG = defineDict({
     coverage_h: 'Product, category, collection, page and blog post titles.',
     missing: 'Untranslated: {n}',
     complete: 'Complete',
-    adminNote: 'The site and the panel use the same languages: Albanian is the main language, English is one click away in the top switch. Disabled languages disappear from the language switcher on the site and in the panel — Serbian is off for now and can be switched on once the translations are ready.',
+    adminNote: 'The site and the panel use the same languages: Albanian is the main language, English is one click away in the top switch. Disabled languages disappear from the language switcher on the site and in the panel.',
   },
 });
 type LgKey = keyof typeof LG.me;
@@ -99,6 +100,7 @@ export function LanguagesSection({ s, set, setExt }: SecProps) {
   }, [products, categories, collections, pages, posts]);
 
   const { langDefault, langFallback } = s.ext;
+  const langs = useActiveLangs();
   const enabled = (code: Lang) => s.languages[code] || code === langDefault || code === langFallback;
   const toggle = (code: Lang, v: boolean) => set('languages', { ...s.languages, [code]: v });
 
@@ -112,7 +114,7 @@ export function LanguagesSection({ s, set, setExt }: SecProps) {
             <span>{t('colCoverage')}</span>
           </div>
           <ul className="divide-y divide-line/60">
-            {LANGS.map((lg) => {
+            {langs.map((lg) => {
               const on = enabled(lg.code);
               const locked = lg.code === langDefault || lg.code === langFallback;
               const cov = coverage[lg.code];
@@ -155,7 +157,7 @@ export function LanguagesSection({ s, set, setExt }: SecProps) {
           <div>
             <div className="mb-2 text-[13px] font-semibold text-ink-soft">{t('default')}</div>
             <Select aria-label={t('default')} value={langDefault} onChange={(e) => { const v = e.target.value as Lang; setExt('langDefault', v); if (!s.languages[v]) toggle(v, true); }} className="h-10! rounded-lg! text-[14px]!">
-              {LANGS.map((lg) => (
+              {langs.map((lg) => (
                 <option key={lg.code} value={lg.code}>
                   {lg.short} — {lg.label}
                 </option>
@@ -166,7 +168,7 @@ export function LanguagesSection({ s, set, setExt }: SecProps) {
           <div>
             <div className="mb-2 text-[13px] font-semibold text-ink-soft">{t('fallback')}</div>
             <Select aria-label={t('fallback')} value={langFallback} onChange={(e) => { const v = e.target.value as Lang; setExt('langFallback', v); if (!s.languages[v]) toggle(v, true); }} className="h-10! rounded-lg! text-[14px]!">
-              {LANGS.map((lg) => (
+              {langs.map((lg) => (
                 <option key={lg.code} value={lg.code}>
                   {lg.short} — {lg.label}
                 </option>

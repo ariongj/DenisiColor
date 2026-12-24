@@ -126,7 +126,7 @@ export default function LightPlanner() {
 
   return (
     <>
-      <PageHero eyebrow={t('eyebrow')} title={t('title')} subtitle={t('subtitle')} scene={SCENES.ndricim} image={heroImage} crumbs={[{ label: t('crumbLight'), to: '/proizvodi/ndricim' }, { label: t('pageTitle') }]}>
+      <PageHero eyebrow={t('eyebrow')} title={t('title')} subtitle={t('subtitle')} scene={SCENES.ndricim} image={heroImage} crumbs={[{ label: t('crumbLight'), to: '/produktet/ndricim' }, { label: t('pageTitle') }]}>
         <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
           <Button size="lg" iconRight={<ArrowDown className="h-[18px] w-[18px]" />} onClick={() => scrollToId('dhomat')} className="bg-amber-400! text-brand-900! hover:bg-amber-300!">
             {t('heroStart')}

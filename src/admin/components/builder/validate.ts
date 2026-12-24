@@ -1,5 +1,6 @@
 // Section validation (PDF p.32: allowed components have a schema and validation).
 // Errors on a VISIBLE section block publishing; warnings never do.
+import { activeLangCodes } from '@/i18n/active';
 import type { Cta, HomeSection, L10n, Lang } from '@/lib/types';
 import type { BKey } from './i18n';
 import { SCHEMA } from './catalog';
@@ -148,7 +149,7 @@ export function validateSection(s: HomeSection, ctx: ValidateCtx): Issue[] {
   let fields = 0;
   eachL10n(s.data, (v) => {
     if (!filled(v)) return;
-    const gaps = LANG_ORDER.filter((k) => !v[k].trim());
+    const gaps = activeLangCodes().filter((k) => !v[k].trim());
     if (gaps.length) {
       fields++;
       gaps.forEach((g) => missing.add(g));

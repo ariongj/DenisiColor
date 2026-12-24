@@ -143,7 +143,7 @@ export function productColors(p: Product): ColorFamily[] {
   const out = new Set<ColorFamily>();
   const swatches = p.options.filter((o) => o.type === 'swatch');
   for (const o of swatches) for (const v of o.values) colorFamilies(v.label, v.swatch).forEach((f) => out.add(f));
-  if (!swatches.length) familiesIn(`${p.name.me} | ${p.name.en}`).forEach((f) => out.add(f));
+  if (!swatches.length) familiesIn(`${p.name.sq} | ${p.name.en}`).forEach((f) => out.add(f));
   return FAMILY_ORDER.filter((f) => out.has(f));
 }
 

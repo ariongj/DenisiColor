@@ -154,7 +154,7 @@ export function ProductBurst({ focus, pulse, className }: { focus?: string; puls
         const name = product ? l(product.name) : undefined;
         return (
           <div key={p.img} className="burst-piece" data-d={p.d} data-x={p.x} data-y={p.y} style={style}>
-            <Link to={product ? `/proizvod/${product.slug}` : (p.to ?? '/proizvodi')} aria-label={name} tabIndex={name ? undefined : -1} aria-hidden={name ? undefined : true} draggable={false}>
+            <Link to={product ? `/produkti/${product.slug}` : (p.to ?? '/produktet')} aria-label={name} tabIndex={name ? undefined : -1} aria-hidden={name ? undefined : true} draggable={false}>
               <img src={`/images/boom/${p.img}.webp`} alt="" draggable={false} />
             </Link>
           </div>

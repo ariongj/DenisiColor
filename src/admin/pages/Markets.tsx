@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/Button';
 import { Checkbox, Input, Select } from '@/components/ui/Field';
 import { defineDict, useDict, useL, useLang } from '@/i18n';
 import { adm, langShort } from '@/admin/i18n';
+import { useActiveLangs } from '@/i18n/active';
 import { useDb } from '@/store/db';
 import { useCan } from '@/store/hooks';
 import { money } from '@/lib/format';
@@ -285,6 +286,8 @@ const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 
 export default function Markets() {
   const t = useDict(T, 'admin');
+  const active = useActiveLangs();
+  const shown = LANGS.filter((x) => active.some((a) => a.code === x));
   const ta = useDict(adm, 'admin');
   const lang = useLang('admin');
   const l = useL('admin');
@@ -394,7 +397,7 @@ export default function Markets() {
       {/* Channels (p.37 col. 01–02) */}
       <Card title={t('channels')} description={t('channelsDesc')} padded={false}>
         <div className="grid divide-y divide-line/70 md:grid-cols-3 md:divide-x md:divide-y-0">
-          <Channel icon={Store} title={t('ch_online')} text={t('ch_online_t')} status={<StatusMark state="on">{t('st_base')}</StatusMark>} action={can('onlineStore', 'view') ? <Link to="/admin/prodavnica" className="text-[12.5px] font-semibold text-ink underline-offset-2 hover:underline">{t('open')} →</Link> : null} />
+          <Channel icon={Store} title={t('ch_online')} text={t('ch_online_t')} status={<StatusMark state="on">{t('st_base')}</StatusMark>} action={can('onlineStore', 'view') ? <Link to="/admin/dyqani" className="text-[12.5px] font-semibold text-ink underline-offset-2 hover:underline">{t('open')} →</Link> : null} />
           <Channel icon={Boxes} title={t('ch_pos')} text={t('ch_pos_t')} status={<StatusMark state="off">{t('st_need')}</StatusMark>} />
           <Channel icon={Globe} title={t('ch_social')} text={t('ch_social_t')} status={<StatusMark state="off">{t('st_integration')}</StatusMark>} />
         </div>
@@ -435,7 +438,7 @@ export default function Markets() {
                         </span>
                       ))}
                       <span className="ml-1 text-[12px] text-muted">
-                        {m.currency} · {m.languages.map((x) => langShort(x)).join(' / ')}
+                        {m.currency} · {m.languages.filter((x) => shown.includes(x)).map((x) => langShort(x)).join(' / ')}
                       </span>
                     </span>
                     <span className="mt-1 block truncate text-[12px] text-muted">
@@ -597,7 +600,7 @@ export default function Markets() {
                 description={t('languagesDesc')}
               >
                 <div className="space-y-3">
-                  {LANGS.map((x) => (
+                  {shown.map((x) => (
                     <Checkbox
                       key={x}
                       checked={current.languages.includes(x)}
@@ -612,7 +615,7 @@ export default function Markets() {
                     />
                   ))}
                   <Select label={t('defaultLang')} value={current.defaultLang} onChange={(e) => patch({ defaultLang: e.target.value as Lang })} wrapClassName="pt-1">
-                    {current.languages.map((x) => (
+                    {current.languages.filter((x) => shown.includes(x)).map((x) => (
                       <option key={x} value={x}>
                         {t(`lang_${x}` as Key)}
                       </option>
@@ -649,7 +652,7 @@ export default function Markets() {
                       {freeRule && <li className="px-1 pt-1 text-muted">{t('freeFrom', { sum: money(freeRule.minimum.value, lang, { decimals: false }) })}</li>}
                       {can('settings', 'view') && (
                         <li className="px-1">
-                          <Link to="/admin/konfiguracija" className="font-semibold text-ink underline-offset-2 hover:underline">
+                          <Link to="/admin/konfigurimet" className="font-semibold text-ink underline-offset-2 hover:underline">
                             {t('editZones')} →
                           </Link>
                         </li>

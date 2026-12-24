@@ -400,13 +400,13 @@ function DrawerBody({ booking: b }: { booking: Booking }) {
           </div>
           <div className="divide-y divide-line/60 border-t border-line/60 text-[13px]">
             {b.inquiryId && (
-              <Link to={`/admin/kontakti?id=${b.inquiryId}`} className="flex items-center gap-2 px-4 py-2.5 font-semibold text-ink transition-colors hover:bg-canvas/70">
+              <Link to={`/admin/kontaktet?id=${b.inquiryId}`} className="flex items-center gap-2 px-4 py-2.5 font-semibold text-ink transition-colors hover:bg-canvas/70">
                 <Inbox className="h-4 w-4 text-muted" /> {t('openInquiry')}
                 <span className="ml-auto text-muted">→</span>
               </Link>
             )}
             <Link
-              to={customer ? `/admin/kupci?c=${encodeURIComponent(customer.key)}` : `/admin/kupci?q=${encodeURIComponent(b.customerName)}`}
+              to={customer ? `/admin/klientet?c=${encodeURIComponent(customer.key)}` : `/admin/klientet?q=${encodeURIComponent(b.customerName)}`}
               className="flex items-center gap-2 px-4 py-2.5 font-semibold text-ink transition-colors hover:bg-canvas/70"
             >
               <User className="h-4 w-4 text-muted" /> {customer ? t('openCustomer') : t('findCustomer')}

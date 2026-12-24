@@ -43,7 +43,7 @@ export type Crumb = string | { label: string; to: string };
  * Screen header (PDF p.07/p.12): breadcrumb ("Produktet / Të gjitha"), title + badge, description, actions on the right.
  *
  *   <PageHeader breadcrumbs={[ta('nav_products'), ta('all')]} title={ta('nav_products')} actions={…} />
- *   <PageHeader breadcrumbs={[{ label: ta('nav_offers'), to: '/admin/ponude' }, l(offer.name)]} back="/admin/ponude" … />
+ *   <PageHeader breadcrumbs={[{ label: ta('nav_offers'), to: '/admin/ofertat' }, l(offer.name)]} back="/admin/ofertat" … />
  *
  * `back` (a link above the title) still works; when both are given, the back arrow sits in front of the breadcrumb.
  */

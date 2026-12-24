@@ -60,14 +60,14 @@ export interface SecProps {
 }
 
 /* ------------------------------------------------------------------ */
-/* Section registry — drives the sub-navigation and /admin/konfiguracija/:section */
+/* Section registry — drives the sub-navigation and /admin/konfigurimet/:section */
 /* ------------------------------------------------------------------ */
 export type SectionId =
   | 'general' | 'staff' | 'payments' | 'checkout' | 'shipping' | 'locations' | 'languages' | 'notifications' | 'integrations' | 'privacy' | 'activity' | 'data';
 
 export interface SectionDef {
   id: SectionId;
-  /** URL segment after /admin/konfiguracija ('' = index) */
+  /** URL segment after /admin/konfigurimet ('' = index) */
   slug: string;
   icon: ComponentType<{ className?: string; strokeWidth?: number }>;
   label: SKey;
@@ -86,13 +86,13 @@ export const SECTIONS: SectionDef[] = [
   { id: 'locations', slug: 'lokacionet', icon: MapPin, label: 'sec_locations', keys: ['locations'] },
   { id: 'languages', slug: 'gjuhet', icon: Languages, label: 'sec_languages', keys: ['languages'] },
   { id: 'notifications', slug: 'njoftimet', icon: Bell, label: 'sec_notifications', keys: ['notifications', 'adminEmail'] },
-  { id: 'integrations', slug: 'integrimet', icon: Plug, label: 'sec_integrations', keys: [], to: '/admin/integracije' },
+  { id: 'integrations', slug: 'integrimet', icon: Plug, label: 'sec_integrations', keys: [], to: '/admin/integrimet' },
   { id: 'privacy', slug: 'privatesia', icon: ShieldCheck, label: 'sec_privacy', keys: ['privacy'] },
   { id: 'activity', slug: 'aktiviteti', icon: Activity, label: 'sec_activity', keys: [] },
   { id: 'data', slug: 'demo', icon: Database, label: 'sec_data', keys: ['demoBanner'] },
 ];
 
-export const sectionPath = (d: SectionDef) => d.to ?? (d.slug ? `/admin/konfiguracija/${d.slug}` : '/admin/konfiguracija');
+export const sectionPath = (d: SectionDef) => d.to ?? (d.slug ? `/admin/konfigurimet/${d.slug}` : '/admin/konfigurimet');
 
 /** Old / alternative slugs that still open the right section. */
 const ALIASES: Record<string, SectionId> = {

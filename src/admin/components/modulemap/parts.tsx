@@ -71,8 +71,7 @@ export function CritSymbol({ state, className }: { state: CritState; className?:
 /* ------------------------------------------------------------------ */
 /* Section title                                                       */
 /* ------------------------------------------------------------------ */
-export function SectionTitle({ id, num, kicker, title, text, aside, page }: { id: string; num: string; kicker: string; title: string; text: string; aside?: ReactNode; page: string }) {
-  const t = useMT();
+export function SectionTitle({ id, num, kicker, title, text, aside }: { id: string; num: string; kicker: string; title: string; text: string; aside?: ReactNode }) {
   return (
     <div className="flex flex-col gap-3 border-b border-line pb-4 md:flex-row md:items-end md:justify-between md:gap-6">
       <div className="min-w-0">
@@ -85,7 +84,6 @@ export function SectionTitle({ id, num, kicker, title, text, aside, page }: { id
           {title}
         </h2>
         <p className="mt-1 max-w-3xl text-[13.5px] text-muted">{text}</p>
-        <p className="mt-1 text-[11.5px] text-ink/40">{t('source', { p: page })}</p>
       </div>
       {aside && <div className="shrink-0">{aside}</div>}
     </div>

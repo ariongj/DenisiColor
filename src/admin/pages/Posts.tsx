@@ -114,8 +114,8 @@ const T = defineDict({
 });
 
 type Filter = 'all' | ContentState;
-const COLS = 'md:grid-cols-[72px_minmax(0,1fr)_128px_118px_104px_40px] lg:grid-cols-[72px_minmax(0,1fr)_128px_120px_118px_104px_40px]';
-const catKey = (tag: L10n) => slugify(tag.me) || '_';
+const COLS = 'md:grid-cols-[72px_minmax(0,1fr)_128px_118px_104px_40px] 2xl:grid-cols-[72px_minmax(0,1fr)_128px_120px_118px_104px_40px]';
+const catKey = (tag: L10n) => slugify(tag.sq) || '_';
 
 export default function Posts() {
   const t = useDict(T, 'admin');
@@ -178,7 +178,7 @@ export default function Posts() {
     };
     upsertPost(copy);
     toast.success(t('duplicated'), { description: l(copy.title) });
-    navigate(`/admin/savjeti/${copy.id}`);
+    navigate(`/admin/blogu/${copy.id}`);
   };
 
   const remove = async (p: PostX) => {
@@ -189,7 +189,7 @@ export default function Posts() {
   };
 
   const newBtn = canEdit && (
-    <ButtonLink to="/admin/savjeti/novi" shape="rounded" size="sm" icon={<FilePlus2 className="h-4 w-4" />}>
+    <ButtonLink to="/admin/blogu/shto" shape="rounded" size="sm" icon={<FilePlus2 className="h-4 w-4" />}>
       {t('newPost')}
     </ButtonLink>
   );
@@ -206,8 +206,8 @@ export default function Posts() {
     <ActionMenu
       label={ta('actions')}
       items={[
-        { label: te('viewOnSite'), icon: ExternalLink, onSelect: () => window.open(href(`/savjeti/${p.slug}`), '_blank', 'noopener') },
-        { label: ta('edit'), icon: Pencil, onSelect: () => navigate(`/admin/savjeti/${p.id}`) },
+        { label: te('viewOnSite'), icon: ExternalLink, onSelect: () => window.open(href(`/keshilla/${p.slug}`), '_blank', 'noopener') },
+        { label: ta('edit'), icon: Pencil, onSelect: () => navigate(`/admin/blogu/${p.id}`) },
         { label: t('duplicate'), icon: Copy, onSelect: () => duplicate(p), disabled: !canEdit },
         { label: ta('delete'), icon: Trash2, onSelect: () => remove(p), danger: true, divider: true, disabled: !canDelete, title: canDelete ? undefined : tc('noDeletePerm') },
       ]}
@@ -244,7 +244,7 @@ export default function Posts() {
               <div className={cn('hidden items-center gap-4 border-b border-line bg-canvas/60 px-5 py-2 text-[12.5px] font-semibold text-muted md:grid', COLS)}>
                 <span className="col-span-2">{t('colPost')}</span>
                 <span>{t('colCategory')}</span>
-                <span className="hidden lg:block">{t('colAuthor')}</span>
+                <span className="hidden 2xl:block">{t('colAuthor')}</span>
                 <span>{t('colStatus')}</span>
                 <span>{t('colDate')}</span>
                 <span className="sr-only">{ta('actions')}</span>
@@ -255,7 +255,7 @@ export default function Posts() {
                   return (
                     <li
                       key={p.id}
-                      onClick={() => navigate(`/admin/savjeti/${p.id}`)}
+                      onClick={() => navigate(`/admin/blogu/${p.id}`)}
                       className={cn('grid cursor-pointer grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-canvas/60 sm:px-5 md:gap-x-4', COLS)}
                     >
                       <span className="relative block aspect-[4/3] overflow-hidden rounded-md bg-canvas ring-1 ring-inset ring-line">
@@ -269,15 +269,17 @@ export default function Posts() {
                       </span>
 
                       <div className="min-w-0">
-                        <div className="flex min-w-0 items-center gap-2">
-                          <Link to={`/admin/savjeti/${p.id}`} onClick={(e) => e.stopPropagation()} className="truncate text-[14px] font-semibold text-ink hover:underline">
+                        <div className="min-w-0">
+                          <Link to={`/admin/blogu/${p.id}`} onClick={(e) => e.stopPropagation()} className="line-clamp-2 text-[14px] leading-snug font-semibold text-ink hover:underline">
                             {l(p.title)}
                           </Link>
-                          <span className="hidden sm:inline-flex">
+                        </div>
+                        <div className="mt-1 flex min-w-0 items-center gap-2">
+                          <span className="hidden shrink-0 sm:inline-flex">
                             <LangDots value={[p.title, p.excerpt, p.body]} />
                           </span>
+                          <p className="truncate text-[12.5px] text-muted">{l(p.excerpt)}</p>
                         </div>
-                        <p className="mt-0.5 line-clamp-1 text-[12.5px] text-muted">{l(p.excerpt)}</p>
                       </div>
 
                       <span className="md:hidden" onClick={(e) => e.stopPropagation()}>
@@ -295,7 +297,7 @@ export default function Posts() {
                         <Folder className="h-3.5 w-3.5 shrink-0 text-muted" />
                         <span className="truncate">{l(p.tag) || t('uncategorized')}</span>
                       </span>
-                      <span className="hidden truncate text-[13px] text-ink-soft lg:block">{interpolate(p.author)}</span>
+                      <span className="hidden truncate text-[13px] text-ink-soft 2xl:block">{interpolate(p.author)}</span>
                       <span className="hidden md:block">
                         <StatusPill state={state} />
                       </span>
@@ -335,7 +337,7 @@ export default function Posts() {
           </Card>
           <Card title={t('comments')} actions={<StateChip icon={MessageSquareOff} tone="muted">{t('commentsOff')}</StateChip>}>
             <p className="text-[13px] leading-relaxed text-muted">{t('commentsText')}</p>
-            <Link to="/admin/moduli" className="mt-3 inline-flex text-[13px] font-semibold text-ink hover:underline">
+            <Link to="/admin/modulet" className="mt-3 inline-flex text-[13px] font-semibold text-ink hover:underline">
               {t('moduleMap')} →
             </Link>
           </Card>

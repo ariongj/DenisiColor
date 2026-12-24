@@ -147,7 +147,7 @@ export function InquiryLinesBlock({ inquiry: q, action }: { inquiry: Inquiry; ac
             return (
               <li key={i}>
                 {p ? (
-                  <a href={href(`/proizvod/${p.slug}`)} target="_blank" rel="noreferrer" className="group flex items-start gap-3 px-4 py-2.5 transition-colors hover:bg-canvas/70">
+                  <a href={href(`/produkti/${p.slug}`)} target="_blank" rel="noreferrer" className="group flex items-start gap-3 px-4 py-2.5 transition-colors hover:bg-canvas/70">
                     {inner}
                   </a>
                 ) : (

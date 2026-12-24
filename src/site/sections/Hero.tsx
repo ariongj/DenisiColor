@@ -54,7 +54,7 @@ const EXTERNAL = /^(?:https?:|mailto:|tel:)/i;
 
 /** Hero button: router link for in-app paths, new tab for WhatsApp / external URLs. */
 function CtaButton({ cta, variant, children, icon }: { cta: Cta; variant: ButtonVariant | 'amber'; children: ReactNode; icon?: ReactNode }) {
-  const href = cta.href.trim() || '/proizvodi';
+  const href = cta.href.trim() || '/produktet';
   const cls =
     variant === 'amber'
       ? buttonClass({ size: 'lg', className: 'bg-amber-400! text-brand-900! hover:bg-amber-300! shadow-[0_14px_30px_-16px_rgb(245_177_0)]!' })
@@ -145,7 +145,7 @@ export function HeroSection({ slides, autoplay }: { slides: HeroSlide[]; autopla
   const { card, light } = slideLayout(s);
   const burst = useBurstReady() && !card;
   // a slide that sells one category brings that category's products to the front
-  const focus = /^\/proizvodi\/([^/?#]+)/.exec(s.primary.href.trim())?.[1];
+  const focus = /^\/produktet\/([^/?#]+)/.exec(s.primary.href.trim())?.[1];
   const ctrl = light ? 'border-ink/20 text-ink hover:bg-ink hover:text-white' : 'border-white/30 text-white hover:bg-white hover:text-ink';
 
   return (
@@ -273,7 +273,7 @@ export function HeroSection({ slides, autoplay }: { slides: HeroSlide[]; autopla
         </div>
       )}
 
-      <Link to="/proizvodi" className="sr-only">
+      <Link to="/produktet" className="sr-only">
         {t('allProducts')}
       </Link>
     </section>

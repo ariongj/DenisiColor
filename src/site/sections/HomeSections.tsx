@@ -173,7 +173,7 @@ export function CategoriesSection({ data }: { data: DataOf<'categories'> }) {
             title={l(data.title)}
             subtitle={l(data.subtitle)}
             action={
-              <ButtonLink to="/proizvodi" variant="outline" iconRight={<ArrowRight className="h-4 w-4" />}>
+              <ButtonLink to="/produktet" variant="outline" iconRight={<ArrowRight className="h-4 w-4" />}>
                 {h('allProducts')}
               </ButtonLink>
             }
@@ -184,7 +184,7 @@ export function CategoriesSection({ data }: { data: DataOf<'categories'> }) {
             const n = products.filter((p) => p.categoryId === c.id).length;
             return (
               <Reveal key={c.id} delay={(i % 4) * 70}>
-                <Link to={`/proizvodi/${c.slug}`} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-line transition-shadow duration-300 hover:shadow-[0_24px_50px_-28px_rgba(19,36,59,0.45)]">
+                <Link to={`/produktet/${c.slug}`} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-line transition-shadow duration-300 hover:shadow-[0_24px_50px_-28px_rgba(19,36,59,0.45)]">
                   {/* Square ad crops: shown whole, never covered with text */}
                   <div className="relative aspect-[4/5] overflow-hidden bg-sand">
                     <Img src={c.image} small alt={l(c.name)} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]" />
@@ -317,7 +317,7 @@ export function PromoSection({ data }: { data: DataOf<'promo'> }) {
     [cd.minutes, h('minutes')],
     [cd.seconds, h('seconds')],
   ];
-  const href = data.cta.href.trim() || '/proizvodi';
+  const href = data.cta.href.trim() || '/produktet';
   const external = /^(?:https?:|mailto:|tel:)/i.test(href);
   return (
     <section className="py-16 sm:py-24">
@@ -432,7 +432,7 @@ export function ServicesSection({ data }: { data: DataOf<'services'> }) {
             title={l(data.title)}
             subtitle={l(data.subtitle)}
             action={
-              <ButtonLink to="/usluge" variant="outline" iconRight={<ArrowRight className="h-4 w-4" />}>
+              <ButtonLink to="/sherbimet" variant="outline" iconRight={<ArrowRight className="h-4 w-4" />}>
                 {h('learnMore')}
               </ButtonLink>
             }
@@ -496,7 +496,7 @@ export function ServicesSection({ data }: { data: DataOf<'services'> }) {
 }
 
 /* ------------------------------------------------------------------ */
-/** The shop has no project gallery (the /projekti route redirects) — the section renders nothing. */
+/** The shop has no project gallery (the /rreth-nesh route redirects) — the section renders nothing. */
 export function ProjectsSection(_props: { data: DataOf<'projects'> }) {
   return null;
 }
@@ -549,7 +549,7 @@ export function BlogSection({ data }: { data: DataOf<'blog'> }) {
             eyebrow={l(data.eyebrow)}
             title={l(data.title)}
             action={
-              <ButtonLink to="/savjeti" variant="outline" iconRight={<ArrowRight className="h-4 w-4" />}>
+              <ButtonLink to="/keshilla" variant="outline" iconRight={<ArrowRight className="h-4 w-4" />}>
                 {h('allPosts')}
               </ButtonLink>
             }
@@ -558,7 +558,7 @@ export function BlogSection({ data }: { data: DataOf<'blog'> }) {
         <div className="mt-12 grid gap-8 md:grid-cols-3">
           {posts.map((p, i) => (
             <Reveal key={p.id} delay={i * 90}>
-              <Link to={`/savjeti/${p.slug}`} className="group block">
+              <Link to={`/keshilla/${p.slug}`} className="group block">
                 <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-sand">
                   <AdImage src={p.cover} small className="h-full w-full transition-transform duration-[1.2s] group-hover:scale-105" />
                 </div>

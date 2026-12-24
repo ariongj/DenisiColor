@@ -92,7 +92,7 @@ const blankPage = (): PageX => ({
 });
 
 export default function PageEdit() {
-  const { id = 'novi' } = useParams();
+  const { id = 'shto' } = useParams();
   return <PageEditor key={id} id={id} />;
 }
 
@@ -107,7 +107,7 @@ function PageEditor({ id }: { id: string }) {
   const navigate = useNavigate();
   const keyLabel = useSaveKeyLabel();
 
-  const isNew = id === 'novi';
+  const isNew = id === 'shto';
   const pages = useDb((s) => s.pages) as PageX[];
   const posts = useDb((s) => s.posts);
   const staff = useDb((s) => s.staff);
@@ -130,7 +130,7 @@ function PageEditor({ id }: { id: string }) {
 
   const slugTaken = useMemo(() => !!draft.slug && pages.some((p) => p.id !== draft.id && p.slug === draft.slug), [pages, draft.slug, draft.id]);
   const errors = {
-    title: !draft.title.me.trim() ? te('titleRequired') : undefined,
+    title: !draft.title.sq.trim() ? te('titleRequired') : undefined,
     slug: !draft.slug.trim() ? te('slugRequired') : slugTaken ? te('slugTaken') : undefined,
   };
 
@@ -142,12 +142,12 @@ function PageEditor({ id }: { id: string }) {
   const refs = useMemo(() => (isNew ? [] : menuRefs(menus, 'page', [draft.id, source?.slug ?? draft.slug])), [isNew, menus, draft.id, draft.slug, source?.slug]);
   const footer = menus.find((m) => m.handle === 'footer');
 
-  const setTitle = (title: PageX['title']) => patch(slugAuto ? { title, slug: slugify(title.me) } : { title });
+  const setTitle = (title: PageX['title']) => patch(slugAuto ? { title, slug: slugify(title.sq) } : { title });
 
   const save = () => {
     if (readOnly || (!dirty && !isNew)) return;
     const clean: PageX = { ...draft, slug: slugify(draft.slug), publishedAt: draft.publishedAt ?? new Date().toISOString() };
-    if (!clean.title.me.trim() || !clean.slug || slugTaken) {
+    if (!clean.title.sq.trim() || !clean.slug || slugTaken) {
       setShowErrors(true);
       toast.error(te('fixErrors'));
       return;
@@ -158,7 +158,7 @@ function PageEditor({ id }: { id: string }) {
     toast.success(isNew ? t('created') : t('saved'));
     if (isNew) {
       allowNav();
-      navigate(`/admin/stranice/${saved.id}`, { replace: true });
+      navigate(`/admin/faqet/${saved.id}`, { replace: true });
     }
   };
   useSaveShortcut(save);
@@ -170,7 +170,7 @@ function PageEditor({ id }: { id: string }) {
     deletePage(draft.id);
     toast.success(te('deletedToast', { name }));
     allowNav();
-    navigate('/admin/stranice');
+    navigate('/admin/faqet');
   };
 
   const addToFooter = () => {
@@ -188,7 +188,7 @@ function PageEditor({ id }: { id: string }) {
           title={te('notFound')}
           text={te('notFoundText')}
           action={
-            <ButtonLink to="/admin/stranice" variant="dark" shape="rounded" size="sm">
+            <ButtonLink to="/admin/faqet" variant="dark" shape="rounded" size="sm">
               {te('backToList')}
             </ButtonLink>
           }
@@ -197,7 +197,7 @@ function PageEditor({ id }: { id: string }) {
     );
   }
 
-  const url = `/stranica/${draft.slug || '…'}`;
+  const url = `/faqe/${draft.slug || '…'}`;
   const vis = visibilityOf(draft);
   const state = contentState(draft, draft.publishedAt);
   const excerpt = draft.excerpt ?? emptyL10n();
@@ -205,8 +205,8 @@ function PageEditor({ id }: { id: string }) {
   return (
     <div className="pb-24">
       <PageHeader
-        back="/admin/stranice"
-        breadcrumbs={[ta('nav_content'), { label: ta('nav_pages'), to: '/admin/stranice' }, isNew ? t('newPage') : l(draft.title)]}
+        back="/admin/faqet"
+        breadcrumbs={[ta('nav_content'), { label: ta('nav_pages'), to: '/admin/faqet' }, isNew ? t('newPage') : l(draft.title)]}
         title={l(draft.title) || t('newPage')}
         badge={isNew ? <StatusPill state="draft" /> : <StatusPill state={contentState(source!, source!.publishedAt)} />}
         description={
@@ -261,7 +261,7 @@ function PageEditor({ id }: { id: string }) {
               onChange={(body) => patch({ body })}
               rows={16}
               previewHeader={(lng) => {
-                const title = draft.title[lng]?.trim() || draft.title.me;
+                const title = draft.title[lng]?.trim() || draft.title.sq;
                 return title ? <h1 className="display mb-2 text-[2rem] leading-tight text-ink sm:text-[2.4rem]">{title}</h1> : null;
               }}
             />
@@ -273,11 +273,11 @@ function PageEditor({ id }: { id: string }) {
             fallbackTitle={l(draft.title) || t('newPage')}
             fallbackDescription={l(excerpt) || mdSummary(l(draft.body))}
             domain={adminEmail.split('@')[1] || BRAND.domain}
-            path={['stranica', draft.slug]}
+            path={['faqe', draft.slug]}
             readOnly={readOnly}
             slugField={
               <SlugField
-                prefix="/stranica/"
+                prefix="/faqe/"
                 value={draft.slug}
                 onChange={(slug) => {
                   setSlugAuto(false);
@@ -285,10 +285,10 @@ function PageEditor({ id }: { id: string }) {
                 }}
                 onBlur={() => patch({ slug: slugify(draft.slug) })}
                 auto={slugAuto}
-                canRegenerate={!readOnly && !!draft.title.me.trim() && draft.slug !== slugify(draft.title.me)}
+                canRegenerate={!readOnly && !!draft.title.sq.trim() && draft.slug !== slugify(draft.title.sq)}
                 onRegenerate={() => {
                   setSlugAuto(true);
-                  patch({ slug: slugify(draft.title.me) });
+                  patch({ slug: slugify(draft.title.sq) });
                 }}
                 error={slugTaken || showErrors ? errors.slug : undefined}
               />
@@ -335,7 +335,7 @@ function PageEditor({ id }: { id: string }) {
             <Card
               title={tc('inMenus')}
               actions={
-                <Link to="/admin/meniji" className="text-[12.5px] font-semibold text-ink-soft hover:text-ink hover:underline">
+                <Link to="/admin/menute" className="text-[12.5px] font-semibold text-ink-soft hover:text-ink hover:underline">
                   {tc('manageMenus')}
                 </Link>
               }
@@ -345,7 +345,7 @@ function PageEditor({ id }: { id: string }) {
                 <ul className="space-y-1.5">
                   {refs.map((r) => (
                     <li key={`${r.menu.id}-${r.item.id}`}>
-                      <Link to={`/admin/meniji?menu=${r.menu.id}`} className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] ring-1 ring-inset ring-line transition hover:bg-canvas">
+                      <Link to={`/admin/menute?menu=${r.menu.id}`} className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] ring-1 ring-inset ring-line transition hover:bg-canvas">
                         <ListTree className="h-3.5 w-3.5 shrink-0 text-muted" />
                         <span className="font-semibold text-ink">{r.menu.handle === 'main' ? tc('menu_main') : r.menu.handle === 'footer' ? tc('menu_footer') : r.menu.title}</span>
                         {r.parent && (

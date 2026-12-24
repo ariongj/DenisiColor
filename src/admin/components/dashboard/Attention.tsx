@@ -51,7 +51,7 @@ function useAttentionItems(now: Date): Item[] {
       if (low.length) {
         const p = low[0];
         const qty = `${p.stock} ${p.unit === 'm2' ? tc('packs') : unitLabel(p.unit, lang)}`;
-        out.push({ id: 'low', icon: PackageMinus, text: plural('low', low.length), detail: t('d_low', { name: l(p.name), n: qty }), to: '/admin/proizvodi?zalihe=low' });
+        out.push({ id: 'low', icon: PackageMinus, text: plural('low', low.length), detail: t('d_low', { name: l(p.name), n: qty }), to: '/admin/produktet?zalihe=low' });
       }
     }
     // 2 · bookings awaiting confirmation
@@ -64,7 +64,7 @@ function useAttentionItems(now: Date): Item[] {
           icon: CalendarClock,
           text: plural('book', list.length),
           detail: t('d_book', { name: b.customerName, when: dateTimeShort(b.start, lang) }),
-          to: list.length === 1 ? `/admin/termini?id=${b.id}` : '/admin/termini?status=pending',
+          to: list.length === 1 ? `/admin/terminet?id=${b.id}` : '/admin/terminet?status=pending',
         });
       }
     }
@@ -82,9 +82,9 @@ function useAttentionItems(now: Date): Item[] {
                 icon: Hourglass,
                 text: t('offer_one', { name: l(o.name), when }),
                 detail: t('d_offer', { date: shortDate(o.endsAt!, lang), revenue: money(o.metrics.revenue, lang, { decimals: false }) }),
-                to: `/admin/ponude/${o.id}`,
+                to: `/admin/ofertat/${o.id}`,
               }
-            : { id: 'offers', icon: Hourglass, text: plural('offers', list.length), detail: t('d_offers', { name: l(o.name), date: shortDate(o.endsAt!, lang) }), to: '/admin/ponude?status=active' },
+            : { id: 'offers', icon: Hourglass, text: plural('offers', list.length), detail: t('d_offers', { name: l(o.name), date: shortDate(o.endsAt!, lang) }), to: '/admin/ofertat?status=active' },
         );
       }
     }
@@ -98,7 +98,7 @@ function useAttentionItems(now: Date): Item[] {
           icon: UserX,
           text: plural('contacts', list.length),
           detail: t('d_contacts', { name: q.name, ago: timeAgo(q.createdAt, lang) }),
-          to: list.length === 1 ? `/admin/kontakti?id=${q.id}` : '/admin/kontakti?assignee=none',
+          to: list.length === 1 ? `/admin/kontaktet?id=${q.id}` : '/admin/kontaktet?assignee=none',
         });
       }
     }
@@ -107,12 +107,12 @@ function useAttentionItems(now: Date): Item[] {
       const pay = pendingPayments(orders);
       if (pay.length) {
         const sum = pay.reduce((s, o) => s + o.total, 0);
-        out.push({ id: 'payments', icon: CreditCard, text: plural('payments', pay.length), detail: t('d_payments', { amount: money(sum, lang, { decimals: false }) }), to: '/admin/narudzbe?payment=pending' });
+        out.push({ id: 'payments', icon: CreditCard, text: plural('payments', pay.length), detail: t('d_payments', { amount: money(sum, lang, { decimals: false }) }), to: '/admin/porosite?payment=pending' });
       }
       const open = unfulfilledOrders(orders);
       if (open.length) {
         const o = open[0];
-        out.push({ id: 'unfulfilled', icon: Truck, text: plural('unful', open.length), detail: t('d_unful', { n: o.number, ago: timeAgo(o.createdAt, lang) }), to: '/admin/narudzbe?fulfillment=unfulfilled' });
+        out.push({ id: 'unfulfilled', icon: Truck, text: plural('unful', open.length), detail: t('d_unful', { n: o.number, ago: timeAgo(o.createdAt, lang) }), to: '/admin/porosite?fulfillment=unfulfilled' });
       }
     }
     // 7 · returns waiting
@@ -120,7 +120,7 @@ function useAttentionItems(now: Date): Item[] {
       const list = openReturns(returns);
       if (list.length) {
         const r = list[0];
-        out.push({ id: 'returns', icon: Undo2, text: plural('returns', list.length), detail: t('d_returns', { n: r.number, amount: money(r.refundAmount, lang) }), to: '/admin/povrati?status=requested' });
+        out.push({ id: 'returns', icon: Undo2, text: plural('returns', list.length), detail: t('d_returns', { n: r.number, amount: money(r.refundAmount, lang) }), to: '/admin/kthimet?status=requested' });
       }
     }
     return out;

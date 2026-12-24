@@ -32,7 +32,7 @@ export function Campaigns({ now, className }: { now: Date; className?: string })
       className={cn('flex flex-col', className)}
       title={t('camp_title')}
       description={t('camp_desc')}
-      actions={<CardLink to="/admin/ponude">{t('all_offers')}</CardLink>}
+      actions={<CardLink to="/admin/ofertat">{t('all_offers')}</CardLink>}
       padded={false}
       bodyClassName="flex flex-1 flex-col"
     >
@@ -57,7 +57,7 @@ export function Campaigns({ now, className }: { now: Date; className?: string })
           text={t('camp_empty_text')}
           action={
             canCreate && (
-              <ButtonLink to="/admin/ponude/novi" size="sm" shape="rounded" icon={<Plus className="h-4 w-4" />}>
+              <ButtonLink to="/admin/ofertat/shto" size="sm" shape="rounded" icon={<Plus className="h-4 w-4" />}>
                 {t('camp_new')}
               </ButtonLink>
             )
@@ -70,7 +70,7 @@ export function Campaigns({ now, className }: { now: Date; className?: string })
             const conv = offerRates(o).conversion;
             return (
               <li key={o.id}>
-                <Link to={`/admin/ponude/${o.id}`} className="block px-5 py-3.5 transition-colors hover:bg-[#f7f7f7] focus-visible:bg-[#f7f7f7] focus-visible:outline-none">
+                <Link to={`/admin/ofertat/${o.id}`} className="block px-5 py-3.5 transition-colors hover:bg-[#f7f7f7] focus-visible:bg-[#f7f7f7] focus-visible:outline-none">
                   <span className="flex items-baseline justify-between gap-3">
                     <span className="truncate text-[13.5px] font-medium text-ink" title={l(o.name)}>
                       {l(o.name)}

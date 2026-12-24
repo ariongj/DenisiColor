@@ -193,7 +193,7 @@ export function FieldEditor({
               label={t('label')}
               required
               value={draft.label}
-              onChange={(label) => patch(keyAuto && !system ? { label, key: keyFromLabel(label.me) } : { label })}
+              onChange={(label) => patch(keyAuto && !system ? { label, key: keyFromLabel(label.sq) } : { label })}
             />
             {show('label') && <FieldError>{t('labelRequired')}</FieldError>}
           </div>

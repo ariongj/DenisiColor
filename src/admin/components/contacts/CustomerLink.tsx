@@ -188,7 +188,7 @@ function Profile({ row, auto, canEdit, canOpen, onUnlink }: { row: CustomerRow; 
           </div>
         </div>
         {canOpen && (
-          <Link to={`/admin/kupci?c=${encodeURIComponent(row.key)}`} className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-line px-2.5 text-[12.5px] font-semibold text-ink transition-colors hover:border-ink/30">
+          <Link to={`/admin/klientet?c=${encodeURIComponent(row.key)}`} className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-line px-2.5 text-[12.5px] font-semibold text-ink transition-colors hover:border-ink/30">
             {t('openProfile')} <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         )}
@@ -210,7 +210,7 @@ function Profile({ row, auto, canEdit, canOpen, onUnlink }: { row: CustomerRow; 
       <ul className="divide-y divide-line/70">
         {row.orders.slice(0, 3).map((o) => (
           <li key={o.id}>
-            <Link to={`/admin/narudzbe/${o.id}`} className="flex items-center gap-3 px-3.5 py-2 text-[13px] transition-colors hover:bg-canvas/70">
+            <Link to={`/admin/porosite/${o.id}`} className="flex items-center gap-3 px-3.5 py-2 text-[13px] transition-colors hover:bg-canvas/70">
               <span className="w-16 shrink-0 font-semibold text-ink">{o.number}</span>
               <span className="min-w-0 flex-1 truncate text-muted">
                 {date(o.createdAt, lang)} · {tc(`status_${o.status}`)}

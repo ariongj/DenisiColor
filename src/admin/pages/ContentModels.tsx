@@ -121,7 +121,7 @@ export default function ContentModels() {
           <Concept icon={Braces} title={t('c1Title')} text={t('c1Text')} />
           <Concept icon={Rows3} title={t('c2Title')} text={t('c2Text', { n: projectCount })} />
           <Concept icon={CalendarClock} title={t('c3Title')} text={t('c3Text')}>
-            <Link to="/admin/termini/usluge" className="mt-1.5 inline-flex items-center gap-1 text-[12.5px] font-semibold text-ink underline-offset-2 hover:underline">
+            <Link to="/admin/terminet/sherbimet" className="mt-1.5 inline-flex items-center gap-1 text-[12.5px] font-semibold text-ink underline-offset-2 hover:underline">
               {t('c3Link')} <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </Concept>

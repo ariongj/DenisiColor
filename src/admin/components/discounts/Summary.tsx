@@ -83,7 +83,7 @@ export function PerformanceCard({ d, perf }: { d: Discount; perf?: DiscountPerf 
         {cell(t('perfSales'), x.eur(perf?.sales ?? 0))}
       </div>
       {offer && (
-        <Link to={`/admin/ponude/${offer.id}`} className="mt-4 flex items-center justify-between gap-2 rounded-lg bg-canvas px-3 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-ink/[0.06]">
+        <Link to={`/admin/ofertat/${offer.id}`} className="mt-4 flex items-center justify-between gap-2 rounded-lg bg-canvas px-3 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-ink/[0.06]">
           <span className="truncate">{t('linkedOffer', { name: l(offer.name) })}</span>
           <span aria-hidden className="text-muted">→</span>
         </Link>

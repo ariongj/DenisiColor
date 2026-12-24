@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, type ReactNode } from 'react';
 import { createBrowserRouter, Navigate, Outlet, RouterProvider, ScrollRestoration, useLocation, type RouteObject } from 'react-router';
+import { currentPath } from '@/lib/legacyPaths';
 import { BASENAME } from '@/lib/paths';
 import { Toaster, toast } from 'sonner';
 import { SiteLayout } from '@/site/layout/SiteLayout';
@@ -107,10 +108,12 @@ const STORAGE_FULL = defineDict({
   en: { full: 'Demo data storage is full — delete some uploaded images or reset the demo.' },
 });
 
-/** Old v1 CMS URLs → v2 screens, keeping ?query (e.g. /admin/upiti?id=inq_120 → /admin/kontakti?id=inq_120). */
-function Redirect({ to }: { to: string }) {
-  const { search, hash } = useLocation();
-  return <Navigate to={`${to}${search}${hash}`} replace />;
+/** Old v1 CMS URLs → v2 screens, keeping ?query (e.g. /admin/kontaktet?id=inq_120 → /admin/kontaktet?id=inq_120). */
+/** Old addresses go to their current page; anything else shows the fallback. */
+function Moved({ fallback }: { fallback: ReactNode }) {
+  const { pathname, search, hash } = useLocation();
+  const to = currentPath(pathname);
+  return to ? <Navigate to={`${to}${search}${hash}`} replace /> : fallback;
 }
 
 function Root() {
@@ -170,61 +173,57 @@ const screen = (path: string, module: Module | null, element: ReactNode, action?
 const adminRoutes: RouteObject[] = [
   { index: true, element: <RequirePerm module="overview"><Dashboard /></RequirePerm> },
   // Porositë
-  screen('narudzbe', 'orders', <Orders />),
-  screen('narudzbe/:id', 'orders', <OrderDetail />),
-  screen('nacrti', 'drafts', <DraftOrders />),
-  screen('nacrti/:id', 'drafts', <DraftOrderEdit />), // 'novi' = new draft
-  screen('povrati', 'returns', <Returns />),
+  screen('porosite', 'orders', <Orders />),
+  screen('porosite/:id', 'orders', <OrderDetail />),
+  screen('draftet', 'drafts', <DraftOrders />),
+  screen('draftet/:id', 'drafts', <DraftOrderEdit />), // 'shto' = new draft
+  screen('kthimet', 'returns', <Returns />),
   // Produktet
-  screen('proizvodi', 'products', <Products />),
-  screen('proizvodi/novi', 'products', <ProductEdit />),
-  screen('proizvodi/:id', 'products', <ProductEdit />),
-  screen('kolekcije', 'collections', <Collections />),
-  screen('kolekcije/:id', 'collections', <CollectionEdit />),
-  screen('kategorije', 'products', <Categories />),
-  screen('inventar', 'inventory', <Inventory />),
-  screen('nabavke', 'purchasing', <PurchaseOrders />),
+  screen('produktet', 'products', <Products />),
+  screen('produktet/shto', 'products', <ProductEdit />),
+  screen('produktet/:id', 'products', <ProductEdit />),
+  screen('koleksionet', 'collections', <Collections />),
+  screen('koleksionet/:id', 'collections', <CollectionEdit />),
+  screen('kategorite', 'products', <Categories />),
+  screen('inventari', 'inventory', <Inventory />),
+  screen('furnizimet', 'purchasing', <PurchaseOrders />),
   // Klientët
-  screen('kupci', 'customers', <Customers />),
-  screen('segmenti', 'segments', <Segments />),
+  screen('klientet', 'customers', <Customers />),
+  screen('segmentet', 'segments', <Segments />),
   // Rritja · Zbritjet
-  screen('ponude', 'offers', <Offers />),
-  screen('ponude/:id', 'offers', <OfferEdit />),
-  screen('popusti', 'discounts', <Discounts />),
-  screen('popusti/:id', 'discounts', <DiscountEdit />),
+  screen('ofertat', 'offers', <Offers />),
+  screen('ofertat/:id', 'offers', <OfferEdit />),
+  screen('zbritjet', 'discounts', <Discounts />),
+  screen('zbritjet/:id', 'discounts', <DiscountEdit />),
   // Përmbajtja
-  screen('stranice', 'content', <Pages />),
-  screen('stranice/:id', 'content', <PageEdit />),
-  screen('savjeti', 'content', <Posts />),
-  screen('savjeti/:id', 'content', <PostEdit />),
-  screen('projekti', 'content', <ProjectsAdmin />),
-  screen('meniji', 'content', <Menus />),
-  screen('modeli', 'content', <ContentModels />),
-  screen('mediji', 'content', <Media />),
+  screen('faqet', 'content', <Pages />),
+  screen('faqet/:id', 'content', <PageEdit />),
+  screen('blogu', 'content', <Posts />),
+  screen('blogu/:id', 'content', <PostEdit />),
+  screen('projektet', 'content', <ProjectsAdmin />),
+  screen('menute', 'content', <Menus />),
+  screen('modelet', 'content', <ContentModels />),
+  screen('skedaret', 'content', <Media />),
   // Tregjet · Analitika
-  screen('trzista', 'markets', <Markets />),
+  screen('tregjet', 'markets', <Markets />),
   screen('analitika', 'analytics', <Analytics />),
   // Kontaktet · Terminet
-  screen('kontakti', 'contacts', <Inquiries />),
-  screen('kontakti/ponude', 'quotes', <Quotes />),
-  screen('termini', 'appointments', <Appointments />),
-  screen('termini/usluge', 'appointments', <AppointmentServices />),
+  screen('kontaktet', 'contacts', <Inquiries />),
+  screen('kontaktet/ofertat', 'quotes', <Quotes />),
+  screen('terminet', 'appointments', <Appointments />),
+  screen('terminet/sherbimet', 'appointments', <AppointmentServices />),
   // Kanale shitjeje
-  screen('prodavnica', 'onlineStore', <OnlineStore />),
-  screen('prodavnica/editor', 'onlineStore', <ContentEditor />),
-  screen('prodavnica/slajdovi', 'onlineStore', <Slides />),
-  screen('prodavnica/slajdovi/:id', 'onlineStore', <SlideEdit />),
-  screen('integracije', 'integrations', <Integrations />),
+  screen('dyqani', 'onlineStore', <OnlineStore />),
+  screen('dyqani/editori', 'onlineStore', <ContentEditor />),
+  screen('dyqani/slajdet', 'onlineStore', <Slides />),
+  screen('dyqani/slajdet/:id', 'onlineStore', <SlideEdit />),
+  screen('integrimet', 'integrations', <Integrations />),
   // Konfigurimet · Harta e moduleve
-  screen('konfiguracija', 'settings', <SettingsPage />),
-  screen('konfiguracija/:section', 'settings', <SettingsPage />),
-  screen('moduli', null, <ModuleMap />),
-  // v1 URLs
-  { path: 'upiti', element: <Redirect to="/admin/kontakti" /> },
-  { path: 'sadrzaj', element: <Redirect to="/admin/prodavnica/editor" /> },
-  { path: 'kuponi', element: <Redirect to="/admin/popusti" /> },
-  { path: 'postavke', element: <Redirect to="/admin/konfiguracija" /> },
-  { path: '*', element: <Navigate to="/admin" replace /> },
+  screen('konfigurimet', 'settings', <SettingsPage />),
+  screen('konfigurimet/:section', 'settings', <SettingsPage />),
+  screen('modulet', null, <ModuleMap />),
+  // Unknown or old address
+  { path: '*', element: <Moved fallback={<Navigate to="/admin" replace />} /> },
 ];
 
 const router = createBrowserRouter([
@@ -235,35 +234,33 @@ const router = createBrowserRouter([
         element: <SiteLayout />,
         children: [
           { index: true, element: <Home /> },
-          { path: 'proizvodi', element: <Shop /> },
-          { path: 'proizvodi/:category', element: <Shop /> },
-          { path: 'proizvod/:slug', element: <ProductPage /> },
-          { path: 'kolekcija/:slug', element: <CollectionPage /> },
+          { path: 'produktet', element: <Shop /> },
+          { path: 'produktet/:category', element: <Shop /> },
+          { path: 'produkti/:slug', element: <ProductPage /> },
+          { path: 'koleksioni/:slug', element: <CollectionPage /> },
           { path: 'oferta/:slug', element: <OfferPage /> },
-          { path: 'korpa', element: <CartPage /> },
-          { path: 'placanje', element: <Checkout /> },
-          { path: 'narudzba/:id', element: <OrderSuccess /> },
-          { path: 'usluge', element: <Services /> },
-          // The shop has no project gallery — old links land on the About page
-          { path: 'projekti', element: <Navigate to="/o-nama" replace /> },
-          { path: 'o-nama', element: <About /> },
+          { path: 'shporta', element: <CartPage /> },
+          { path: 'pagesa', element: <Checkout /> },
+          { path: 'porosia/:id', element: <OrderSuccess /> },
+          { path: 'sherbimet', element: <Services /> },
+          { path: 'rreth-nesh', element: <About /> },
           { path: 'kontakt', element: <Contact /> },
-          { path: 'savjeti', element: <Blog /> },
-          { path: 'savjeti/:slug', element: <PostPage /> },
-          { path: 'stranica/:slug', element: <CmsPageView /> },
-          { path: 'faqe/:slug', element: <CmsPageView /> }, // Albanian alias, e.g. /faqe/ngjyra-fasada
-          { path: 'pretraga', element: <SearchPage /> },
-          { path: 'lista-zelja', element: <Wishlist /> },
+          { path: 'keshilla', element: <Blog /> },
+          { path: 'keshilla/:slug', element: <PostPage /> },
+          { path: 'faqe/uslovi-kupovine', element: <Moved fallback={<NotFound />} /> },
+          { path: 'faqe/:slug', element: <CmsPageView /> },
+          { path: 'kerko', element: <SearchPage /> },
+          { path: 'te-preferuarat', element: <Wishlist /> },
           { path: 'lista-ofertes', element: <QuoteListPage /> },
           { path: 'ngjyra', element: <ColorStudio /> },
           { path: 'ndricimi', element: <LightPlanner /> },
-          { path: '*', element: <NotFound /> },
+          { path: '*', element: <Moved fallback={<NotFound />} /> },
         ],
       },
       { path: 'admin/login', element: <Login /> },
       {
         // Printable invoice — outside the CMS shell
-        path: 'admin/faktura/:id',
+        path: 'admin/fatura/:id',
         element: (
           <RequireAuth>
             <Invoice />

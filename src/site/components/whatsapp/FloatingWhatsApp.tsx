@@ -79,7 +79,7 @@ export function FloatingWhatsApp() {
   const popId = useId();
 
   // product page → the first intent asks about that product
-  const slug = /^\/proizvod\/([^/]+)/.exec(pathname)?.[1];
+  const slug = /^\/produkti\/([^/]+)/.exec(pathname)?.[1];
   const product = useProduct(slug);
 
   // the builder's preview iframe (/?preview=1) and framed embeds never show it

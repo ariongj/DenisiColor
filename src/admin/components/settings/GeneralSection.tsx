@@ -375,8 +375,8 @@ export function GeneralSection({ s, set, setExt, errors }: SecProps) {
 
       <Panel title={t('brand')} description={t('brand_d')}>
         <div className="divide-y divide-line/70">
-          <LinkRow icon={Palette} title={t('brandColor')} text={t('brandColor_d')} to="/admin/prodavnica" cta={t('openTheme')} aside={<span className="h-3.5 w-3.5 rounded-full ring-1 ring-black/10" style={{ background: s.brandColor }} title={s.brandColor} />} />
-          <LinkRow icon={Megaphone} title={t('bar')} text={t('bar_d')} to="/admin/prodavnica/slajdovi" cta={t('openBar')} />
+          <LinkRow icon={Palette} title={t('brandColor')} text={t('brandColor_d')} to="/admin/dyqani" cta={t('openTheme')} aside={<span className="h-3.5 w-3.5 rounded-full ring-1 ring-black/10" style={{ background: s.brandColor }} title={s.brandColor} />} />
+          <LinkRow icon={Megaphone} title={t('bar')} text={t('bar_d')} to="/admin/dyqani/slajdet" cta={t('openBar')} />
         </div>
       </Panel>
     </div>

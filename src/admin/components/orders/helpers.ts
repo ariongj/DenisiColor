@@ -29,7 +29,7 @@ export type OrderChannel = 'online' | 'draft';
 export const channelOf = (o: Pick<Order, 'draftId'>): OrderChannel => (o.draftId ? 'draft' : 'online');
 
 /** Deep link to the customer profile (Customers page reads `?c=<customer key>`). */
-export const customerLink = (o: Pick<Order, 'customer'>) => `/admin/kupci?c=${encodeURIComponent(customerKeyOf(o))}`;
+export const customerLink = (o: Pick<Order, 'customer'>) => `/admin/klientet?c=${encodeURIComponent(customerKeyOf(o))}`;
 
 /** "web" / "admin" / staff id → display name. */
 export function actorName(by: string | undefined, staff: Staff[], labels: { web: string; admin: string }) {

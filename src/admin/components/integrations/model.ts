@@ -55,7 +55,7 @@ export interface Group {
 export function groupsOf(stored: Integration[]): Group[] {
   return KINDS.map((kind) => {
     const list = (stored as IntegrationY[]).filter((i) => i.kind === kind);
-    const items = list.length ? list : [{ id: `int-${kind}`, kind, name: KIND_META[kind].title.me, status: 'disconnected' as const, note: '' }];
+    const items = list.length ? list : [{ id: `int-${kind}`, kind, name: KIND_META[kind].title.sq, status: 'disconnected' as const, note: '' }];
     return { kind, items: items.map(normalize) };
   });
 }

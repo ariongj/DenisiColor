@@ -385,7 +385,7 @@ export default function Customers() {
                   ]}
                 />
                 {can('segments') && (
-                  <Link to="/admin/segmenti" className="hidden shrink-0 items-center gap-1 text-[13px] font-semibold text-ink-soft hover:text-ink sm:inline-flex">
+                  <Link to="/admin/segmentet" className="hidden shrink-0 items-center gap-1 text-[13px] font-semibold text-ink-soft hover:text-ink sm:inline-flex">
                     {t('manageSegments')} <ChevronRight className="h-3.5 w-3.5" />
                   </Link>
                 )}
@@ -432,7 +432,7 @@ export default function Customers() {
                     </span>
                   </p>
                   {can('segments') && (
-                    <Link to={`/admin/segmenti?id=${selectedSeg.id}`} className="shrink-0 pl-5 font-semibold text-ink underline underline-offset-2 hover:no-underline sm:pl-0">
+                    <Link to={`/admin/segmentet?id=${selectedSeg.id}`} className="shrink-0 pl-5 font-semibold text-ink underline underline-offset-2 hover:no-underline sm:pl-0">
                       {t('editSegment')}
                     </Link>
                   )}

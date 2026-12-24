@@ -1,6 +1,6 @@
 import { defineDict } from '@/i18n';
 
-/** Strings for the homepage section editor (/admin/prodavnica/editor, PDF pp.32–33). */
+/** Strings for the homepage section editor (/admin/dyqani/editori, PDF pp.32–33). */
 export const B = defineDict({
   me: {
     /* ---- page ---- */
@@ -222,7 +222,7 @@ export const B = defineDict({
     image: 'Slika',
     ctaLabel: 'Tekst dugmeta',
     href: 'Link',
-    hrefHint: 'Npr. /proizvodi, /kontakt ili /proizvodi/ndricim',
+    hrefHint: 'Npr. /produktet, /kontakt ili /produktet/ndricim',
     accentHint: 'Reči u {word} dobijaju akcenat u boji brenda',
     accentWord: 'zvjezdicama',
 
@@ -508,7 +508,7 @@ export const B = defineDict({
     image: 'Imazhi',
     ctaLabel: 'Teksti i butonit',
     href: 'Lidhja',
-    hrefHint: 'P.sh. /proizvodi, /kontakt ose /proizvodi/ndricim',
+    hrefHint: 'P.sh. /produktet, /kontakt ose /produktet/ndricim',
     accentHint: 'Fjalët mes {word} theksohen me ngjyrën e markës',
     accentWord: 'yjeve',
 
@@ -794,7 +794,7 @@ export const B = defineDict({
     image: 'Image',
     ctaLabel: 'Button label',
     href: 'Link',
-    hrefHint: 'e.g. /proizvodi, /kontakt or /proizvodi/ndricim',
+    hrefHint: 'e.g. /produktet, /kontakt or /produktet/ndricim',
     accentHint: 'Words in {word} get the brand-colour accent',
     accentWord: 'asterisks',
 

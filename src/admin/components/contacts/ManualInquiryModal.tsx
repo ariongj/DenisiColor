@@ -249,7 +249,7 @@ export function ManualInquiryModal({ open, onClose, onCreated }: { open: boolean
           <CSelect label={t('service')} value={form.service} onChange={set('service')}>
             <option value="">{t('serviceAny')}</option>
             {categories.map((c) => (
-              <option key={c.id} value={c.name.me}>
+              <option key={c.id} value={c.name.sq}>
                 {l(c.name)}
               </option>
             ))}

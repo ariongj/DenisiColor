@@ -22,7 +22,7 @@ export function shopHref(slug: string | null, params: URLSearchParams, patch: Re
     if (v) next.set(k, v);
   }
   const qs = next.toString();
-  return `/proizvodi${slug ? `/${slug}` : ''}${qs ? `?${qs}` : ''}`;
+  return `/produktet${slug ? `/${slug}` : ''}${qs ? `?${qs}` : ''}`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -48,7 +48,7 @@ export function CategoryBanner({ category, products, sale }: { category: Categor
       <div className="bg-stripes absolute inset-0 -z-10 opacity-70" />
       <div className={cn('container-x grid items-center pt-7 sm:pt-9', scene ? 'gap-3 lg:grid-cols-[1.1fr_1fr]' : 'gap-10 pb-12 sm:pb-14 lg:grid-cols-[1fr_auto]')}>
         <div className={cn('relative z-10', scene && 'lg:pb-14')}>
-          <Breadcrumbs tone="light" items={[{ label: ts('nav_products'), to: '/proizvodi' }, { label: l(category.name) }]} />
+          <Breadcrumbs tone="light" items={[{ label: ts('nav_products'), to: '/produktet' }, { label: l(category.name) }]} />
           <div className="mt-8 animate-fade-up sm:mt-14">
             <div className="eyebrow text-amber-400!">{l(category.tagline)}</div>
             <h1 className="display mt-3 text-[44px] uppercase leading-[0.98] text-white sm:text-[76px]">{l(category.name)}</h1>
@@ -122,7 +122,7 @@ export function AllHeader({ products, categories, sale, params }: { products: Pr
         <div className="bg-stripes absolute inset-0 -z-10 opacity-70" />
         <div className="container-x grid items-center gap-3 pt-7 sm:pb-24 sm:pt-9 lg:grid-cols-[1.05fr_1fr]">
           <div className={cn('relative z-10', !scene && 'pb-12')}>
-            <Breadcrumbs tone="light" items={sale ? [{ label: ts('nav_products'), to: '/proizvodi' }, { label: ts('sale') }] : [{ label: ts('nav_products') }]} />
+            <Breadcrumbs tone="light" items={sale ? [{ label: ts('nav_products'), to: '/produktet' }, { label: ts('sale') }] : [{ label: ts('nav_products') }]} />
             <div className="mt-8 animate-fade-up sm:mt-12">
               <div className="eyebrow text-amber-400!">{sale ? t('saleEyebrow') : t('catalog')}</div>
               <h1 className="display mt-3 text-[44px] leading-[1] text-white sm:text-[72px]">

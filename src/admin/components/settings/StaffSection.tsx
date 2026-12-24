@@ -554,7 +554,7 @@ export function StaffSection() {
           ))}
         </ul>
         <div className="mt-5 border-t border-line/70 pt-4">
-          <LinkRow icon={ScrollText} title={t('audit')} text={t('audit_d', { n: audit.length })} to="/admin/konfiguracija/aktiviteti" cta={t('openActivity')} />
+          <LinkRow icon={ScrollText} title={t('audit')} text={t('audit_d', { n: audit.length })} to="/admin/konfigurimet/aktiviteti" cta={t('openActivity')} />
         </div>
       </Panel>
 

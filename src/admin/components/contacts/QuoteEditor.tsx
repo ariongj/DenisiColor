@@ -349,9 +349,9 @@ export function QuoteEditor({ id, inquiryId }: { id: string; inquiryId?: string 
   if (!isNew && !saved) {
     return (
       <div className="animate-fade-in">
-        <PageHeader back="/admin/kontakti/ponude" breadcrumbs={[{ label: ta('nav_contacts'), to: '/admin/kontakti' }, { label: ta('nav_quotes'), to: '/admin/kontakti/ponude' }]} title={t('notFound')} />
+        <PageHeader back="/admin/kontaktet/ofertat" breadcrumbs={[{ label: ta('nav_contacts'), to: '/admin/kontaktet' }, { label: ta('nav_quotes'), to: '/admin/kontaktet/ofertat' }]} title={t('notFound')} />
         <Card>
-          <EmptyState icon={<FileText className="h-6 w-6" />} title={t('notFound')} text={t('notFoundText')} action={<Link to="/admin/kontakti/ponude" className="text-[13px] font-semibold text-ink underline underline-offset-2">{t('back')}</Link>} />
+          <EmptyState icon={<FileText className="h-6 w-6" />} title={t('notFound')} text={t('notFoundText')} action={<Link to="/admin/kontaktet/ofertat" className="text-[13px] font-semibold text-ink underline underline-offset-2">{t('back')}</Link>} />
         </Card>
       </div>
     );
@@ -404,7 +404,7 @@ export function QuoteEditor({ id, inquiryId }: { id: string; inquiryId?: string 
         db().logAudit({ action: 'status', object: 'inquiry', objectId: inquiry.id, detail: 'new → contacted' });
       }
       toast.success(t('savedNew', { number: q.number }));
-      navigate(`/admin/kontakti/ponude?id=${q.id}`, { replace: true });
+      navigate(`/admin/kontaktet/ofertat?id=${q.id}`, { replace: true });
       return;
     }
     if (!saved) return;
@@ -416,7 +416,7 @@ export function QuoteEditor({ id, inquiryId }: { id: string; inquiryId?: string 
     toast.success(bump ? t(resend ? 'savedResend' : 'saved', { v: next.version }) : t('savedSame'));
   };
   const discard = () => {
-    if (isNew) navigate(inquiry ? `/admin/kontakti?id=${inquiry.id}` : '/admin/kontakti/ponude');
+    if (isNew) navigate(inquiry ? `/admin/kontaktet?id=${inquiry.id}` : '/admin/kontaktet/ofertat');
     else if (saved) {
       setDraft(structuredClone(saved));
       setErrors({});
@@ -480,7 +480,7 @@ export function QuoteEditor({ id, inquiryId }: { id: string; inquiryId?: string 
     setStatus('converted', { orderId: d.id });
     db().logAudit({ action: 'convert', object: 'quote', objectId: saved.id, detail: `${saved.number} → ${d.number}` });
     toast.success(t('convertedToast', { number: d.number }));
-    navigate(`/admin/nacrti/${d.id}`);
+    navigate(`/admin/draftet/${d.id}`);
   };
   const remove = async () => {
     if (!saved) return;
@@ -488,7 +488,7 @@ export function QuoteEditor({ id, inquiryId }: { id: string; inquiryId?: string 
     if (!ok) return;
     db().remove('quotes', saved.id);
     toast.success(t('deleted'));
-    navigate('/admin/kontakti/ponude', { replace: true });
+    navigate('/admin/kontaktet/ofertat', { replace: true });
   };
 
   /* ---------------- header actions by state ---------------- */
@@ -529,7 +529,7 @@ export function QuoteEditor({ id, inquiryId }: { id: string; inquiryId?: string 
         </>
       )}
       {state === 'converted' && linkedDraft && (
-        <Link to={`/admin/nacrti/${linkedDraft.id}`} className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand-600 px-4 text-[13px] font-semibold text-white hover:bg-brand-700">
+        <Link to={`/admin/draftet/${linkedDraft.id}`} className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand-600 px-4 text-[13px] font-semibold text-white hover:bg-brand-700">
           <ShoppingBag className="h-4 w-4" /> {t('openDraft', { number: linkedDraft.number })}
         </Link>
       )}
@@ -551,8 +551,8 @@ export function QuoteEditor({ id, inquiryId }: { id: string; inquiryId?: string 
   return (
     <div className="animate-fade-in pb-24">
       <PageHeader
-        back="/admin/kontakti/ponude"
-        breadcrumbs={[{ label: ta('nav_contacts'), to: '/admin/kontakti' }, { label: ta('nav_quotes'), to: '/admin/kontakti/ponude' }, isNew ? t('newTitle') : saved!.number]}
+        back="/admin/kontaktet/ofertat"
+        breadcrumbs={[{ label: ta('nav_contacts'), to: '/admin/kontaktet' }, { label: ta('nav_quotes'), to: '/admin/kontaktet/ofertat' }, isNew ? t('newTitle') : saved!.number]}
         title={isNew ? t('newTitle') : saved!.number}
         badge={
           !isNew && (
@@ -682,7 +682,7 @@ export function QuoteEditor({ id, inquiryId }: { id: string; inquiryId?: string 
               <CInput label={t('email')} type="email" value={draft.customer.email} onChange={(e) => setCustomer('email', e.target.value)} disabled={locked} error={errors.email} />
               <CInput label={t('phone')} type="tel" value={draft.customer.phone} onChange={(e) => setCustomer('phone', e.target.value)} disabled={locked} />
               {inquiry && (
-                <Link to={`/admin/kontakti?id=${inquiry.id}`} className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-ink-soft underline decoration-ink/20 underline-offset-2 hover:text-ink">
+                <Link to={`/admin/kontaktet?id=${inquiry.id}`} className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-ink-soft underline decoration-ink/20 underline-offset-2 hover:text-ink">
                   {t('fromInquiry', { name: inquiry.name })} <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               )}

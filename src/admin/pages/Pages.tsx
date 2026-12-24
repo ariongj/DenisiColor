@@ -65,7 +65,7 @@ const T = defineDict({
     noFooterPerm: 'Promjena menija se odmah objavljuje — potrebna je dozvola za objavu.',
   },
   sq: {
-    description: 'Faqet informative — dërgesa, kushtet, reklamacionet, privatësia. Secila ka status, datë publikimi, shabllon dhe SEO, në tre gjuhë.',
+    description: 'Faqet informative — dërgesa, kushtet, reklamacionet, privatësia. Secila ka status, datë publikimi, shabllon dhe SEO, në shqip dhe anglisht.',
     newPage: 'Faqe e re',
     colPage: 'Faqja',
     colStatus: 'Statusi',
@@ -108,7 +108,7 @@ const T = defineDict({
     noFooterPerm: 'Ndryshimi i menusë publikohet menjëherë — kërkohet leje publikimi.',
   },
   en: {
-    description: 'Information pages — delivery, terms, returns, privacy. Each has a status, publish date, template and SEO, in three languages.',
+    description: 'Information pages — delivery, terms, returns, privacy. Each has a status, publish date, template and SEO, in Albanian and English.',
     newPage: 'New page',
     colPage: 'Page',
     colStatus: 'Status',
@@ -214,7 +214,7 @@ export default function Pages() {
     };
     upsertPage(copy);
     toast.success(t('duplicated'), { description: l(copy.title) });
-    navigate(`/admin/stranice/${copy.id}`);
+    navigate(`/admin/faqet/${copy.id}`);
   };
 
   const remove = async (p: PageX) => {
@@ -225,7 +225,7 @@ export default function Pages() {
   };
 
   const newBtn = canEdit && (
-    <ButtonLink to="/admin/stranice/novi" shape="rounded" size="sm" icon={<FilePlus2 className="h-4 w-4" />}>
+    <ButtonLink to="/admin/faqet/shto" shape="rounded" size="sm" icon={<FilePlus2 className="h-4 w-4" />}>
       {t('newPage')}
     </ButtonLink>
   );
@@ -272,7 +272,7 @@ export default function Pages() {
                 return (
                   <li
                     key={p.id}
-                    onClick={() => navigate(`/admin/stranice/${p.id}`)}
+                    onClick={() => navigate(`/admin/faqet/${p.id}`)}
                     className={cn('grid cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-4 py-3 transition-colors hover:bg-canvas/60 sm:px-5', COLS)}
                   >
                     <div className="flex min-w-0 items-center gap-3">
@@ -281,12 +281,12 @@ export default function Pages() {
                       </span>
                       <div className="min-w-0">
                         <div className="flex min-w-0 items-center gap-2">
-                          <Link to={`/admin/stranice/${p.id}`} onClick={(e) => e.stopPropagation()} className="truncate text-[14px] font-semibold text-ink hover:underline">
+                          <Link to={`/admin/faqet/${p.id}`} onClick={(e) => e.stopPropagation()} className="truncate text-[14px] font-semibold text-ink hover:underline">
                             {l(p.title)}
                           </Link>
                           <LangDots value={[p.title, p.body]} />
                         </div>
-                        <div className="mt-0.5 truncate font-mono text-[12px] text-muted">/stranica/{p.slug}</div>
+                        <div className="mt-0.5 truncate font-mono text-[12px] text-muted">/faqe/{p.slug}</div>
                       </div>
                     </div>
 
@@ -365,8 +365,8 @@ function RowActions({
     <ActionMenu
       label={ta('actions')}
       items={[
-        { label: te('viewOnSite'), icon: ExternalLink, onSelect: () => window.open(href(`/stranica/${p.slug}`), '_blank', 'noopener') },
-        { label: ta('edit'), icon: Pencil, onSelect: () => navigate(`/admin/stranice/${p.id}`) },
+        { label: te('viewOnSite'), icon: ExternalLink, onSelect: () => window.open(href(`/faqe/${p.slug}`), '_blank', 'noopener') },
+        { label: ta('edit'), icon: Pencil, onSelect: () => navigate(`/admin/faqet/${p.id}`) },
         ...(canFooter
           ? [
               inFooter
@@ -386,13 +386,13 @@ function ThemePages() {
   const t = useDict(T, 'admin');
   const te = useDict(ed, 'admin');
   const rows: { name: string; path: string; where: string; to: string }[] = [
-    { name: t('tp_home'), path: '/', where: t('w_editor'), to: '/admin/prodavnica/editor' },
-    { name: t('tp_about'), path: '/o-nama', where: t('w_settings'), to: '/admin/konfiguracija' },
-    { name: t('tp_contact'), path: '/kontakt', where: t('w_settings'), to: '/admin/konfiguracija' },
-    { name: t('tp_services'), path: '/usluge', where: t('w_models'), to: '/admin/modeli?model=cm-usluge' },
-    { name: t('tp_projects'), path: '/projekti', where: t('w_projects'), to: '/admin/projekti' },
-    { name: t('tp_blog'), path: '/savjeti', where: t('w_blog'), to: '/admin/savjeti' },
-    { name: `${t('tp_faq')} · ${t('faqWhere')}`, path: '/', where: t('w_models'), to: '/admin/modeli?model=cm-faq' },
+    { name: t('tp_home'), path: '/', where: t('w_editor'), to: '/admin/dyqani/editori' },
+    { name: t('tp_about'), path: '/rreth-nesh', where: t('w_settings'), to: '/admin/konfigurimet' },
+    { name: t('tp_contact'), path: '/kontakt', where: t('w_settings'), to: '/admin/konfigurimet' },
+    { name: t('tp_services'), path: '/sherbimet', where: t('w_models'), to: '/admin/modelet?model=cm-usluge' },
+    { name: t('tp_projects'), path: '/rreth-nesh', where: t('w_projects'), to: '/admin/projektet' },
+    { name: t('tp_blog'), path: '/keshilla', where: t('w_blog'), to: '/admin/blogu' },
+    { name: `${t('tp_faq')} · ${t('faqWhere')}`, path: '/', where: t('w_models'), to: '/admin/modelet?model=cm-faq' },
   ];
   return (
     <Card title={t('themePages')} description={t('themePagesText')} padded={false} className="mt-6 overflow-hidden">

@@ -48,7 +48,7 @@ export function ProductCard({ product, className, priority }: { product: Product
   const toggleWishlist = useUi((s) => s.toggleWishlist);
   const addToCart = useUi((s) => s.addToCart);
   const setCartOpen = useUi((s) => s.setCartOpen);
-  const href = `/proizvod/${product.slug}`;
+  const href = `/produkti/${product.slug}`;
   const quote = needsQuote(product);
   const simple = !quote && product.options.length === 0 && product.unit !== 'm2' && product.unit !== 'm';
   const swatches = product.options.find((o) => o.type === 'swatch');

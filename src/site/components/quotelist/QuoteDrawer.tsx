@@ -73,7 +73,7 @@ export function QuoteDrawer() {
           </span>
           <h3 className="mt-6 text-lg font-bold text-ink">{t('emptyTitle')}</h3>
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">{t('emptyText')}</p>
-          <Button variant="dark" className="mt-7" onClick={() => go('/proizvodi')}>
+          <Button variant="dark" className="mt-7" onClick={() => go('/produktet')}>
             {t('emptyCta')}
           </Button>
         </div>
@@ -88,7 +88,7 @@ export function QuoteDrawer() {
               <QuoteLine key={line.item.key} line={line} onNavigate={close} />
             ))}
           </div>
-          <button type="button" onClick={() => go('/proizvodi')} className="mt-1 inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink-soft underline decoration-ink/20 underline-offset-4 hover:text-ink">
+          <button type="button" onClick={() => go('/produktet')} className="mt-1 inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink-soft underline decoration-ink/20 underline-offset-4 hover:text-ink">
             {t('keepBrowsing')} <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>

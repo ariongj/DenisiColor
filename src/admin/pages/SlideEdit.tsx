@@ -31,12 +31,12 @@ import {
 } from '@/admin/components/store/placements';
 import { readTheme } from '@/admin/components/store/theme';
 
-const LIST = '/admin/prodavnica/slajdovi';
+const LIST = '/admin/dyqani/slajdet';
 const NEW_TITLE = { slide: 'newTitle_slide', banner: 'newTitle_banner', announcement: 'newTitle_announcement' } as const;
 
 export default function SlideEdit() {
   const { id = '' } = useParams();
-  const isNew = id === 'novi';
+  const isNew = id === 'shto';
   const [params] = useSearchParams();
   const placements = useDb((s) => s.placements);
   const saved = useMemo(() => (isNew ? null : ((placements.find((p) => p.id === id) as PlacementX | undefined) ?? null)), [placements, id, isNew]);
@@ -59,7 +59,7 @@ function NotFound() {
   const ta = useDict(adm, 'admin');
   return (
     <div>
-      <PageHeader back={LIST} breadcrumbs={[{ label: ta('nav_onlineStore'), to: '/admin/prodavnica' }, { label: ta('nav_slides'), to: LIST }]} title={t('notFound')} />
+      <PageHeader back={LIST} breadcrumbs={[{ label: ta('nav_onlineStore'), to: '/admin/dyqani' }, { label: ta('nav_slides'), to: LIST }]} title={t('notFound')} />
       <Card>
         <EmptyState
           icon={<SearchX className="h-6 w-6" />}
@@ -221,7 +221,7 @@ function Editor({ base, isNew }: { base: PlacementX; isNew: boolean }) {
     <div className="pb-28">
       <PageHeader
         back={listUrl}
-        breadcrumbs={[{ label: ta('nav_onlineStore'), to: '/admin/prodavnica' }, { label: ta('nav_slides'), to: listUrl }, isNew ? t(NEW_TITLE[kind]) : plain(l(draft.title)) || draft.name || ts('untitled')]}
+        breadcrumbs={[{ label: ta('nav_onlineStore'), to: '/admin/dyqani' }, { label: ta('nav_slides'), to: listUrl }, isNew ? t(NEW_TITLE[kind]) : plain(l(draft.title)) || draft.name || ts('untitled')]}
         title={<span className="line-clamp-2 break-words">{heading}</span>}
         badge={<StatePill state={state} />}
         actions={
@@ -352,7 +352,7 @@ function Editor({ base, isNew }: { base: PlacementX; isNew: boolean }) {
                   htmlFor="pl-offer"
                   aside={
                     offer && (
-                      <Link to={`/admin/ponude/${offer.id}`} className="inline-flex items-center gap-1 text-[12px] font-semibold text-muted hover:text-ink">
+                      <Link to={`/admin/ofertat/${offer.id}`} className="inline-flex items-center gap-1 text-[12px] font-semibold text-muted hover:text-ink">
                         {t('openOffer')} <ArrowUpRight className="h-3.5 w-3.5" />
                       </Link>
                     )
@@ -621,15 +621,15 @@ function Destination({ label, value, onChange, ctx }: { label: string; value: st
   const resolved = resolveHref(value, ctx, lang);
   const groups: { label: string; items: { href: string; label: string }[] }[] = [
     { label: t('dest_offers'), items: sortOffers(ctx.offers).filter((o) => offerState(o) !== 'expired').map((o) => ({ href: `/oferta/${o.slug}`, label: lt(o.name, lang) })) },
-    { label: t('dest_collections'), items: ctx.collections.map((c) => ({ href: `/kolekcija/${c.slug}`, label: `${lt(c.title, lang)}${c.published ? '' : ` ${t('unpublished')}`}` })) },
-    { label: t('dest_categories'), items: [...ctx.categories].sort((a, b) => a.order - b.order).map((c) => ({ href: `/proizvodi/${c.slug}`, label: lt(c.name, lang) })) },
-    { label: t('dest_pages'), items: ctx.pages.filter((p) => p.published).map((p) => ({ href: `/stranica/${p.slug}`, label: lt(p.title, lang) })) },
+    { label: t('dest_collections'), items: ctx.collections.map((c) => ({ href: `/koleksioni/${c.slug}`, label: `${lt(c.title, lang)}${c.published ? '' : ` ${t('unpublished')}`}` })) },
+    { label: t('dest_categories'), items: [...ctx.categories].sort((a, b) => a.order - b.order).map((c) => ({ href: `/produktet/${c.slug}`, label: lt(c.name, lang) })) },
+    { label: t('dest_pages'), items: ctx.pages.filter((p) => p.published).map((p) => ({ href: `/faqe/${p.slug}`, label: lt(p.title, lang) })) },
     {
       label: t('dest_other'),
       items: [
-        { href: '/proizvodi', label: t('dest_all') },
+        { href: '/produktet', label: t('dest_all') },
         { href: HOME_FORM_HREF, label: t('dest_measure') },
-        { href: '/usluge', label: t('dest_services') },
+        { href: '/sherbimet', label: t('dest_services') },
         { href: '/kontakt', label: t('dest_contact') },
       ],
     },

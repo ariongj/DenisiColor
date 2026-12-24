@@ -99,7 +99,7 @@ export default function Collections() {
     };
     upsert('collections', copy);
     toast.success(t('duplicated'), { description: l(copy.title) });
-    navigate(`/admin/kolekcije/${id}`);
+    navigate(`/admin/koleksionet/${id}`);
   };
   const del = async (c: Collection) => {
     const u = collectionUsage(c, { discounts, offers, menus });
@@ -120,8 +120,8 @@ export default function Collections() {
     toast.success(t('deleted'), { description: l(c.title) });
   };
   const menuFor = (c: Collection): MenuItem[] => [
-    { label: t('edit'), icon: Pencil, onSelect: () => navigate(`/admin/kolekcije/${c.id}`) },
-    { label: c.published ? t('viewOnSite') : t('previewOnSite'), icon: ExternalLink, onSelect: () => window.open(href(`/kolekcija/${c.slug}${c.published ? '' : '?preview=1'}`), '_blank', 'noopener') },
+    { label: t('edit'), icon: Pencil, onSelect: () => navigate(`/admin/koleksionet/${c.id}`) },
+    { label: c.published ? t('viewOnSite') : t('previewOnSite'), icon: ExternalLink, onSelect: () => window.open(href(`/koleksioni/${c.slug}${c.published ? '' : '?preview=1'}`), '_blank', 'noopener') },
     { label: t('duplicate'), icon: Copy, onSelect: () => duplicate(c), disabled: !canEdit, hint: t('noPerm') },
     { label: t('delete'), icon: Trash2, onSelect: () => del(c), danger: true, divider: true, disabled: !canDelete, hint: t('noPerm') },
   ];
@@ -129,12 +129,12 @@ export default function Collections() {
   return (
     <div className="animate-fade-in">
       <PageHeader
-        breadcrumbs={[{ label: ta('nav_products'), to: '/admin/proizvodi' }, ta('nav_collections')]}
+        breadcrumbs={[{ label: ta('nav_products'), to: '/admin/produktet' }, ta('nav_collections')]}
         title={ta('nav_collections')}
         description={t('description')}
         actions={
           canEdit && (
-            <ButtonLink to="/admin/kolekcije/novi" size="sm" shape="rounded" icon={<Plus className="h-4 w-4" />}>
+            <ButtonLink to="/admin/koleksionet/shto" size="sm" shape="rounded" icon={<Plus className="h-4 w-4" />}>
               {t('create')}
             </ButtonLink>
           )
@@ -161,7 +161,7 @@ export default function Collections() {
                 )
               ) : (
                 canEdit && (
-                  <ButtonLink to="/admin/kolekcije/novi" size="sm" shape="rounded" icon={<Plus className="h-4 w-4" />}>
+                  <ButtonLink to="/admin/koleksionet/shto" size="sm" shape="rounded" icon={<Plus className="h-4 w-4" />}>
                     {t('create')}
                   </ButtonLink>
                 )
@@ -185,15 +185,15 @@ export default function Collections() {
               </thead>
               <tbody>
                 {filtered.map(({ c, live, hidden, usage }) => (
-                  <tr key={c.id} onClick={() => navigate(`/admin/kolekcije/${c.id}`)} className="group cursor-pointer transition-colors hover:bg-canvas/70">
+                  <tr key={c.id} onClick={() => navigate(`/admin/koleksionet/${c.id}`)} className="group cursor-pointer transition-colors hover:bg-canvas/70">
                     <Td className="max-w-[340px]">
                       <span className="flex items-center gap-3">
                         <Thumb src={c.image} className="h-11 w-11 rounded-lg" />
                         <span className="min-w-0">
-                          <Link to={`/admin/kolekcije/${c.id}`} onClick={(e) => e.stopPropagation()} className="block truncate font-semibold text-ink group-hover:underline group-hover:underline-offset-2">
+                          <Link to={`/admin/koleksionet/${c.id}`} onClick={(e) => e.stopPropagation()} className="block truncate font-semibold text-ink group-hover:underline group-hover:underline-offset-2">
                             {l(c.title)}
                           </Link>
-                          <span className="block truncate font-mono text-[12px] text-muted">/kolekcija/{c.slug}</span>
+                          <span className="block truncate font-mono text-[12px] text-muted">/koleksioni/{c.slug}</span>
                         </span>
                       </span>
                     </Td>
@@ -228,7 +228,7 @@ export default function Collections() {
             <ul className="divide-y divide-line/70 md:hidden">
               {filtered.map(({ c, live, hidden }) => (
                 <li key={c.id} className="flex items-center gap-3 px-4 py-3.5">
-                  <Link to={`/admin/kolekcije/${c.id}`} className="flex min-w-0 flex-1 items-center gap-3">
+                  <Link to={`/admin/koleksionet/${c.id}`} className="flex min-w-0 flex-1 items-center gap-3">
                     <Thumb src={c.image} className="h-14 w-14 rounded-lg" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[14.5px] font-semibold text-ink">{l(c.title)}</span>

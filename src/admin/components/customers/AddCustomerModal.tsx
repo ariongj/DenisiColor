@@ -1,3 +1,4 @@
+import { activeLangCodes } from '@/i18n/active';
 import { useId, useState } from 'react';
 import { toast } from 'sonner';
 import { UserPlus } from 'lucide-react';
@@ -179,7 +180,7 @@ export function AddCustomerModal({ open, onClose, customers, cities, onCreated }
         <Input label={t('address')} value={f.address} onChange={(e) => set('address', e.target.value)} className="h-10! text-[14px]!" />
         <Input label={t('company')} value={f.company} onChange={(e) => set('company', e.target.value)} className="h-10! text-[14px]!" />
         <Select label={t('lang')} value={f.lang} onChange={(e) => set('lang', e.target.value as Lang)} className="h-10! text-[14px]!">
-          {(['sq', 'me', 'en'] as Lang[]).map((l) => (
+          {activeLangCodes().map((l) => (
             <option key={l} value={l}>
               {tx(`lang_${l}`)}
             </option>

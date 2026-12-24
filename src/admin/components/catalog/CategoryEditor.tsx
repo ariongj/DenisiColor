@@ -52,12 +52,12 @@ const T = defineDict({
     image: 'Fotografia kryesore',
     imageHint: 'Një foto vertikale (4:5) duket më mirë në faqen kryesore.',
     slug: 'Adresa (URL)',
-    slugAuto: 'Krijohet automatikisht nga emri në serbisht.',
+    slugAuto: 'Krijohet automatikisht nga emri në shqip.',
     slugManual: 'Adresa është vendosur manualisht.',
     slugRegen: 'Krijo nga emri',
     featured: 'Kategori e veçuar',
     featuredText: 'E shënon kategorinë si një nga ofertat kryesore.',
-    errName: 'Shkruani emrin në serbisht.',
+    errName: 'Shkruani emrin në shqip.',
     errSlug: 'Shkruani adresën e kategorisë.',
     errSlugTaken: 'Kjo adresë është tashmë e zënë.',
     saved: 'Kategoria u ruajt',
@@ -77,12 +77,12 @@ const T = defineDict({
     image: 'Cover photo',
     imageHint: 'A portrait photo (4:5) looks best on the homepage.',
     slug: 'Address (URL)',
-    slugAuto: 'Generated automatically from the Serbian name.',
+    slugAuto: 'Generated automatically from the Albanian name.',
     slugManual: 'The address was set manually.',
     slugRegen: 'Generate from name',
     featured: 'Featured category',
     featuredText: 'Marks the category as one of your main offers.',
-    errName: 'Enter the Serbian name.',
+    errName: 'Enter the Albanian name.',
     errSlug: 'Enter the category address.',
     errSlugTaken: 'This address is already taken.',
     saved: 'Category saved',
@@ -114,15 +114,15 @@ export function CategoryEditor({ open, category, onClose }: { open: boolean; cat
 
   const isNew = !category;
   const [draft, setDraft] = useState<Category>(() => (category ? structuredClone(category) : blank(categories.reduce((m, c) => Math.max(m, c.order), 0) + 1)));
-  const [slugAuto, setSlugAuto] = useState(() => !category || category.slug === slugify(category.name.me));
+  const [slugAuto, setSlugAuto] = useState(() => !category || category.slug === slugify(category.name.sq));
   const [touched, setTouched] = useState(false);
 
   const set = (patch: Partial<Category>) => setDraft((d) => ({ ...d, ...patch }));
-  const slug = slugAuto ? slugify(draft.name.me) : draft.slug;
+  const slug = slugAuto ? slugify(draft.name.sq) : draft.slug;
   const finalSlug = slugify(slug);
   const slugTaken = !!finalSlug && categories.some((c) => c.id !== draft.id && c.slug === finalSlug);
   const errors = {
-    name: !draft.name.me.trim() ? t('errName') : undefined,
+    name: !draft.name.sq.trim() ? t('errName') : undefined,
     slug: !finalSlug ? t('errSlug') : slugTaken ? t('errSlugTaken') : undefined,
   };
 
@@ -195,7 +195,7 @@ export function CategoryEditor({ open, category, onClose }: { open: boolean; cat
             >
               <span className="flex h-full shrink-0 items-center gap-1.5 border-r border-line bg-canvas/70 px-3 font-mono text-[12.5px] text-muted">
                 <Link2 className="h-3.5 w-3.5" />
-                /proizvodi/
+                /produktet/
               </span>
               <input
                 id={slugId}

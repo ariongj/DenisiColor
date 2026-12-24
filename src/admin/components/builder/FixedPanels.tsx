@@ -111,7 +111,7 @@ export function FixedPanel({ id }: { id: FixedId }) {
               ))}
             </ol>
           )}
-          <ButtonLink to="/admin/prodavnica/slajdovi" variant="outline" size="sm" shape="rounded" iconRight={<ArrowRight className="h-4 w-4" />} className="w-full">
+          <ButtonLink to="/admin/dyqani/slajdet" variant="outline" size="sm" shape="rounded" iconRight={<ArrowRight className="h-4 w-4" />} className="w-full">
             {t('manageSlides')}
           </ButtonLink>
         </Group>
@@ -125,9 +125,9 @@ export function FixedPanel({ id }: { id: FixedId }) {
         <Intro>{t('headerInfo')}</Intro>
         <Group title={t('manageIn')}>
           <div className="divide-y divide-line/70 overflow-hidden rounded-lg border border-line bg-white">
-            <LinkRow to="/admin/prodavnica" icon={Palette} label={t('lnkTheme')} meta={settings.companyName} />
-            <LinkRow to="/admin/meniji" icon={MenuIcon} label={t('lnkMainMenu')} meta={t('count_items', { n: menuCount('main') })} />
-            <LinkRow to="/admin/konfiguracija" icon={Globe} label={t('lnkLanguages')} meta="ME · SQ · EN" />
+            <LinkRow to="/admin/dyqani" icon={Palette} label={t('lnkTheme')} meta={settings.companyName} />
+            <LinkRow to="/admin/menute" icon={MenuIcon} label={t('lnkMainMenu')} meta={t('count_items', { n: menuCount('main') })} />
+            <LinkRow to="/admin/konfigurimet" icon={Globe} label={t('lnkLanguages')} meta="ME · SQ · EN" />
           </div>
         </Group>
       </div>
@@ -139,9 +139,9 @@ export function FixedPanel({ id }: { id: FixedId }) {
       <Intro>{t('footerInfo')}</Intro>
       <Group title={t('manageIn')}>
         <div className="divide-y divide-line/70 overflow-hidden rounded-lg border border-line bg-white">
-          <LinkRow to="/admin/meniji" icon={MenuIcon} label={t('lnkFooterMenu')} meta={t('count_items', { n: menuCount('footer') })} />
-          <LinkRow to="/admin/konfiguracija" icon={Phone} label={t('lnkContact')} meta={[settings.phone, settings.email].filter(Boolean).join(' · ')} />
-          <LinkRow to="/admin/konfiguracija" icon={MapPin} label={t('lnkLocations')} meta={settings.locations.map((x) => x.city).join(' · ')} />
+          <LinkRow to="/admin/menute" icon={MenuIcon} label={t('lnkFooterMenu')} meta={t('count_items', { n: menuCount('footer') })} />
+          <LinkRow to="/admin/konfigurimet" icon={Phone} label={t('lnkContact')} meta={[settings.phone, settings.email].filter(Boolean).join(' · ')} />
+          <LinkRow to="/admin/konfigurimet" icon={MapPin} label={t('lnkLocations')} meta={settings.locations.map((x) => x.city).join(' · ')} />
         </div>
       </Group>
     </div>

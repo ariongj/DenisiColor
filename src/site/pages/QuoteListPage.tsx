@@ -72,7 +72,7 @@ export default function QuoteListPage() {
                 <Button variant="ghost" onClick={clearAll} icon={<Trash2 className="h-4 w-4" />} className="text-ink-soft hover:text-brand-700 max-md:-ml-4">
                   {tq('clearAll')}
                 </Button>
-                <ButtonLink to="/proizvodi" variant="outline" iconRight={<ArrowRight className="h-4 w-4" />}>
+                <ButtonLink to="/produktet" variant="outline" iconRight={<ArrowRight className="h-4 w-4" />}>
                   {tq('keepBrowsing')}
                 </ButtonLink>
               </div>
@@ -129,7 +129,7 @@ function ListCard({ lines }: { lines: QuoteLineView[] }) {
         </AnimatePresence>
       </div>
       <footer className="border-t border-line bg-paper/60 px-5 py-3.5 sm:px-6">
-        <Link to="/proizvodi" className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-ink-soft hover:text-ink">
+        <Link to="/produktet" className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-ink-soft hover:text-ink">
           + {tq('keepBrowsing')}
         </Link>
       </footer>
@@ -409,7 +409,7 @@ function Success({ sent, onRestore }: { sent: Sent; onRestore: () => void }) {
         </div>
 
         <div className="flex flex-col gap-2 border-t border-line bg-paper/60 p-5 sm:flex-row sm:flex-wrap sm:items-center sm:px-8">
-          <ButtonLink to="/proizvodi" iconRight={<ArrowRight className="h-4 w-4" />}>
+          <ButtonLink to="/produktet" iconRight={<ArrowRight className="h-4 w-4" />}>
             {tq('backShop')}
           </ButtonLink>
           {waDigits(settings) && (
@@ -450,7 +450,7 @@ function Empty() {
           <Accent text={tq('emptyHeading')} />
         </h2>
         <p className="mt-4 text-[16px] leading-relaxed text-muted">{tq('emptyText')}</p>
-        <ButtonLink to="/proizvodi" size="lg" className="mt-8" icon={<PackageSearch className="h-4 w-4" />}>
+        <ButtonLink to="/produktet" size="lg" className="mt-8" icon={<PackageSearch className="h-4 w-4" />}>
           {tq('emptyCta')}
         </ButtonLink>
       </div>

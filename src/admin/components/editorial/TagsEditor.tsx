@@ -65,7 +65,7 @@ export function TagsEditor({ value, onChange, suggestions = [] }: { value: L10n[
               const incomplete = !tag.sq.trim() || !tag.en.trim();
               return (
                 <span
-                  key={`${tag.me}-${i}`}
+                  key={`${tag.sq}-${i}`}
                   className={cn(
                     'inline-flex items-center rounded-full text-[12.5px] font-semibold ring-1 transition-colors',
                     editing === i ? 'bg-ink text-paper ring-ink' : 'bg-sand text-ink-soft ring-transparent hover:ring-ink/20',

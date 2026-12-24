@@ -179,7 +179,7 @@ export function ShippingSection({ s, set, setExt, errors }: SecProps) {
             </div>
             {allow('discounts', 'view') && (
               <Link
-                to={rule ? `/admin/popusti/${rule.id}` : '/admin/popusti'}
+                to={rule ? `/admin/zbritjet/${rule.id}` : '/admin/zbritjet'}
                 className="ml-12 inline-flex h-8 shrink-0 items-center gap-1.5 self-start rounded-lg border border-ink/15 bg-white px-3 text-[12.5px] font-semibold text-ink transition-colors hover:border-ink/35 sm:ml-0 sm:self-center"
               >
                 {rule ? t('openRule') : ta('nav_discounts')}
@@ -193,7 +193,7 @@ export function ShippingSection({ s, set, setExt, errors }: SecProps) {
           title={t('pickup')}
           hint={t('pickup_h')}
           aside={
-            <Link to="/admin/konfiguracija/lokacionet" className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-ink-soft hover:text-ink">
+            <Link to="/admin/konfigurimet/lokacionet" className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-ink-soft hover:text-ink">
               {t('locations')} <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           }

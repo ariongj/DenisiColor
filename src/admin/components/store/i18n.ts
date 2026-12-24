@@ -590,7 +590,7 @@ export const SE = defineDict({
     preview: 'Preview',
     previewNote: 'Illustrated preview with the site’s styling. Photo and text adapt to every device.',
     reducedMotion: 'Reduced motion: animations are off',
-    needTitle: 'Enter a title (at least in Serbian).',
+    needTitle: 'Enter a title (at least in Albanian).',
     needImage: 'Add a desktop image.',
     savedDraftOnly: 'Saved as a draft — a manager approves publishing.',
     previewEmptyTitle: 'Your title here',

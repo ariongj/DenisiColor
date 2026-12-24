@@ -41,14 +41,14 @@ export function RecentOrders({ orders, unseen, className }: { orders: Order[]; u
   const t = useDict(D, 'admin');
   const lang = useLang('admin');
   const navigate = useNavigate();
-  const open = (o: Order) => navigate(`/admin/narudzbe/${o.id}`);
+  const open = (o: Order) => navigate(`/admin/porosite/${o.id}`);
 
   return (
     <Card
       className={className}
       title={t('recent_title')}
       description={unseen ? t('recent_unseen', { n: unseen }) : t('recent_all_seen')}
-      actions={<CardLink to="/admin/narudzbe">{t('all_orders')}</CardLink>}
+      actions={<CardLink to="/admin/porosite">{t('all_orders')}</CardLink>}
       padded={false}
     >
       {orders.length === 0 ? (
@@ -70,7 +70,7 @@ export function RecentOrders({ orders, unseen, className }: { orders: Order[]; u
               {orders.map((o) => (
                 <Tr key={o.id} onClick={() => open(o)} className="[&:last-child>td]:border-b-0">
                   <Td className="w-[130px]">
-                    <Link to={`/admin/narudzbe/${o.id}`} onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1.5 font-semibold tabular-nums text-ink hover:underline hover:underline-offset-4">
+                    <Link to={`/admin/porosite/${o.id}`} onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1.5 font-semibold tabular-nums text-ink hover:underline hover:underline-offset-4">
                       {o.number}
                       {!o.seen && (
                         <span className="h-1.5 w-1.5 rounded-full bg-ink" title={t('unseen')}>
@@ -102,7 +102,7 @@ export function RecentOrders({ orders, unseen, className }: { orders: Order[]; u
           <ul className="divide-y divide-line/70 md:hidden">
             {orders.map((o) => (
               <li key={o.id}>
-                <Link to={`/admin/narudzbe/${o.id}`} className="block px-4 py-3 transition-colors active:bg-[#f5f5f5]">
+                <Link to={`/admin/porosite/${o.id}`} className="block px-4 py-3 transition-colors active:bg-[#f5f5f5]">
                   <span className="flex items-baseline justify-between gap-3">
                     <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold tabular-nums text-ink">
                       {o.number}
@@ -145,7 +145,7 @@ export function TopProducts({ rows, products, periodLabel, linkable, className }
       className={className}
       title={t('top_title')}
       description={t('top_desc', { p: periodLabel })}
-      actions={linkable ? <CardLink to="/admin/proizvodi">{t('all_products')}</CardLink> : undefined}
+      actions={linkable ? <CardLink to="/admin/produktet">{t('all_products')}</CardLink> : undefined}
       padded={false}
     >
       {rows.length === 0 ? (
@@ -181,7 +181,7 @@ export function TopProducts({ rows, products, periodLabel, linkable, className }
             return (
               <li key={r.productId}>
                 {p && linkable ? (
-                  <Link to={`/admin/proizvodi/${p.id}`} className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-[#f7f7f7]">
+                  <Link to={`/admin/produktet/${p.id}`} className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-[#f7f7f7]">
                     {inner}
                   </Link>
                 ) : (

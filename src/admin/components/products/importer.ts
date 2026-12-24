@@ -118,9 +118,9 @@ export function validateRows(rows: string[][], mapping: MappedField[], products:
     const values = read(row, mapping);
     const errors: Issue[] = [];
     const warnings: Issue[] = [];
-    let name = values.name_me?.trim() ?? '';
-    if (!name && (values.name_sq || values.name_en)) {
-      name = (values.name_sq || values.name_en || '').trim();
+    let name = (values.name_sq || values.name_me || '').trim();
+    if (!name && values.name_en) {
+      name = values.name_en.trim();
       warnings.push({ code: 'nameFromOther' });
     }
     const sku = (values.sku ?? '').trim().toUpperCase();
@@ -169,7 +169,7 @@ export function validateRows(rows: string[][], mapping: MappedField[], products:
         warnings.push({ code: 'notPublishable' });
       }
     }
-    return { line, values, name: name || existing?.name.me || '', sku, price, categoryId, errors, warnings, existing, dupOfLine, action };
+    return { line, values, name: name || existing?.name.sq || '', sku, price, categoryId, errors, warnings, existing, dupOfLine, action };
   });
 }
 
@@ -196,13 +196,13 @@ export function buildProduct(row: ImportRow, opts: ImportOptions, categories: Ca
     const next: ProductX = {
       ...p,
       ...applyPricing(price, compare),
-      name: v.name_me ? { ...p.name, me: v.name_me.trim() } : p.name,
+      name: v.name_me ? { ...p.name, sq: v.name_me.trim() } : p.name,
       categoryId: row.categoryId || p.categoryId,
       updatedAt: now,
     };
     if (v.name_sq) next.name = { ...next.name, sq: v.name_sq.trim() };
     if (v.name_en) next.name = { ...next.name, en: v.name_en.trim() };
-    if (v.description) next.description = { ...p.description, me: v.description.trim() };
+    if (v.description) next.description = { ...p.description, sq: v.description.trim() };
     if (v.barcode) next.barcode = v.barcode.trim();
     if (n('cost') != null) next.cost = n('cost') as number;
     if (v.vendor) next.vendor = v.vendor.trim();
@@ -217,7 +217,7 @@ export function buildProduct(row: ImportRow, opts: ImportOptions, categories: Ca
   }
 
   const id = uid('p');
-  const name = { me: row.name, sq: v.name_sq?.trim() ?? '', en: v.name_en?.trim() ?? '' };
+  const name = { me: row.name, sq: row.name, en: v.name_en?.trim() ?? '' };
   const base: ProductX = {
     id,
     slug: uniqueSlug(slugify(row.name) || id, id, all),
@@ -225,7 +225,7 @@ export function buildProduct(row: ImportRow, opts: ImportOptions, categories: Ca
     categoryId: row.categoryId,
     name,
     short: { me: '', sq: '', en: '' },
-    description: { me: v.description?.trim() ?? '', sq: '', en: '' },
+    description: { me: v.description?.trim() ?? '', sq: v.description?.trim() ?? '', en: '' },
     ...applyPricing(n('price'), n('compareAt')),
     unit: unit ?? 'kom',
     ...(unit === 'm2' ? { packSize: 1 } : {}),

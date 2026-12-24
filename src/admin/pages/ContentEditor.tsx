@@ -308,7 +308,7 @@ export default function ContentEditor() {
   return (
     <div className="flex flex-col xl:-mb-10 xl:h-[calc(100dvh-6.5rem)] xl:min-h-[720px]">
       <PageHeader
-        breadcrumbs={[{ label: ta('nav_onlineStore'), to: '/admin/prodavnica' }, ta('nav_editor'), t('crumbHome')]}
+        breadcrumbs={[{ label: ta('nav_onlineStore'), to: '/admin/dyqani' }, ta('nav_editor'), t('crumbHome')]}
         title={
           <>
             {t('crumbHome')} <span className="font-normal text-ink/25">/</span> {hasChanges ? t('titleDraft') : t('titleLive')}

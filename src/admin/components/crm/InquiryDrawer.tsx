@@ -280,7 +280,7 @@ function Footer({ inquiry: q }: { inquiry: InquiryX }) {
             className="w-full"
             icon={<FileText className="h-4 w-4" />}
             disabled={!canQuote}
-            onClick={() => navigate(quote ? `/admin/kontakti/ponude?id=${quote.id}` : `/admin/kontakti/ponude?id=new&inquiry=${q.id}`)}
+            onClick={() => navigate(quote ? `/admin/kontaktet/ofertat?id=${quote.id}` : `/admin/kontaktet/ofertat?id=new&inquiry=${q.id}`)}
           >
             <span className="truncate">{quote ? t('openQuote', { number: quote.number }) : t('createQuote')}</span>
           </Button>
@@ -430,7 +430,7 @@ function Body({ inquiry: q, product, index, duplicateOf, onClose, onOpenInquiry 
           {(product || q.service || q.preferredDate || q.city) && (
             <div className={cn('divide-y divide-line/70 bg-canvas/30', message && 'border-t border-line/70')}>
               {product && (
-                <a href={href(`/proizvod/${product.slug}`)} target="_blank" rel="noreferrer" className="group flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-canvas">
+                <a href={href(`/produkti/${product.slug}`)} target="_blank" rel="noreferrer" className="group flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-canvas">
                   <Thumb src={product.images[0]} className="h-10 w-10 rounded-md" />
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-1.5 text-[11.5px] text-muted">
@@ -452,7 +452,7 @@ function Body({ inquiry: q, product, index, duplicateOf, onClose, onOpenInquiry 
       {/* Quote list lines (storefront "Lista e ofertës") and colour-studio picks */}
       <InquiryLinesBlock
         inquiry={q}
-        action={quotes.length === 0 ? { onClick: () => navigate(`/admin/kontakti/ponude?id=new&inquiry=${q.id}`), disabled: !can('quotes', 'edit'), title: can('quotes', 'edit') ? undefined : noPerm } : null}
+        action={quotes.length === 0 ? { onClick: () => navigate(`/admin/kontaktet/ofertat?id=new&inquiry=${q.id}`), disabled: !can('quotes', 'edit'), title: can('quotes', 'edit') ? undefined : noPerm } : null}
       />
       <InquiryColorsBlock inquiry={q} />
 
@@ -535,7 +535,7 @@ function Body({ inquiry: q, product, index, duplicateOf, onClose, onOpenInquiry 
               const who = staff.find((m) => m.id === b.staffId);
               return (
                 <li key={b.id}>
-                  <Link to={`/admin/termini?id=${b.id}`} className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-canvas/70">
+                  <Link to={`/admin/terminet?id=${b.id}`} className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-canvas/70">
                     <CalendarClock className="h-4 w-4 shrink-0 text-muted" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[13px] font-semibold text-ink">{dateTime(b.start, lang)}</span>
@@ -552,7 +552,7 @@ function Body({ inquiry: q, product, index, duplicateOf, onClose, onOpenInquiry 
             })}
             {quotes.map((x) => (
               <li key={x.id}>
-                <Link to={`/admin/kontakti/ponude?id=${x.id}`} className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-canvas/70">
+                <Link to={`/admin/kontaktet/ofertat?id=${x.id}`} className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-canvas/70">
                   <FileText className="h-4 w-4 shrink-0 text-muted" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[13px] font-semibold text-ink">

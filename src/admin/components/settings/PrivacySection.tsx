@@ -172,11 +172,11 @@ export function PrivacySection({ s, set, readOnly }: SecProps) {
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-1.5 pl-7 sm:pl-0">
-                  <a href={href(`/stranica/${p.slug}`)} target="_blank" rel="noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-semibold text-ink-soft hover:bg-ink/[0.05] hover:text-ink">
+                  <a href={href(`/faqe/${p.slug}`)} target="_blank" rel="noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-semibold text-ink-soft hover:bg-ink/[0.05] hover:text-ink">
                     {t('view')} <ExternalLink className="h-3 w-3" />
                   </a>
                   {allow('content', 'edit') && (
-                    <Link to={`/admin/stranice/${p.id}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-ink/15 bg-white px-3 text-[12.5px] font-semibold text-ink hover:border-ink/35">
+                    <Link to={`/admin/faqet/${p.id}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-ink/15 bg-white px-3 text-[12.5px] font-semibold text-ink hover:border-ink/35">
                       {t('edit')} <ArrowUpRight className="h-3.5 w-3.5 text-muted" />
                     </Link>
                   )}
@@ -197,7 +197,7 @@ export function PrivacySection({ s, set, readOnly }: SecProps) {
                 <p className="text-[12.5px] text-muted">{t('pixels_d')}</p>
               </div>
               {analytics && allow('integrations', 'view') && (
-                <Link to="/admin/integracije" className="inline-flex shrink-0 items-center gap-1.5 text-[12.5px] text-muted hover:text-ink">
+                <Link to="/admin/integrimet" className="inline-flex shrink-0 items-center gap-1.5 text-[12.5px] text-muted hover:text-ink">
                   {analytics.name}: <StateText tone={INT_TONE[analytics.status]}>{t(`st_${analytics.status}` as PrKey)}</StateText>
                   <ArrowUpRight className="h-3 w-3" />
                 </Link>
@@ -208,7 +208,7 @@ export function PrivacySection({ s, set, readOnly }: SecProps) {
                 <div className="text-[13.5px] font-semibold text-ink">{t('marketing')}</div>
                 <p className="text-[12.5px] text-muted">{t('marketing_d')}</p>
               </div>
-              <Link to="/admin/konfiguracija/checkout" className="inline-flex shrink-0 items-center gap-1.5 text-[12.5px] text-muted hover:text-ink">
+              <Link to="/admin/konfigurimet/checkout" className="inline-flex shrink-0 items-center gap-1.5 text-[12.5px] text-muted hover:text-ink">
                 <StateText tone={s.checkout.marketingOptIn ? 'ok' : 'off'}>{s.checkout.marketingOptIn ? ts('statusOn') : ts('statusOff')}</StateText>
                 <span>· {ts('sec_checkout')}</span>
                 <ArrowUpRight className="h-3 w-3" />

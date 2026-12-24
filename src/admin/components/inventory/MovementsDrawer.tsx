@@ -202,7 +202,7 @@ export function MovementsDrawer({
                   </Gate>
                 )}
                 {can('products') && (
-                  <ButtonLink to={`/admin/proizvodi/${p.id}`} onClick={onClose} variant="outline" size="sm" shape="rounded" icon={<ExternalLink className="h-4 w-4" />}>
+                  <ButtonLink to={`/admin/produktet/${p.id}`} onClick={onClose} variant="outline" size="sm" shape="rounded" icon={<ExternalLink className="h-4 w-4" />}>
                     {t('openProduct')}
                   </ButtonLink>
                 )}
@@ -219,7 +219,7 @@ export function MovementsDrawer({
                       <li key={o.id} className="flex items-center justify-between gap-3 bg-white px-3 py-2 text-[13px] first:rounded-t-lg last:rounded-b-lg">
                         <div className="min-w-0">
                           {can('orders') ? (
-                            <Link to={`/admin/narudzbe/${o.id}`} onClick={onClose} className="font-semibold text-ink hover:underline">
+                            <Link to={`/admin/porosite/${o.id}`} onClick={onClose} className="font-semibold text-ink hover:underline">
                               {o.number}
                             </Link>
                           ) : (
@@ -247,7 +247,7 @@ export function MovementsDrawer({
                     <li key={po.id} className="flex items-center justify-between gap-3 bg-white px-3 py-2 text-[13px] first:rounded-t-lg last:rounded-b-lg">
                       <div className="min-w-0">
                         {can('purchasing') ? (
-                          <Link to={`/admin/nabavke?id=${po.id}`} onClick={onClose} className="font-mono font-semibold text-ink hover:underline">
+                          <Link to={`/admin/furnizimet?id=${po.id}`} onClick={onClose} className="font-mono font-semibold text-ink hover:underline">
                             {po.number}
                           </Link>
                         ) : (

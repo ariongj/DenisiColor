@@ -291,7 +291,7 @@ export function PaymentsSection({ s, set, setExt, readOnly }: SecProps) {
               <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1.5">
                 {ext.payEnv === 'test' ? <StateText tone="test">{t('testMode')}</StateText> : <StateText tone="warn">{t('liveWarn')}</StateText>}
                 {seeLogs && integration && (
-                  <Link to="/admin/integracije" className="inline-flex items-center gap-1 text-[12.5px] text-muted hover:text-ink">
+                  <Link to="/admin/integrimet" className="inline-flex items-center gap-1 text-[12.5px] text-muted hover:text-ink">
                     {t('connection')}: <StateText tone={INT_TONE[integration.status]}>{t(`st_${integration.status}` as PKey)}</StateText>
                     <ArrowUpRight className="h-3 w-3" />
                   </Link>
@@ -381,7 +381,7 @@ export function PaymentsSection({ s, set, setExt, readOnly }: SecProps) {
                       <tr key={o.id} className="transition-colors hover:bg-[#fafafa]">
                         <td className="border-b border-line/60 py-2.5 pl-5 pr-3 font-mono text-[12px] text-ink-soft sm:pl-6">TX-{shortRef(o.id, 8)}</td>
                         <td className="border-b border-line/60 px-3 py-2.5">
-                          <Link to={`/admin/narudzbe/${o.id}`} className="inline-flex items-center gap-1.5 font-semibold text-ink hover:underline hover:underline-offset-2">
+                          <Link to={`/admin/porosite/${o.id}`} className="inline-flex items-center gap-1.5 font-semibold text-ink hover:underline hover:underline-offset-2">
                             <ReceiptText className="h-3.5 w-3.5 text-muted" /> {o.number}
                           </Link>
                         </td>

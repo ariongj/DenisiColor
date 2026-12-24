@@ -124,7 +124,7 @@ export default function Discounts() {
   }, [rows, orders]);
 
   /* ---------------------------- actions ---------------------------- */
-  const open = (d: Discount) => navigate(`/admin/popusti/${d.id}`);
+  const open = (d: Discount) => navigate(`/admin/zbritjet/${d.id}`);
   const setStatus = (d: Discount, status: Discount['status']) => {
     upsert('discounts', { ...d, status });
     toast.success(status === 'active' ? t('activated', { name: d.title }) : t('paused', { name: d.title }));
@@ -143,7 +143,7 @@ export default function Discounts() {
     };
     upsert('discounts', copy);
     toast.success(t('duplicated'), { description: copy.method === 'code' ? copy.code : copy.title });
-    navigate(`/admin/popusti/${id}`);
+    navigate(`/admin/zbritjet/${id}`);
   };
   const remove = async (d: Discount) => {
     if (!(await confirmDialog({ title: t('deleteTitle', { name: d.method === 'code' ? normalizeCode(d.code) : d.title }), text: t('deleteText'), confirmLabel: ta('delete'), danger: true }))) return;
@@ -187,7 +187,7 @@ export default function Discounts() {
     const offer = offerByDiscount.get(d.id);
     return (
       <div className="min-w-0">
-        <Link to={`/admin/popusti/${d.id}`} onClick={stop} className="block max-w-[300px] truncate font-semibold text-ink hover:underline hover:underline-offset-2">
+        <Link to={`/admin/zbritjet/${d.id}`} onClick={stop} className="block max-w-[300px] truncate font-semibold text-ink hover:underline hover:underline-offset-2">
           {d.method === 'code' ? <span className="font-mono tracking-wide">{normalizeCode(d.code) || '—'}</span> : d.title}
         </Link>
         <div className="mt-0.5 max-w-[300px] truncate text-[12.5px] text-muted">{d.method === 'code' ? d.title : l(d.publicTitle) || t('autoNoCode')}</div>
@@ -413,7 +413,7 @@ export default function Discounts() {
         onClose={() => setChooser(false)}
         onChoose={(k) => {
           setChooser(false);
-          navigate(`/admin/popusti/novi?lloji=${k}`);
+          navigate(`/admin/zbritjet/shto?lloji=${k}`);
         }}
       />
     </div>

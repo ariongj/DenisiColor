@@ -65,28 +65,28 @@ export function useMediaUsage() {
       if (!list.some((r) => r.kind === ref.kind && r.id === ref.id)) list.push(ref);
       map.set(key, list);
     };
-    for (const p of s.products) for (const u of p.images) add(u, { kind: 'product', id: p.id, name: p.name, to: `/admin/proizvodi/${p.id}` });
-    for (const c of s.categories) add(c.image, { kind: 'category', id: c.id, name: c.name, to: `/admin/kategorije?uredi=${c.id}` });
-    for (const c of s.collections) add(c.image, { kind: 'collection', id: c.id, name: c.title, to: `/admin/kolekcije/${c.id}` });
-    for (const h of s.home) walkStrings(h.data, (v) => isImage(v) && add(v, { kind: 'home', id: h.id, section: h.type, to: '/admin/prodavnica/editor' }));
+    for (const p of s.products) for (const u of p.images) add(u, { kind: 'product', id: p.id, name: p.name, to: `/admin/produktet/${p.id}` });
+    for (const c of s.categories) add(c.image, { kind: 'category', id: c.id, name: c.name, to: `/admin/kategorite?uredi=${c.id}` });
+    for (const c of s.collections) add(c.image, { kind: 'collection', id: c.id, name: c.title, to: `/admin/koleksionet/${c.id}` });
+    for (const h of s.home) walkStrings(h.data, (v) => isImage(v) && add(v, { kind: 'home', id: h.id, section: h.type, to: '/admin/dyqani/editori' }));
     // Unpublished homepage edits: only what is not already live in the same section
     for (const h of s.homeDraft ?? [])
       walkStrings(h.data, (v) => {
         if (!isImage(v)) return;
         const live = map.get(normUrl(v))?.some((r) => r.kind === 'home' && r.id === h.id);
-        if (!live) add(v, { kind: 'homeDraft', id: h.id, section: h.type, to: '/admin/prodavnica/editor' });
+        if (!live) add(v, { kind: 'homeDraft', id: h.id, section: h.type, to: '/admin/dyqani/editori' });
       });
     for (const p of s.placements) {
-      const ref: UsageRef = { kind: 'placement', id: p.id, label: p.name, name: p.title.me ? p.title : undefined, to: `/admin/prodavnica/slajdovi/${p.id}` };
+      const ref: UsageRef = { kind: 'placement', id: p.id, label: p.name, name: p.title.sq ? p.title : undefined, to: `/admin/dyqani/slajdet/${p.id}` };
       add(p.image, ref);
       add(p.imageMobile, ref);
     }
-    for (const o of s.offers) add(o.image, { kind: 'offer', id: o.id, name: o.name, to: `/admin/ponude/${o.id}` });
-    for (const p of s.projects) add(p.image, { kind: 'project', id: p.id, name: p.title, to: `/admin/projekti?id=${p.id}` });
-    for (const p of s.posts) add(p.cover, { kind: 'post', id: p.id, name: p.title, to: `/admin/savjeti/${p.id}` });
-    for (const p of s.pages as PageX[]) add(p.cover, { kind: 'page', id: p.id, name: p.title, to: `/admin/stranice/${p.id}` });
+    for (const o of s.offers) add(o.image, { kind: 'offer', id: o.id, name: o.name, to: `/admin/ofertat/${o.id}` });
+    for (const p of s.projects) add(p.image, { kind: 'project', id: p.id, name: p.title, to: `/admin/projektet?id=${p.id}` });
+    for (const p of s.posts) add(p.cover, { kind: 'post', id: p.id, name: p.title, to: `/admin/blogu/${p.id}` });
+    for (const p of s.pages as PageX[]) add(p.cover, { kind: 'page', id: p.id, name: p.title, to: `/admin/faqet/${p.id}` });
     for (const m of s.contentModels as ModelWithItems[])
-      for (const it of m.items ?? []) walkStrings(it.values, (v) => isImage(v) && add(v, { kind: 'model', id: `${m.id}:${it.id}`, name: m.name, to: `/admin/modeli?model=${m.id}` }));
+      for (const it of m.items ?? []) walkStrings(it.values, (v) => isImage(v) && add(v, { kind: 'model', id: `${m.id}:${it.id}`, name: m.name, to: `/admin/modelet?model=${m.id}` }));
     return map;
   }, [s]);
 }

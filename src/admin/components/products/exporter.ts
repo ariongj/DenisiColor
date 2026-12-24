@@ -17,7 +17,7 @@ export function exportProducts(products: ProductX[], opts: { t: T; l: (v: L10n) 
   const status = { active: t('st_active'), draft: t('st_draft'), archived: t('st_archived') };
 
   const head = [
-    t('exp_handle'), t('fld_sku'), t('fld_barcode'), t('fld_name_me'), t('fld_name_sq'), t('fld_name_en'), t('fld_category'), t('fld_vendor'), t('fld_tags'),
+    t('exp_handle'), t('fld_sku'), t('fld_barcode'), t('fld_name_me'), t('fld_name_en'), t('fld_category'), t('fld_vendor'), t('fld_tags'),
     t('fld_status'), t('fld_price'), t('fld_compareAt'), ...(withCost ? [t('fld_cost')] : []), t('fld_unit'), t('f_pack'), t('fld_stock'), t('exp_variants'),
     t('col_channels'), t('c_template'), t('fld_image'),
   ];
@@ -25,7 +25,7 @@ export function exportProducts(products: ProductX[], opts: { t: T; l: (v: L10n) 
     const { price, compareAt } = pricingOf(p);
     const c = cat.get(p.categoryId);
     return [
-      p.slug, p.sku, p.barcode ?? '', p.name.me, p.name.sq, p.name.en, c ? l(c.name) : '', p.vendor ?? '', (p.tags ?? []).join(', '),
+      p.slug, p.sku, p.barcode ?? '', p.name.sq, p.name.en, c ? l(c.name) : '', p.vendor ?? '', (p.tags ?? []).join(', '),
       status[p.status], dec(price), dec(compareAt), ...(withCost ? [dec(p.cost)] : []), p.unit, p.unit === 'm2' ? dec(p.packSize ?? null) : '',
       isTracked(p) ? p.stock : '', variantCount(p) || '', (p.channels ?? ['online']).join(' + '), p.template === 'quote' || p.quoteOnly ? t('tpl_quote') : t('tpl_standard'),
       p.images.join(' | '),
@@ -39,6 +39,6 @@ export function exportProducts(products: ProductX[], opts: { t: T; l: (v: L10n) 
 /** Empty template with the importer's column names (admin language). */
 export function downloadTemplate(t: T, lang: Lang) {
   const delimiter = lang === 'en' ? ',' : ';';
-  const head = [t('fld_name_me'), t('fld_name_sq'), t('fld_name_en'), t('fld_sku'), t('fld_barcode'), t('fld_category'), t('fld_price'), t('fld_compareAt'), t('fld_cost'), t('fld_stock'), t('fld_vendor'), t('fld_tags'), t('fld_description'), t('fld_image')];
+  const head = [t('fld_name_me'), t('fld_name_en'), t('fld_sku'), t('fld_barcode'), t('fld_category'), t('fld_price'), t('fld_compareAt'), t('fld_cost'), t('fld_stock'), t('fld_vendor'), t('fld_tags'), t('fld_description'), t('fld_image')];
   download('koncept-sablon-produkti.csv', `﻿${toCsv([head], delimiter)}`, 'text/csv;charset=utf-8');
 }

@@ -102,7 +102,7 @@ export type ItemError = 'label' | 'target' | 'url';
 
 export function itemErrors(it: Pick<MenuItem, 'label' | 'type' | 'target'>): ItemError[] {
   const out: ItemError[] = [];
-  if (!it.label.me.trim()) out.push('label');
+  if (!it.label.sq.trim()) out.push('label');
   if (it.type === 'url') {
     if (!validUrl(it.target)) out.push('url');
   } else if (!it.target.trim()) out.push('target');

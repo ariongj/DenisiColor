@@ -50,7 +50,7 @@ export function PurchaseOrderEditor({ id }: { id: string }) {
   const rows = useInventoryRows();
   const rowById = useMemo(() => new Map(rows.map((r) => [r.p.id, r])), [rows]);
 
-  const isNew = id === 'novi';
+  const isNew = id === 'shto';
   const saved = useMemo(() => purchaseOrders.find((x) => x.id === id), [purchaseOrders, id]);
   const canEdit = can('purchasing', 'edit');
   const canCost = can('purchasing', 'viewCost');
@@ -96,14 +96,14 @@ export function PurchaseOrderEditor({ id }: { id: string }) {
   if (!draft) {
     return (
       <div className="pb-16">
-        <PageHeader back="/admin/nabavke" breadcrumbs={[{ label: ta('nav_products'), to: '/admin/proizvodi' }, { label: ta('nav_purchasing'), to: '/admin/nabavke' }]} title={t('ed_notFound')} />
+        <PageHeader back="/admin/furnizimet" breadcrumbs={[{ label: ta('nav_products'), to: '/admin/produktet' }, { label: ta('nav_purchasing'), to: '/admin/furnizimet' }]} title={t('ed_notFound')} />
         <Card>
           <EmptyState
             icon={<FileQuestion className="h-6 w-6" />}
             title={t('ed_notFound')}
             text={t('ed_notFoundText')}
             action={
-              <ButtonLink to="/admin/nabavke" variant="outline" shape="rounded" size="sm">
+              <ButtonLink to="/admin/furnizimet" variant="outline" shape="rounded" size="sm">
                 {t('ed_backToList')}
               </ButtonLink>
             }
@@ -151,7 +151,7 @@ export function PurchaseOrderEditor({ id }: { id: string }) {
     };
     upsert('purchaseOrders', item);
     setShowErrors(false);
-    if (isNew) navigate(`/admin/nabavke?id=${item.id}`, { replace: true });
+    if (isNew) navigate(`/admin/furnizimet?id=${item.id}`, { replace: true });
     return item;
   };
 
@@ -160,7 +160,7 @@ export function PurchaseOrderEditor({ id }: { id: string }) {
     if (item) toast.success(isNew ? t('ed_created') : t('ed_saved'), { description: item.number });
   };
   const onDiscard = () => {
-    if (isNew) navigate('/admin/nabavke');
+    if (isNew) navigate('/admin/furnizimet');
     else if (saved) setDraft(saved);
     setShowErrors(false);
   };
@@ -181,7 +181,7 @@ export function PurchaseOrderEditor({ id }: { id: string }) {
     if (!ok) return;
     remove('purchaseOrders', saved.id);
     toast.success(t('ed_deleted'), { description: saved.number });
-    navigate('/admin/nabavke');
+    navigate('/admin/furnizimet');
   };
 
   /* ---------------- derived ---------------- */
@@ -209,7 +209,7 @@ export function PurchaseOrderEditor({ id }: { id: string }) {
     });
   })();
 
-  const crumbs = [{ label: ta('nav_products'), to: '/admin/proizvodi' }, { label: ta('nav_purchasing'), to: '/admin/nabavke' }, isNew ? t('po_new') : draft.number];
+  const crumbs = [{ label: ta('nav_products'), to: '/admin/produktet' }, { label: ta('nav_purchasing'), to: '/admin/furnizimet' }, isNew ? t('po_new') : draft.number];
 
   /* ---------------- header actions ---------------- */
   const receiveBlocked = dirty ? t('ed_saveFirst') : null;
@@ -310,7 +310,7 @@ export function PurchaseOrderEditor({ id }: { id: string }) {
   return (
     <div className="pb-28">
       <PageHeader
-        back="/admin/nabavke"
+        back="/admin/furnizimet"
         breadcrumbs={crumbs}
         title={isNew ? t('po_new') : draft.number}
         badge={

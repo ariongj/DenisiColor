@@ -172,12 +172,12 @@ function QuoteList() {
   return (
     <div className="animate-fade-in">
       <PageHeader
-        breadcrumbs={[{ label: ta('nav_contacts'), to: '/admin/kontakti' }, ta('nav_quotes')]}
+        breadcrumbs={[{ label: ta('nav_contacts'), to: '/admin/kontaktet' }, ta('nav_quotes')]}
         title={ta('nav_quotes')}
         description={t('desc')}
         actions={
           <span title={canCreate ? undefined : noPerm}>
-            <Button variant="primary" shape="rounded" size="sm" icon={<Plus className="h-4 w-4" />} disabled={!canCreate} onClick={() => navigate('/admin/kontakti/ponude?id=new')}>
+            <Button variant="primary" shape="rounded" size="sm" icon={<Plus className="h-4 w-4" />} disabled={!canCreate} onClick={() => navigate('/admin/kontaktet/ofertat?id=new')}>
               {t('newQuote')}
             </Button>
           </span>
@@ -240,9 +240,9 @@ function QuoteList() {
                   const left = daysLeft(x.validUntil, now);
                   const live = state === 'sent' || state === 'draft';
                   return (
-                    <Tr key={x.id} onClick={() => navigate(`/admin/kontakti/ponude?id=${x.id}`)}>
+                    <Tr key={x.id} onClick={() => navigate(`/admin/kontaktet/ofertat?id=${x.id}`)}>
                       <Td className="whitespace-nowrap">
-                        <Link to={`/admin/kontakti/ponude?id=${x.id}`} onClick={(e) => e.stopPropagation()} className="font-semibold text-ink hover:underline">
+                        <Link to={`/admin/kontaktet/ofertat?id=${x.id}`} onClick={(e) => e.stopPropagation()} className="font-semibold text-ink hover:underline">
                           {x.number}
                         </Link>
                         <div className="text-[12px] text-muted">
@@ -274,7 +274,7 @@ function QuoteList() {
             <ul className="divide-y divide-line/70 md:hidden">
               {list.map(({ x, state, total }) => (
                 <li key={x.id}>
-                  <Link to={`/admin/kontakti/ponude?id=${x.id}`} className="block px-4 py-3.5 active:bg-canvas">
+                  <Link to={`/admin/kontaktet/ofertat?id=${x.id}`} className="block px-4 py-3.5 active:bg-canvas">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <div className="truncate text-[14px] font-semibold text-ink">{x.customer.company || x.customer.name}</div>
@@ -305,7 +305,7 @@ function QuoteList() {
             <span>
               {t('note')}{' '}
               {can('offers', 'view') ? (
-                <Link to="/admin/ponude" className="inline-flex items-center gap-0.5 font-semibold text-ink-soft underline decoration-ink/20 underline-offset-2 hover:text-ink">
+                <Link to="/admin/ofertat" className="inline-flex items-center gap-0.5 font-semibold text-ink-soft underline decoration-ink/20 underline-offset-2 hover:text-ink">
                   {t('promoLink')}
                   <ArrowUpRight className="h-3 w-3" />
                 </Link>

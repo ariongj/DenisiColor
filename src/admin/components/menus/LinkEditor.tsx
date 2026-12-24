@@ -36,19 +36,19 @@ interface Opt {
 }
 
 const MAX_OPTS = 40;
-const QUICK_PATHS = ['/proizvodi', '/proizvodi?akcija=1', '/usluge', '/projekti', '/o-nama', '/savjeti', '/kontakt', HOME_FORM_HREF];
+const QUICK_PATHS = ['/produktet', '/produktet?akcija=1', '/sherbimet', '/rreth-nesh', '/rreth-nesh', '/keshilla', '/kontakt', HOME_FORM_HREF];
 
 function optionsFor(type: MenuItemType, src: LinkSources): Opt[] {
   const res = (id: string) => resolveLink({ type, target: id }, src);
   switch (type) {
     case 'page':
-      return (src.pages as PageX[]).map((p) => ({ id: p.id, title: p.title, sub: `/stranica/${p.slug}`, image: p.cover, res: res(p.id) }));
+      return (src.pages as PageX[]).map((p) => ({ id: p.id, title: p.title, sub: `/faqe/${p.slug}`, image: p.cover, res: res(p.id) }));
     case 'product':
-      return src.products.map((p) => ({ id: p.id, title: p.name, sub: `${p.sku} · /proizvod/${p.slug}`, image: p.images[0], res: res(p.id) }));
+      return src.products.map((p) => ({ id: p.id, title: p.name, sub: `${p.sku} · /produkti/${p.slug}`, image: p.images[0], res: res(p.id) }));
     case 'collection':
-      return src.collections.map((c) => ({ id: c.id, title: c.title, sub: `/kolekcija/${c.slug}`, image: c.image, res: res(c.id) }));
+      return src.collections.map((c) => ({ id: c.id, title: c.title, sub: `/koleksioni/${c.slug}`, image: c.image, res: res(c.id) }));
     case 'category':
-      return [...src.categories].sort((a, b) => a.order - b.order).map((c) => ({ id: c.id, title: c.name, sub: `/proizvodi/${c.slug}`, image: c.image, res: res(c.id) }));
+      return [...src.categories].sort((a, b) => a.order - b.order).map((c) => ({ id: c.id, title: c.name, sub: `/produktet/${c.slug}`, image: c.image, res: res(c.id) }));
     case 'offer':
       return src.offers.map((o) => ({ id: o.id, title: o.name, sub: `/oferta/${o.slug}`, image: o.image, res: res(o.id) }));
     default:
@@ -115,7 +115,7 @@ export function LinkEditor({
   };
   const pick = (o: Opt) => {
     // Fill the label from the destination while it is still empty or follows the previous destination's name.
-    const followsName = !draft.label.me.trim() || (entityTitle && sameL10n(draft.label, entityTitle));
+    const followsName = !draft.label.sq.trim() || (entityTitle && sameL10n(draft.label, entityTitle));
     patch({ target: o.id, ...(followsName ? { label: { ...o.title } } : {}) });
   };
   const apply = () => {

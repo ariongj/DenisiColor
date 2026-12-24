@@ -43,7 +43,7 @@ export function BuyBox({ cfg, category, onAdd, onQuote, ctaRef }: { cfg: Configu
     <div>
       <div className="flex items-center justify-between gap-4">
         {category ? (
-          <Link to={`/proizvodi/${category.slug}`} className="eyebrow hover:text-brand-800">
+          <Link to={`/produktet/${category.slug}`} className="eyebrow hover:text-brand-800">
             {l(category.name)}
           </Link>
         ) : (
@@ -488,7 +488,7 @@ function TrustRow({ warrantyYears }: { warrantyYears?: number }) {
     { icon: MessageCircle, title: t('trust_measure'), text: t('trust_measureText'), to: '/kontakt' },
     warrantyYears
       ? { icon: ShieldCheck, title: t('trust_warranty', { n: warrantyYears }), text: t('trust_warrantyText') }
-      : { icon: Building2, title: t('trust_b2b'), text: t('trust_b2bText'), to: '/usluge' },
+      : { icon: Building2, title: t('trust_b2b'), text: t('trust_b2bText'), to: '/sherbimet' },
     { icon: Truck, title: t('trust_delivery'), text: t('trust_deliveryText', { amount: money(settings.freeShippingThreshold, lang, { decimals: false }) }) },
     settings.payments.cod ? { icon: Banknote, title: t('trust_cod'), text: t('trust_codText') } : { icon: CreditCard, title: t('trust_bank'), text: t('trust_bankText') },
   ];

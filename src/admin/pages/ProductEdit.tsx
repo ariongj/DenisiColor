@@ -125,14 +125,14 @@ export default function ProductEdit() {
   if (id && !product) {
     return (
       <div>
-        <PageHeader back="/admin/proizvodi" breadcrumbs={[{ label: t('title'), to: '/admin/proizvodi' }, t('notFound')]} title={t('notFound')} />
+        <PageHeader back="/admin/produktet" breadcrumbs={[{ label: t('title'), to: '/admin/produktet' }, t('notFound')]} title={t('notFound')} />
         <Card>
           <EmptyState
             icon={<PackageSearch className="h-6 w-6" />}
             title={t('notFound')}
             text={t('notFoundText')}
             action={
-              <ButtonLink to="/admin/proizvodi" variant="outline" shape="rounded" size="sm">
+              <ButtonLink to="/admin/produktet" variant="outline" shape="rounded" size="sm">
                 {t('backToList')}
               </ButtonLink>
             }
@@ -168,7 +168,7 @@ function Editor({ source }: { source?: ProductX }) {
 
   const [original, setOriginal] = useState<Form>(() => formFrom(source, collections));
   const [form, setForm] = useState<Form>(original);
-  const autoFor = (p: ProductX) => !p.slug || p.slug === slugify(p.name.me);
+  const autoFor = (p: ProductX) => !p.slug || p.slug === slugify(p.name.sq);
   const [slugAuto, setSlugAuto] = useState(() => autoFor(original.p));
   const [tried, setTried] = useState(false);
   const [deleting, setDeleting] = useState<ProductX[]>([]);
@@ -199,7 +199,7 @@ function Editor({ source }: { source?: ProductX }) {
   const validate = (f: Form): Errors => {
     const p = compose(f);
     const e: Errors = {};
-    if (!p.name.me.trim()) e.name = t('e_name');
+    if (!p.name.sq.trim()) e.name = t('e_name');
     const own = p.sku.trim().toUpperCase();
     if (own && takenSkus.has(own)) e.sku = t('e_skuDup', { sku: p.sku.trim(), name: takenSkus.get(own) ?? '' });
     const vs = f.variants.map((v) => v.sku.trim().toUpperCase()).filter(Boolean);
@@ -245,7 +245,7 @@ function Editor({ source }: { source?: ProductX }) {
     const now = new Date().toISOString();
     const pid = next0.id || uid('p');
     const seo = { title: next0.seo?.title?.trim() || undefined, description: next0.seo?.description?.trim() || undefined };
-    const slug = uniqueSlug(slugify(next0.slug) || slugify(next0.name.me) || pid, pid, allProducts);
+    const slug = uniqueSlug(slugify(next0.slug) || slugify(next0.name.sq) || pid, pid, allProducts);
     const oldSlug = source?.slug;
     const redirects = [...(source?.redirects ?? [])];
     if (oldSlug && oldSlug !== slug && f.redirect && !redirects.includes(oldSlug)) redirects.push(oldSlug);
@@ -284,7 +284,7 @@ function Editor({ source }: { source?: ProductX }) {
     toast.success(isNew ? t('created') : t('saved'), { description: l(stored.name) });
     if (isNew) {
       bypass.current = true;
-      navigate(`/admin/proizvodi/${pid}`, { replace: true });
+      navigate(`/admin/produktet/${pid}`, { replace: true });
     }
   };
   const discard = () => {
@@ -354,7 +354,7 @@ function Editor({ source }: { source?: ProductX }) {
     const id = duplicateProduct(source.id);
     if (!id) return;
     toast.success(t('duplicated'), { description: l(source.name) });
-    navigate(`/admin/proizvodi/${id}`);
+    navigate(`/admin/produktet/${id}`);
   };
 
   /* ------------------------------ header ------------------------------ */
@@ -386,21 +386,21 @@ function Editor({ source }: { source?: ProductX }) {
       )}
     </span>
   );
-  const preview = useMemo<ProductX>(() => ({ ...composed, id: composed.id || 'preview', name: composed.name.me.trim() ? composed.name : { me: t('f_title'), sq: t('f_title'), en: t('f_title') } }), [composed, t]);
+  const preview = useMemo<ProductX>(() => ({ ...composed, id: composed.id || 'preview', name: composed.name.sq.trim() ? composed.name : { me: t('f_title'), sq: t('f_title'), en: t('f_title') } }), [composed, t]);
   const slugChanged = !isNew && !!source?.slug && slugify(form.p.slug) !== source.slug && !!slugify(form.p.slug);
 
   return (
     <div className="pb-28">
       <PageHeader
-        back="/admin/proizvodi"
-        breadcrumbs={[{ label: t('title'), to: '/admin/proizvodi' }, l(original.p.name) || t('newTitle')]}
+        back="/admin/produktet"
+        breadcrumbs={[{ label: t('title'), to: '/admin/produktet' }, l(original.p.name) || t('newTitle')]}
         title={<span className="line-clamp-2">{l(form.p.name) || t('newTitle')}</span>}
         badge={origStatus && <StatusLabel status={origStatus} />}
         description={headerDesc}
         actions={
           <>
             {!isNew && origStatus === 'active' && (
-              <a href={href(`/proizvod/${original.p.slug}`)} target="_blank" rel="noreferrer" className={buttonClass({ variant: 'outline', size: 'sm', shape: 'rounded' })}>
+              <a href={href(`/produkti/${original.p.slug}`)} target="_blank" rel="noreferrer" className={buttonClass({ variant: 'outline', size: 'sm', shape: 'rounded' })}>
                 <ExternalLink className="h-4 w-4" /> <span className="max-sm:sr-only">{t('viewOnSite')}</span>
               </a>
             )}
@@ -443,7 +443,7 @@ function Editor({ source }: { source?: ProductX }) {
                       label={t('f_title')}
                       required
                       value={form.p.name}
-                      onChange={(name) => setForm((f) => ({ ...f, p: { ...f.p, name, slug: slugAuto ? slugify(name.me) : f.p.slug } }))}
+                      onChange={(name) => setForm((f) => ({ ...f, p: { ...f.p, name, slug: slugAuto ? slugify(name.sq) : f.p.slug } }))}
                       className={cn(errors.name && '[&_input]:border-red-500 [&_input]:ring-4 [&_input]:ring-red-500/10')}
                     />
                     <FieldError>{errors.name}</FieldError>
@@ -512,7 +512,7 @@ function Editor({ source }: { source?: ProductX }) {
               }}
               onResetSlug={() => {
                 setSlugAuto(true);
-                setP({ slug: slugify(form.p.name.me) });
+                setP({ slug: slugify(form.p.name.sq) });
               }}
               onSeo={(seo) => setP({ seo })}
               redirectFrom={slugChanged ? source?.slug : undefined}
@@ -585,7 +585,7 @@ function Editor({ source }: { source?: ProductX }) {
         onDone={({ deleted }) => {
           if (source && deleted.includes(source.id)) {
             bypass.current = true;
-            navigate('/admin/proizvodi');
+            navigate('/admin/produktet');
             return;
           }
           const stored = useDb.getState().products.find((p) => p.id === source?.id) as ProductX | undefined;

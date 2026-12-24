@@ -106,7 +106,7 @@ function Palette({ onClose }: { onClose: () => void }) {
     const orderHit = (o: (typeof orders)[number], group: GroupId): Hit => ({
       key: `${group}:${o.id}`,
       group,
-      to: `/admin/narudzbe/${o.id}`,
+      to: `/admin/porosite/${o.id}`,
       title: o.number,
       sub: `${o.customer.firstName} ${o.customer.lastName} · ${money(o.total, lang)}`,
       meta: (
@@ -127,7 +127,7 @@ function Palette({ onClose }: { onClose: () => void }) {
     out.push(...screenHits(take(screens, (s) => `${t(s.label)} ${s.parent ? t(s.parent) : ''} ${s.to}`, 4)));
     if (can('products')) {
       for (const p of take(products, (p) => `${all(p.name)} ${p.sku} ${p.slug} ${p.vendor ?? ''} ${(p.tags ?? []).join(' ')}`)) {
-        out.push({ key: `p:${p.id}`, group: 'products', to: `/admin/proizvodi/${p.id}`, title: l(p.name), sub: p.sku, meta: priceText(p, lang, { value: p.salePrice ?? p.price }), img: p.images[0] });
+        out.push({ key: `p:${p.id}`, group: 'products', to: `/admin/produktet/${p.id}`, title: l(p.name), sub: p.sku, meta: priceText(p, lang, { value: p.salePrice ?? p.price }), img: p.images[0] });
       }
     }
     if (can('orders')) {
@@ -137,30 +137,30 @@ function Palette({ onClose }: { onClose: () => void }) {
       }
     }
     for (const c of take(customers, (c) => `${c.name} ${c.email} ${c.phone} ${c.city} ${c.company ?? ''}`)) {
-      out.push({ key: `c:${c.key}`, group: 'customers', to: `/admin/kupci?c=${encodeURIComponent(c.key)}`, title: c.name, sub: [c.email || c.phone, c.city].filter(Boolean).join(' · '), meta: money(c.spent, lang), avatar: initials(c.name) });
+      out.push({ key: `c:${c.key}`, group: 'customers', to: `/admin/klientet?c=${encodeURIComponent(c.key)}`, title: c.name, sub: [c.email || c.phone, c.city].filter(Boolean).join(' · '), meta: money(c.spent, lang), avatar: initials(c.name) });
     }
     if (can('collections')) {
       for (const c of take(collections, (c) => `${all(c.title)} ${c.slug}`)) {
-        out.push({ key: `col:${c.id}`, group: 'collections', to: `/admin/kolekcije/${c.id}`, title: l(c.title), sub: `/kolekcija/${c.slug}`, meta: c.published ? t('published') : t('draft'), img: c.image, icon: LayoutGrid });
+        out.push({ key: `col:${c.id}`, group: 'collections', to: `/admin/koleksionet/${c.id}`, title: l(c.title), sub: `/koleksioni/${c.slug}`, meta: c.published ? t('published') : t('draft'), img: c.image, icon: LayoutGrid });
       }
     }
     if (can('offers')) {
       for (const o of take(offers, (o) => `${all(o.name)} ${all(o.badge)} ${o.slug}`)) {
-        out.push({ key: `of:${o.id}`, group: 'offers', to: `/admin/ponude/${o.id}`, title: l(o.name), sub: l(o.badge), img: o.image, icon: Sparkles });
+        out.push({ key: `of:${o.id}`, group: 'offers', to: `/admin/ofertat/${o.id}`, title: l(o.name), sub: l(o.badge), img: o.image, icon: Sparkles });
       }
     }
     if (can('content')) {
       for (const p of take(pages, (p) => `${all(p.title)} ${p.slug}`)) {
-        out.push({ key: `pg:${p.id}`, group: 'pages', to: `/admin/stranice/${p.id}`, title: l(p.title), sub: `/stranica/${p.slug}`, meta: p.published ? t('published') : t('draft'), icon: FileText });
+        out.push({ key: `pg:${p.id}`, group: 'pages', to: `/admin/faqet/${p.id}`, title: l(p.title), sub: `/faqe/${p.slug}`, meta: p.published ? t('published') : t('draft'), icon: FileText });
       }
       for (const p of take(posts, (p) => `${all(p.title)} ${all(p.tag)} ${p.slug}`)) {
-        out.push({ key: `po:${p.id}`, group: 'blog', to: `/admin/savjeti/${p.id}`, title: l(p.title), sub: l(p.tag), img: p.cover, icon: Newspaper });
+        out.push({ key: `po:${p.id}`, group: 'blog', to: `/admin/blogu/${p.id}`, title: l(p.title), sub: l(p.tag), img: p.cover, icon: Newspaper });
       }
     }
     if (can('contacts')) {
       const sorted = [...inquiries].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
       for (const i of take(sorted, (i) => `${i.name} ${i.email ?? ''} ${i.phone} ${i.city ?? ''} ${i.company ?? ''} ${i.message}`)) {
-        out.push({ key: `inq:${i.id}`, group: 'contacts', to: `/admin/kontakti?id=${i.id}`, title: i.name, sub: i.message.replace(/\s+/g, ' ').slice(0, 90), meta: timeAgo(i.createdAt, lang), icon: Inbox });
+        out.push({ key: `inq:${i.id}`, group: 'contacts', to: `/admin/kontaktet?id=${i.id}`, title: i.name, sub: i.message.replace(/\s+/g, ' ').slice(0, 90), meta: timeAgo(i.createdAt, lang), icon: Inbox });
       }
     }
     return out;

@@ -344,7 +344,7 @@ export default function Appointments() {
         description={t('desc')}
         actions={
           <>
-            <ButtonLink to="/admin/termini/usluge" variant="outline" shape="rounded" size="sm" icon={<Settings2 className="h-4 w-4" />}>
+            <ButtonLink to="/admin/terminet/sherbimet" variant="outline" shape="rounded" size="sm" icon={<Settings2 className="h-4 w-4" />}>
               <span className="hidden sm:inline">{t('services')}</span>
               <span className="sm:hidden">{tadm('nav_services')}</span>
             </ButtonLink>
@@ -375,8 +375,8 @@ export default function Appointments() {
                 {s.id === 'pending' && <Clock className="h-3.5 w-3.5" />}
                 {s.label}
               </div>
-              <div className="mt-0.5 flex items-baseline gap-2">
-                <span className="text-[22px] font-bold tracking-tight text-ink tabular-nums">{s.value}</span>
+              <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2">
+                <span className="whitespace-nowrap text-[22px] font-bold tracking-tight text-ink tabular-nums">{s.value}</span>
                 <span className="truncate text-[12px] text-muted">{s.hint}</span>
               </div>
             </Tag>
@@ -388,8 +388,8 @@ export default function Appointments() {
       <Card padded={false} className="overflow-hidden">
         {/* Toolbar: week · view / location · staff · status · search (PDF p.46) */}
         <div className="space-y-2.5 border-b border-line/70 px-3 py-3 sm:px-4">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-2.5">
+          <div className="flex items-center justify-between gap-2 max-sm:flex-wrap">
+            <div className="flex min-w-0 items-center gap-2.5 max-sm:contents">
               <div className="flex shrink-0 items-center rounded-lg border border-line bg-white">
                 <button type="button" onClick={() => goWeek(-1)} aria-label={t('prev')} title={t('prev')} className="grid h-9 w-9 place-items-center rounded-l-lg text-ink-soft hover:bg-canvas hover:text-ink">
                   <ChevronLeft className="h-4 w-4" />
@@ -401,7 +401,7 @@ export default function Appointments() {
                   <ChevronRight className="h-4 w-4" />
                 </button>
               </div>
-              <h2 className="flex min-w-0 items-baseline gap-2 text-[15px] font-bold text-ink">
+              <h2 className="flex min-w-0 items-baseline gap-2 text-[15px] font-bold text-ink max-sm:order-last max-sm:w-full">
                 <span className="truncate">{weekLabel}</span>
                 <span className="hidden text-[12px] font-medium text-muted sm:inline">W{isoWeek(anchor)}</span>
               </h2>

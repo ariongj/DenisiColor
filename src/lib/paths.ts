@@ -10,7 +10,7 @@ export const BASENAME = BASE === '/' ? '/' : BASE.replace(/\/+$/, '');
 
 const isExternal = (p: string) => /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(p);
 
-/** App path → URL under the deployment base: href('/admin/faktura/o_1001') → '/Koncepti/admin/faktura/o_1001'. */
+/** App path → URL under the deployment base: href('/admin/fatura/o_1001') → '/Koncepti/admin/faktura/o_1001'. */
 export function href(path: string): string {
   if (!path || isExternal(path)) return path;
   if (BASE !== '/' && (path === BASENAME || path.startsWith(BASE))) return path; // already prefixed

@@ -138,7 +138,7 @@ export default function Categories() {
 
   const openEditor = (cat: Category | null) => setEditor((e) => ({ open: true, cat, key: e.key + 1 }));
 
-  // Deep link from the media library: /admin/kategorije?uredi=<id>
+  // Deep link from the media library: /admin/kategorite?uredi=<id>
   const editParam = params.get('uredi');
   useEffect(() => {
     if (!editParam) return;
@@ -178,6 +178,7 @@ export default function Categories() {
   return (
     <div className="animate-fade-in">
       <PageHeader
+        breadcrumbs={[ta('nav_products'), ta('nav_categories')]}
         title={t('title')}
         description={t('subtitle')}
         badge={<Badge tone="sand">{cats.length}</Badge>}
@@ -257,7 +258,7 @@ export default function Categories() {
                             {l(c.name)}
                           </button>
                           <a
-                            href={href(`/proizvodi/${c.slug}`)}
+                            href={href(`/produktet/${c.slug}`)}
                             target="_blank"
                             rel="noreferrer"
                             title={t('openOnSite')}

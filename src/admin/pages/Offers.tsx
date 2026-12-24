@@ -100,10 +100,10 @@ export default function Offers() {
   const canPublish = can('offers', 'publish');
   const menuFor = (o: Offer, state: OfferState): MenuItem[] => {
     const items: MenuItem[] = [
-      { label: ta('edit'), icon: Pencil, onSelect: () => navigate(`/admin/ponude/${o.id}`) },
+      { label: ta('edit'), icon: Pencil, onSelect: () => navigate(`/admin/ofertat/${o.id}`) },
       { label: t('a_viewPage'), icon: ExternalLink, onSelect: () => window.open(href(`/oferta/${o.slug}${state === 'active' ? '' : '?preview=1'}`), '_blank', 'noopener') },
     ];
-    if (can('offers', 'edit')) items.push({ label: ta('duplicate'), icon: Copy, onSelect: () => navigate(`/admin/ponude/${act.duplicate(o)}`) });
+    if (can('offers', 'edit')) items.push({ label: ta('duplicate'), icon: Copy, onSelect: () => navigate(`/admin/ofertat/${act.duplicate(o)}`) });
     if (state === 'active' || state === 'scheduled') items.push({ label: t('a_pause'), icon: Pause, divider: true, disabled: !canPublish, reason: t('noPublishPerm'), onSelect: () => act.setStatus(o, 'paused') });
     if (state === 'paused') items.push({ label: t('a_resume'), icon: Play, divider: true, disabled: !canPublish, reason: t('noPublishPerm'), onSelect: () => act.setStatus(o, 'active') });
     if (state === 'active' || state === 'paused')
@@ -120,7 +120,7 @@ export default function Offers() {
     return items;
   };
 
-  const open = (o: Offer) => navigate(`/admin/ponude/${o.id}`);
+  const open = (o: Offer) => navigate(`/admin/ofertat/${o.id}`);
   const filtersActive = !!q || tab !== 'all';
 
   const tabs: { id: Tab; label: string; count: number }[] = [
@@ -140,7 +140,7 @@ export default function Offers() {
         description={t('subtitle')}
         actions={
           can('offers', 'edit') && (
-            <ButtonLink to="/admin/ponude/novi" shape="rounded" size="sm" icon={<Plus className="h-4 w-4" />}>
+            <ButtonLink to="/admin/ofertat/shto" shape="rounded" size="sm" icon={<Plus className="h-4 w-4" />}>
               {t('create')}
             </ButtonLink>
           )
@@ -173,7 +173,7 @@ export default function Offers() {
                 </button>
               ) : (
                 can('offers', 'edit') && (
-                  <ButtonLink to="/admin/ponude/novi" shape="rounded" size="sm" icon={<Plus className="h-4 w-4" />}>
+                  <ButtonLink to="/admin/ofertat/shto" shape="rounded" size="sm" icon={<Plus className="h-4 w-4" />}>
                     {t('create')}
                   </ButtonLink>
                 )

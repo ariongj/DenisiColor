@@ -287,14 +287,14 @@ export function CustomerDrawer({
     type Item = { id: string; at: string; to: string; icon: ReactNode; kind: string; title: string; sub: string; status: ReactNode };
     const out: Item[] = [];
     for (const i of c.inquiries) {
-      out.push({ id: i.id, at: i.createdAt, to: `/admin/kontakti?id=${i.id}`, icon: <MessagesSquare className="h-4 w-4" />, kind: tc(`inq_${i.type}`), title: i.message, sub: date(i.createdAt, lang), status: <InquiryStatusBadge status={i.status} /> });
+      out.push({ id: i.id, at: i.createdAt, to: `/admin/kontaktet?id=${i.id}`, icon: <MessagesSquare className="h-4 w-4" />, kind: tc(`inq_${i.type}`), title: i.message, sub: date(i.createdAt, lang), status: <InquiryStatusBadge status={i.status} /> });
     }
     for (const b of c.bookings) {
-      out.push({ id: b.id, at: b.start, to: `/admin/termini?id=${b.id}`, icon: <CalendarDays className="h-4 w-4" />, kind: t('kind_booking'), title: `${svcName(b.serviceId)}${b.note ? ` — ${b.note}` : ''}`, sub: dateTime(b.start, lang), status: <BookingStatus status={b.status} /> });
+      out.push({ id: b.id, at: b.start, to: `/admin/terminet?id=${b.id}`, icon: <CalendarDays className="h-4 w-4" />, kind: t('kind_booking'), title: `${svcName(b.serviceId)}${b.note ? ` — ${b.note}` : ''}`, sub: dateTime(b.start, lang), status: <BookingStatus status={b.status} /> });
     }
     for (const q of c.quotes) {
       const total = q.lines.reduce((s, x) => s + x.price * x.qty, 0);
-      out.push({ id: q.id, at: q.createdAt, to: '/admin/kontakti/ponude', icon: <FileText className="h-4 w-4" />, kind: t('kind_quote'), title: `${q.number} · ${money(total, lang, { decimals: false })}`, sub: date(q.createdAt, lang), status: <QuoteStatus status={q.status} /> });
+      out.push({ id: q.id, at: q.createdAt, to: '/admin/kontaktet/ofertat', icon: <FileText className="h-4 w-4" />, kind: t('kind_quote'), title: `${q.number} · ${money(total, lang, { decimals: false })}`, sub: date(q.createdAt, lang), status: <QuoteStatus status={q.status} /> });
     }
     return out.sort((a, b) => b.at.localeCompare(a.at));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -406,7 +406,7 @@ export function CustomerDrawer({
                 </span>
               )}
               {segments.map((s) => (
-                <Link key={s.id} to={`/admin/segmenti?id=${s.id}`} onClick={onClose} className="inline-flex h-5 items-center gap-1 rounded-md bg-ink/[0.06] px-1.5 text-[11px] font-semibold text-ink-soft transition-colors hover:bg-ink/10 hover:text-ink">
+                <Link key={s.id} to={`/admin/segmentet?id=${s.id}`} onClick={onClose} className="inline-flex h-5 items-center gap-1 rounded-md bg-ink/[0.06] px-1.5 text-[11px] font-semibold text-ink-soft transition-colors hover:bg-ink/10 hover:text-ink">
                   <Users className="h-3 w-3" /> {l(s.name)}
                 </Link>
               ))}
@@ -611,7 +611,7 @@ export function CustomerDrawer({
                   const cancelled = o.status === 'cancelled';
                   return (
                     <li key={o.id}>
-                      <Link to={`/admin/narudzbe/${o.id}`} onClick={onClose} className="group flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-canvas/70">
+                      <Link to={`/admin/porosite/${o.id}`} onClick={onClose} className="group flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-canvas/70">
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="text-[13.5px] font-semibold text-ink">{o.number}</span>

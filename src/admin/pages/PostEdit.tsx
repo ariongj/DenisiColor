@@ -117,7 +117,7 @@ const blankPost = (): PostX => ({
 });
 
 export default function PostEdit() {
-  const { id = 'novi' } = useParams();
+  const { id = 'shto' } = useParams();
   return <PostEditor key={id} id={id} />;
 }
 
@@ -132,7 +132,7 @@ function PostEditor({ id }: { id: string }) {
   const navigate = useNavigate();
   const keyLabel = useSaveKeyLabel();
 
-  const isNew = id === 'novi';
+  const isNew = id === 'shto';
   const posts = useDb((s) => s.posts) as PostX[];
   const staff = useDb((s) => s.staff);
   const adminEmail = useDb((s) => s.settings.adminEmail);
@@ -152,26 +152,26 @@ function PostEditor({ id }: { id: string }) {
 
   const slugTaken = useMemo(() => !!draft.slug && posts.some((p) => p.id !== draft.id && p.slug === draft.slug), [posts, draft.slug, draft.id]);
   const errors = {
-    title: !draft.title.me.trim() ? te('titleRequired') : undefined,
+    title: !draft.title.sq.trim() ? te('titleRequired') : undefined,
     slug: !draft.slug.trim() ? te('slugRequired') : slugTaken ? te('slugTaken') : undefined,
   };
 
   /** Categories already used by other articles — one-click reuse keeps them consistent. */
   const knownCats = useMemo(() => {
     const seen = new Map<string, L10n>();
-    posts.forEach((p) => p.tag.me.trim() && !seen.has(p.tag.me.trim().toLowerCase()) && seen.set(p.tag.me.trim().toLowerCase(), p.tag));
+    posts.forEach((p) => p.tag.sq.trim() && !seen.has(p.tag.sq.trim().toLowerCase()) && seen.set(p.tag.sq.trim().toLowerCase(), p.tag));
     return [...seen.values()];
   }, [posts]);
   const authors = useMemo(() => Array.from(new Set(['Ekipi {shop}', ...staff.filter((s) => s.active).map((s) => s.name), ...posts.map((p) => p.author)].filter(Boolean))), [staff, posts]);
   const tagSuggestions = useMemo(() => Array.from(new Set(posts.flatMap((p) => p.tags ?? []))), [posts]);
 
-  const suggestedMinutes = readMinutesFor(draft.body.me);
-  const setTitle = (title: L10n) => patch(slugAuto ? { title, slug: slugify(title.me) } : { title });
+  const suggestedMinutes = readMinutesFor(draft.body.sq);
+  const setTitle = (title: L10n) => patch(slugAuto ? { title, slug: slugify(title.sq) } : { title });
 
   const save = () => {
     if (readOnly || (!dirty && !isNew)) return;
     const clean: PostX = { ...draft, slug: slugify(draft.slug), readMinutes: Math.max(1, Math.round(draft.readMinutes || 1)) };
-    if (!clean.title.me.trim() || !clean.slug || slugTaken) {
+    if (!clean.title.sq.trim() || !clean.slug || slugTaken) {
       setShowErrors(true);
       toast.error(te('fixErrors'));
       return;
@@ -181,7 +181,7 @@ function PostEditor({ id }: { id: string }) {
     toast.success(isNew ? t('created') : t('saved'));
     if (isNew) {
       allowNav();
-      navigate(`/admin/savjeti/${clean.id}`, { replace: true });
+      navigate(`/admin/blogu/${clean.id}`, { replace: true });
     }
   };
   useSaveShortcut(save);
@@ -193,7 +193,7 @@ function PostEditor({ id }: { id: string }) {
     deletePost(draft.id);
     toast.success(te('deletedToast', { name }));
     allowNav();
-    navigate('/admin/savjeti');
+    navigate('/admin/blogu');
   };
 
   if (!isNew && !source) {
@@ -204,7 +204,7 @@ function PostEditor({ id }: { id: string }) {
           title={te('notFound')}
           text={te('notFoundText')}
           action={
-            <ButtonLink to="/admin/savjeti" variant="dark" shape="rounded" size="sm">
+            <ButtonLink to="/admin/blogu" variant="dark" shape="rounded" size="sm">
               {te('backToList')}
             </ButtonLink>
           }
@@ -213,13 +213,13 @@ function PostEditor({ id }: { id: string }) {
     );
   }
 
-  const url = `/savjeti/${draft.slug || '…'}`;
+  const url = `/keshilla/${draft.slug || '…'}`;
 
   return (
     <div className="pb-24">
       <PageHeader
-        back="/admin/savjeti"
-        breadcrumbs={[ta('nav_content'), { label: ta('nav_blog'), to: '/admin/savjeti' }, isNew ? t('newPost') : l(draft.title)]}
+        back="/admin/blogu"
+        breadcrumbs={[ta('nav_content'), { label: ta('nav_blog'), to: '/admin/blogu' }, isNew ? t('newPost') : l(draft.title)]}
         title={l(draft.title) || t('newPost')}
         badge={<StatusPill state={isNew ? 'draft' : contentState(source!, source!.publishedAt)} />}
         description={
@@ -309,11 +309,11 @@ function PostEditor({ id }: { id: string }) {
             fallbackTitle={l(draft.title) || t('newPost')}
             fallbackDescription={l(draft.excerpt)}
             domain={adminEmail.split('@')[1] || BRAND.domain}
-            path={['savjeti', draft.slug]}
+            path={['keshilla', draft.slug]}
             readOnly={readOnly}
             slugField={
               <SlugField
-                prefix="/savjeti/"
+                prefix="/keshilla/"
                 value={draft.slug}
                 onChange={(slug) => {
                   setSlugAuto(false);
@@ -321,10 +321,10 @@ function PostEditor({ id }: { id: string }) {
                 }}
                 onBlur={() => patch({ slug: slugify(draft.slug) })}
                 auto={slugAuto}
-                canRegenerate={!readOnly && !!draft.title.me.trim() && draft.slug !== slugify(draft.title.me)}
+                canRegenerate={!readOnly && !!draft.title.sq.trim() && draft.slug !== slugify(draft.title.sq)}
                 onRegenerate={() => {
                   setSlugAuto(true);
-                  patch({ slug: slugify(draft.title.me) });
+                  patch({ slug: slugify(draft.title.sq) });
                 }}
                 error={slugTaken || showErrors ? errors.slug : undefined}
               />
@@ -367,10 +367,10 @@ function PostEditor({ id }: { id: string }) {
                 <div className="mt-2 flex flex-wrap items-center gap-1">
                   <span className="mr-0.5 text-xs text-muted">{t('quickPick')}</span>
                   {knownCats.map((tag) => {
-                    const on = tag.me === draft.tag.me;
+                    const on = tag.sq === draft.tag.sq;
                     return (
                       <button
-                        key={tag.me}
+                        key={tag.sq}
                         type="button"
                         onClick={() => patch({ tag: { ...tag } })}
                         className={cn('rounded-md px-2 py-0.5 text-[12px] font-semibold transition-colors', on ? 'bg-ink text-white' : 'text-ink-soft ring-1 ring-inset ring-line hover:bg-white hover:text-ink')}

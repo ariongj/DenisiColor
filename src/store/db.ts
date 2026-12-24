@@ -6,6 +6,7 @@ import type {
   PaymentMethod, Post, Product, Project, ReturnRequest, ReturnStatus, Settings,
 } from '@/lib/types';
 import { createSeed, DB_VERSION } from '@/data/seed';
+import { withCurrentPaths } from '@/lib/legacyPaths';
 import { priceCart, variantImage } from '@/lib/pricing';
 import { refundForLines } from '@/lib/orders';
 import { checkBooking, type BookingConflict } from '@/lib/bookings';
@@ -187,7 +188,7 @@ function labelOf(item: unknown): string | undefined {
   for (const k of ['number', 'code', 'title', 'name', 'customerName']) {
     const v = o?.[k];
     if (typeof v === 'string' && v) return v;
-    if (v && typeof v === 'object' && typeof (v as L10n).me === 'string') return (v as L10n).me;
+    if (v && typeof v === 'object' && typeof (v as L10n).me === 'string') return (v as L10n).sq || (v as L10n).me;
   }
   return undefined;
 }
@@ -341,13 +342,13 @@ export const useDb = create<DbStore>()(
           const action: AuditAction = !prev ? 'create' : prev.status !== 'archived' && p.status === 'archived' ? 'archive' : prev.status !== 'active' && p.status === 'active' ? 'publish' : 'update';
           return {
             products: upsertIn(s.products, { ...p, updatedAt: new Date().toISOString() }),
-            audit: pushAudit(s, { action, object: 'product', objectId: p.id, detail: p.name.me }),
+            audit: pushAudit(s, { action, object: 'product', objectId: p.id, detail: p.name.sq }),
           };
         }),
       deleteProduct: (id) =>
         set((s) => {
           const p = s.products.find((x) => x.id === id);
-          return { products: s.products.filter((x) => x.id !== id), audit: p ? pushAudit(s, { action: 'delete', object: 'product', objectId: id, detail: p.name.me }) : s.audit };
+          return { products: s.products.filter((x) => x.id !== id), audit: p ? pushAudit(s, { action: 'delete', object: 'product', objectId: id, detail: p.name.sq }) : s.audit };
         }),
       duplicateProduct: (id) => {
         const src = get().products.find((p) => p.id === id);
@@ -362,7 +363,7 @@ export const useDb = create<DbStore>()(
           sold: 0,
           createdAt: new Date().toISOString(),
         };
-        set((s) => ({ products: [copy, ...s.products], audit: pushAudit(s, { action: 'create', object: 'product', objectId: copy.id, detail: copy.name.me }) }));
+        set((s) => ({ products: [copy, ...s.products], audit: pushAudit(s, { action: 'create', object: 'product', objectId: copy.id, detail: copy.name.sq }) }));
         return copy.id;
       },
 
@@ -720,7 +721,8 @@ export const useDb = create<DbStore>()(
 
       resetDemo: () => set({ ...createSeed() }),
       // Older backups miss the CMS v2 lists — fill them from fresh demo data.
-      importDb: (db) => {
+      importDb: (backup) => {
+        const db = withCurrentPaths(backup);
         const seed = createSeed();
         set({ ...seed, ...db, settings: { ...seed.settings, ...db.settings }, version: DB_VERSION });
       },
@@ -730,8 +732,8 @@ export const useDb = create<DbStore>()(
       version: DB_VERSION,
       storage: createJSONStorage(() => safeStorage),
       partialize: (s) => Object.fromEntries(DATA_KEYS.map((k) => [k, s[k]])) as unknown as DbStore,
-      // Any schema change → start from fresh demo data.
-      migrate: () => createSeed() as unknown as DbStore,
+      // v1 → v2: only the addresses changed, so keep what was entered. Anything else → fresh demo data.
+      migrate: (old, from) => (from === 1 && old ? withCurrentPaths(old) : createSeed()) as unknown as DbStore,
     },
   ),
 );

@@ -38,7 +38,7 @@ export function ProductScene({ scene, drift, links = true, className }: { scene:
       {scene.back === 'glow' && <span className="scene-back scene-glow" aria-hidden />}
       {scene.pieces.map((p, i) => {
         const product = p.id ? products.find((x) => x.id === p.id) : undefined;
-        const to = links ? (product ? `/proizvod/${product.slug}` : p.to) : undefined;
+        const to = links ? (product ? `/produkti/${product.slug}` : p.to) : undefined;
         const pic = <img src={`${import.meta.env.BASE_URL}images/boom/${p.img}.webp`} alt="" draggable={false} />;
         return (
           <div key={i} className="scene-piece" style={{ '--x': p.x, '--y': p.y, '--size': p.size, '--rot': `${p.rot ?? 0}deg`, '--d': p.d ?? 0.6, '--i': i } as CSSProperties}>

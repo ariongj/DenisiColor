@@ -85,7 +85,7 @@ export function Recommendation({ plans, labels }: { plans: RoomPlan[]; labels: R
                 <AdImage src={product?.images[0]} small alt="" className="h-12 w-12 shrink-0 rounded-lg ring-1 ring-line" />
                 <div className="min-w-0">
                   {product ? (
-                    <Link to={`/proizvod/${product.slug}`} className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink hover:text-brand-700">
+                    <Link to={`/produkti/${product.slug}`} className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink hover:text-brand-700">
                       {l(product.name)}
                     </Link>
                   ) : (

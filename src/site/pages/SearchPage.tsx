@@ -79,7 +79,7 @@ const T = defineDict({
     browse: 'Shfletoni *kategoritë*',
     allProducts: 'Të gjitha produktet',
     noTitle: 'Nuk gjetëm *asgjë*',
-    noText: 'Për „{q}“ aktualisht nuk kemi produkt. Kontrolloni drejtshkrimin ose provoni një term më të përgjithshëm — kërkimi kupton shqip, serbisht dhe anglisht.',
+    noText: 'Për „{q}“ aktualisht nuk kemi produkt. Kontrolloni drejtshkrimin ose provoni një term më të përgjithshëm — kërkimi kupton shqip dhe anglisht.',
     tryPopular: 'Provoni një nga kërkimet popullore',
     bestsellers: 'Klientët më shpesh *zgjedhin*',
     related: 'Mund t’ju *interesojë* edhe',
@@ -114,7 +114,7 @@ const T = defineDict({
     browse: 'Browse by *category*',
     allProducts: 'All products',
     noTitle: 'We found *nothing*',
-    noText: 'We don’t have anything for “{q}” right now. Check the spelling or try a broader term — search understands Albanian, Serbian and English.',
+    noText: 'We don’t have anything for “{q}” right now. Check the spelling or try a broader term — search understands Albanian and English.',
     tryPopular: 'Try one of these popular searches',
     bestsellers: 'Customer *favourites*',
     related: 'You may *also like*',
@@ -322,7 +322,7 @@ export default function SearchPage() {
                 </Chip>
               ))}
               {activeCat && (
-                <Link to={`/proizvodi/${activeCat.slug}`} className="ml-1 inline-flex shrink-0 items-center gap-1 text-[13.5px] font-semibold text-brand-700 hover:text-brand-800">
+                <Link to={`/produktet/${activeCat.slug}`} className="ml-1 inline-flex shrink-0 items-center gap-1 text-[13.5px] font-semibold text-brand-700 hover:text-brand-800">
                   {t('wholeCategory')} <ArrowUpRight className="h-4 w-4" />
                 </Link>
               )}
@@ -385,7 +385,7 @@ export default function SearchPage() {
               <h2 className="display text-[30px] leading-[1.05] text-ink sm:text-[40px]">
                 <Accent text={t('browse')} />
               </h2>
-              <Link to="/proizvodi" className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-semibold text-ink hover:text-brand-700">
+              <Link to="/produktet" className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-semibold text-ink hover:text-brand-700">
                 {t('allProducts')} <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

@@ -56,7 +56,7 @@ export function StatusBreakdown({ byStatus, periodLabel, linkable, className }: 
             return (
               <li key={k}>
                 {linkable ? (
-                  <Link to={`/admin/narudzbe?status=${k}`} className="group flex items-center gap-2 rounded-lg px-2 py-[7px] transition-colors hover:bg-[#f5f5f5] focus-visible:bg-[#f5f5f5] focus-visible:outline-none">
+                  <Link to={`/admin/porosite?status=${k}`} className="group flex items-center gap-2 rounded-lg px-2 py-[7px] transition-colors hover:bg-[#f5f5f5] focus-visible:bg-[#f5f5f5] focus-visible:outline-none">
                     {row}
                   </Link>
                 ) : (

@@ -57,14 +57,14 @@ type N = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
  *  `act`: a button pressed on arrival so the page shows something. */
 const STEPS: { path: string; sel?: string; act?: string; n: N }[] = [
   { path: '/', n: 1 },
-  { path: '/proizvod/jakne-pune-softshell', sel: '[data-tour="options"]', n: 2 },
-  { path: '/proizvod/jakne-pune-softshell', sel: '[data-tour="quote"]', n: 3 },
+  { path: '/produkti/jakne-pune-softshell', sel: '[data-tour="options"]', n: 2 },
+  { path: '/produkti/jakne-pune-softshell', sel: '[data-tour="quote"]', n: 3 },
   { path: '/', sel: '[data-tour="whatsapp"]', n: 4 },
   { path: '/ngjyra', sel: '[data-tour="studio"]', act: '[data-tour="studio-scheme"]', n: 5 },
   { path: '/ndricimi', sel: '[data-tour="planner"]', act: '[data-tour="planner-example"]', n: 6 },
   { path: '/admin', sel: 'main', n: 7 },
-  { path: '/admin/kontakti/ponude?id=q-032', sel: 'main', n: 8 },
-  { path: '/admin/prodavnica/editor', sel: 'main', n: 9 },
+  { path: '/admin/kontaktet/ofertat?id=q-032', sel: 'main', n: 8 },
+  { path: '/admin/dyqani/editori', sel: 'main', n: 9 },
   { path: '/', n: 10 },
 ];
 

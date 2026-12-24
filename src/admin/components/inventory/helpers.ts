@@ -61,10 +61,10 @@ export function docTarget(
 ): { to: string; module: Module } | null {
   if (!ref) return null;
   const order = ctx.orders.find((o) => o.number === ref);
-  if (order) return { to: `/admin/narudzbe/${order.id}`, module: 'orders' };
+  if (order) return { to: `/admin/porosite/${order.id}`, module: 'orders' };
   const po = ctx.purchaseOrders.find((x) => x.number === ref);
-  if (po) return { to: `/admin/nabavke?id=${po.id}`, module: 'purchasing' };
-  if (ctx.returns.some((r) => r.number === ref)) return { to: '/admin/povrati', module: 'returns' };
+  if (po) return { to: `/admin/furnizimet?id=${po.id}`, module: 'purchasing' };
+  if (ctx.returns.some((r) => r.number === ref)) return { to: '/admin/kthimet', module: 'returns' };
   return null;
 }
 

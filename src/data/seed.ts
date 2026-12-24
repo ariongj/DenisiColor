@@ -9,7 +9,7 @@ import {
 } from './cms';
 
 /** Bump to force every browser to reload fresh demo data. */
-export const DB_VERSION = 1;
+export const DB_VERSION = 2;
 
 /** Bundled graphics exposed in the CMS media library (product photos are added from the catalogue). */
 const IMAGE_PATHS = [

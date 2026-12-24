@@ -1,3 +1,4 @@
+import { activeLangCodes } from '@/i18n/active';
 import { useEffect, useId, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { toast } from 'sonner';
@@ -247,7 +248,7 @@ function RuleRow({ rule, onChange, onRemove, count, cities, tags, disabled, canR
         <div className="relative sm:col-start-3 sm:row-start-1">
           {rule.field === 'lang' ? (
             <select value={rule.value} disabled={disabled} onChange={(e) => onChange({ ...rule, value: e.target.value })} aria-label={tx('f_lang')} className={cn(ctl, 'cursor-pointer appearance-none border-line')}>
-              {(['me', 'sq', 'en'] as const).map((x) => (
+              {activeLangCodes().map((x) => (
                 <option key={x} value={x}>
                   {tx(`lang_${x}`)}
                 </option>
@@ -294,7 +295,7 @@ export function SegmentEditor({ id, customers, now }: { id: string; customers: C
   const upsert = useDb((s) => s.upsert);
   const remove = useDb((s) => s.remove);
   const usageMap = useSegmentUsage();
-  const isNew = id === 'novi';
+  const isNew = id === 'shto';
   const stored = segments.find((s) => s.id === id);
   const original = useMemo(() => (isNew ? blankSegment() : stored ? structuredClone(stored) : null), [isNew, stored]);
   const [draft, setDraft] = useState<Segment | null>(original);
@@ -318,8 +319,8 @@ export function SegmentEditor({ id, customers, now }: { id: string; customers: C
   if (!draft || !original) {
     return (
       <div>
-        <PageHeader back="/admin/segmenti" breadcrumbs={[{ label: ta('nav_customers'), to: '/admin/kupci' }, { label: ta('nav_segments'), to: '/admin/segmenti' }]} title={t('notFound')} description={t('notFoundText')} />
-        <Button variant="outline" shape="rounded" size="sm" onClick={() => navigate('/admin/segmenti')}>
+        <PageHeader back="/admin/segmentet" breadcrumbs={[{ label: ta('nav_customers'), to: '/admin/klientet' }, { label: ta('nav_segments'), to: '/admin/segmentet' }]} title={t('notFound')} description={t('notFoundText')} />
+        <Button variant="outline" shape="rounded" size="sm" onClick={() => navigate('/admin/segmentet')}>
           {t('backToList')}
         </Button>
       </div>
@@ -348,10 +349,10 @@ export function SegmentEditor({ id, customers, now }: { id: string; customers: C
     const next: Segment = { ...draft, id: draft.id || uid('seg'), name, rules: draft.rules.map((r) => ({ ...r, value: String(r.value).trim().replace(',', '.') })) };
     upsert('segments', next);
     toast.success(isNew ? t('created') : t('saved'), { description: l(name) });
-    if (isNew) navigate(`/admin/segmenti?id=${next.id}`, { replace: true });
+    if (isNew) navigate(`/admin/segmentet?id=${next.id}`, { replace: true });
   };
   const discard = () => {
-    if (isNew) navigate('/admin/segmenti');
+    if (isNew) navigate('/admin/segmentet');
     else setDraft(original);
     setTried(false);
   };
@@ -359,20 +360,20 @@ export function SegmentEditor({ id, customers, now }: { id: string; customers: C
     const copy: Segment = { ...structuredClone(original), id: uid('seg'), name: { me: original.name.me + t('copySuffix'), sq: original.name.sq + t('copySuffix'), en: original.name.en + t('copySuffix') } };
     upsert('segments', copy);
     toast.success(t('duplicated'));
-    navigate(`/admin/segmenti?id=${copy.id}`);
+    navigate(`/admin/segmentet?id=${copy.id}`);
   };
   const del = async () => {
     if (!(await confirmDialog({ title: t('deleteTitle', { name: l(original.name) }), text: t('deleteText'), confirmLabel: t('delete'), danger: true }))) return;
     remove('segments', original.id);
     toast.success(t('deleted'), { description: l(original.name) });
-    navigate('/admin/segmenti');
+    navigate('/admin/segmentet');
   };
 
   return (
     <div className="pb-28">
       <PageHeader
-        back="/admin/segmenti"
-        breadcrumbs={[{ label: ta('nav_customers'), to: '/admin/kupci' }, { label: ta('nav_segments'), to: '/admin/segmenti' }, isNew ? t('newTitle') : l(original.name)]}
+        back="/admin/segmentet"
+        breadcrumbs={[{ label: ta('nav_customers'), to: '/admin/klientet' }, { label: ta('nav_segments'), to: '/admin/segmentet' }, isNew ? t('newTitle') : l(original.name)]}
         title={displayName}
         actions={
           !isNew && (
@@ -495,7 +496,7 @@ export function SegmentEditor({ id, customers, now }: { id: string; customers: C
                 <ul className="divide-y divide-line/70">
                   {members.slice(0, 6).map((c) => (
                     <li key={c.key}>
-                      <Link to={`/admin/kupci?c=${encodeURIComponent(c.key)}`} className="flex items-center gap-2.5 px-5 py-2.5 transition-colors hover:bg-canvas/70">
+                      <Link to={`/admin/klientet?c=${encodeURIComponent(c.key)}`} className="flex items-center gap-2.5 px-5 py-2.5 transition-colors hover:bg-canvas/70">
                         <Avatar name={c.name} size="sm" />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1.5">
@@ -516,7 +517,7 @@ export function SegmentEditor({ id, customers, now }: { id: string; customers: C
             </div>
             {!isNew && !dirty && members.length > 0 && (
               <div className="flex flex-wrap gap-2 border-t border-line/70 px-5 py-3">
-                <Button variant="outline" shape="rounded" size="xs" icon={<Users className="h-3.5 w-3.5" />} onClick={() => navigate(`/admin/kupci?segment=${draft.id}`)}>
+                <Button variant="outline" shape="rounded" size="xs" icon={<Users className="h-3.5 w-3.5" />} onClick={() => navigate(`/admin/klientet?segment=${draft.id}`)}>
                   {t('openList')}
                 </Button>
                 <Gate allowed={canExport} reason={tx('noPermission')}>
@@ -533,7 +534,7 @@ export function SegmentEditor({ id, customers, now }: { id: string; customers: C
               <ul className="space-y-2">
                 {usage.discounts.map((d) => (
                   <li key={d.id}>
-                    <Link to={`/admin/popusti/${d.id}`} className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 -mx-2 text-[13.5px] transition-colors hover:bg-canvas">
+                    <Link to={`/admin/zbritjet/${d.id}`} className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 -mx-2 text-[13.5px] transition-colors hover:bg-canvas">
                       <BadgePercent className="h-4 w-4 shrink-0 text-muted" />
                       <span className="min-w-0 flex-1 truncate font-medium text-ink">{d.title}</span>
                       <span className="shrink-0 text-[12px] text-muted">{t('discount')}</span>
@@ -542,7 +543,7 @@ export function SegmentEditor({ id, customers, now }: { id: string; customers: C
                 ))}
                 {usage.offers.map((o) => (
                   <li key={o.id}>
-                    <Link to={`/admin/ponude/${o.id}`} className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 -mx-2 text-[13.5px] transition-colors hover:bg-canvas">
+                    <Link to={`/admin/ofertat/${o.id}`} className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 -mx-2 text-[13.5px] transition-colors hover:bg-canvas">
                       <Megaphone className="h-4 w-4 shrink-0 text-muted" />
                       <span className="min-w-0 flex-1 truncate font-medium text-ink">{l(o.name)}</span>
                       <span className="shrink-0 text-[12px] text-muted">{t('offer')}</span>

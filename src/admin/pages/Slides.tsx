@@ -9,7 +9,8 @@ import {
 import { Button } from '@/components/ui/Button';
 import { Select, Switch } from '@/components/ui/Field';
 import { Badge, EmptyState, Tabs, plain } from '@/components/ui/misc';
-import { Card, PageHeader, Table, Td, Th, Thumb, confirmDialog } from '@/admin/components/kit';
+import { Card, PageHeader, Table, Td, Th, confirmDialog } from '@/admin/components/kit';
+import { SlideThumb } from '@/admin/components/store/SlideThumb';
 import { adm, langShort } from '@/admin/i18n';
 import { LANGS, lt, useDict, useLang } from '@/i18n';
 import { useActiveLangs } from '@/i18n/active';
@@ -172,7 +173,7 @@ export default function Slides() {
       : {};
 
   /* ---------------- actions ---------------- */
-  const editUrl = (id: string) => `/admin/prodavnica/slajdovi/${id}`;
+  const editUrl = (id: string) => `/admin/dyqani/slajdet/${id}`;
   const label = (p: Placement) => plain(lt(p.title, lang)) || p.name || ts('untitled');
   const setStatus = (p: Placement, active: boolean) => {
     upsert('placements', { ...p, status: active ? 'active' : 'draft' });
@@ -198,7 +199,7 @@ export default function Slides() {
     { label: ts('viewOnSite'), icon: ExternalLink, onSelect: () => window.open(href(POSITION_PATH[r.p.position]), '_blank', 'noopener') },
     { label: ts('delete'), icon: Trash2, onSelect: () => del(r.p), danger: true, divider: true, disabledReason: canDelete ? undefined : ts('noPermDelete') },
   ];
-  const addNew = () => navigate(`/admin/prodavnica/slajdovi/novi?lloji=${kind}${position !== 'all' ? `&pozicioni=${position}` : ''}`);
+  const addNew = () => navigate(`/admin/dyqani/slajdet/shto?lloji=${kind}${position !== 'all' ? `&pozicioni=${position}` : ''}`);
   const stop = (e: { stopPropagation: () => void }) => e.stopPropagation();
 
   /* ---------------- render helpers ---------------- */
@@ -210,7 +211,7 @@ export default function Slides() {
       <span className="block min-w-0 truncate">
         <span className="text-muted">{ts(`link_${r.link.type}` as 'link_offer')} / </span>
         {r.offer ? (
-          <Link to={`/admin/ponude/${r.offer.id}`} onClick={stop} className="font-medium text-ink hover:underline hover:underline-offset-2">
+          <Link to={`/admin/ofertat/${r.offer.id}`} onClick={stop} className="font-medium text-ink hover:underline hover:underline-offset-2">
             {r.link.label}
           </Link>
         ) : (
@@ -230,7 +231,7 @@ export default function Slides() {
         <Megaphone className="h-4 w-4" />
       </span>
     ) : (
-      <Thumb src={r.p.image} className={cn('rounded-md!', big ? 'h-12! w-[76px]!' : 'h-10! w-16!')} />
+      <SlideThumb slide={r.p} className={cn('rounded-md!', big ? 'h-12! w-[76px]!' : 'h-10! w-16!')} />
     );
   const Missing = ({ r }: { r: Row }) =>
     r.missing ? (
@@ -266,7 +267,7 @@ export default function Slides() {
   return (
     <div className="pb-24">
       <PageHeader
-        breadcrumbs={[{ label: ta('nav_onlineStore'), to: '/admin/prodavnica' }, ta('nav_slides')]}
+        breadcrumbs={[{ label: ta('nav_onlineStore'), to: '/admin/dyqani' }, ta('nav_slides')]}
         title={ta('nav_slides')}
         description={t('subtitle')}
         actions={addButton}

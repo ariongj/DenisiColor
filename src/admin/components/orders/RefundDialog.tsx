@@ -200,7 +200,7 @@ export function RefundDialog({ order, open, onClose }: { order: Order; open: boo
         <p className="flex items-center gap-2 text-[12.5px] text-muted">
           <Info className="h-3.5 w-3.5 shrink-0" />
           {t('returnHint')}{' '}
-          <Link to={`/admin/povrati?order=${order.id}&new=1`} onClick={onClose} className="font-semibold text-ink underline underline-offset-2">
+          <Link to={`/admin/kthimet?order=${order.id}&new=1`} onClick={onClose} className="font-semibold text-ink underline underline-offset-2">
             {t('returnLink')}
           </Link>
         </p>

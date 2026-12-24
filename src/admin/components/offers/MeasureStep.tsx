@@ -129,7 +129,7 @@ export function MeasureStep({
                 const a = o.discounts!.find((x) => x.id === discount.id)!;
                 return (
                   <li key={o.id}>
-                    <Link to={`/admin/narudzbe/${o.id}`} className="flex items-center gap-3 px-5 py-2.5 text-[13.5px] transition-colors hover:bg-canvas/70">
+                    <Link to={`/admin/porosite/${o.id}`} className="flex items-center gap-3 px-5 py-2.5 text-[13.5px] transition-colors hover:bg-canvas/70">
                       <span className="w-20 shrink-0 font-semibold text-ink">{o.number}</span>
                       <span className="hidden w-24 shrink-0 text-muted sm:block">{fmtDay(o.createdAt, lang)}</span>
                       <span className="min-w-0 flex-1 truncate text-ink-soft">
@@ -190,7 +190,7 @@ function UtmBuilder({ offer, data, onUtm }: { offer: OfferX; data: OfferData; on
   const parsed = parseUtm(offer.utm);
   const [f, setF] = useState<UtmFields>({ source: parsed.source || 'dyqani', medium: parsed.medium || 'email', campaign: parsed.campaign || offer.slug, content: parsed.content });
   const [dest, setDest] = useState<'landing' | 'collection' | 'catalog'>('landing');
-  const path = dest === 'collection' && collection ? `/kolekcija/${collection.slug}` : dest === 'catalog' ? '/proizvodi' : `/oferta/${offer.slug}`;
+  const path = dest === 'collection' && collection ? `/koleksioni/${collection.slug}` : dest === 'catalog' ? '/produktet' : `/oferta/${offer.slug}`;
   const qs = buildUtm(f);
   const full = `${window.location.origin}${href(path)}${qs ? `?${qs}` : ''}`;
   const isCurrent = qs === offer.utm;
@@ -224,7 +224,7 @@ function UtmBuilder({ offer, data, onUtm }: { offer: OfferX; data: OfferData; on
                 {t('dest_collection')} — {l(collection.title)}
               </option>
             )}
-            <option value="catalog">{t('dest_catalog')} — /proizvodi</option>
+            <option value="catalog">{t('dest_catalog')} — /produktet</option>
           </SelectBox>
         </div>
         {field('source', t('utm_source'))}

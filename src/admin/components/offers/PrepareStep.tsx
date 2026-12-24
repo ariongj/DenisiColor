@@ -41,7 +41,7 @@ export function PrepareStep({ draft, set, mode, setMode, data, isNew, slugTaken 
 
   const setName = (name: OfferX['name']) => {
     const patch: Partial<OfferX> = { name };
-    if (slugAuto) patch.slug = slugify(name.me || name.sq || name.en);
+    if (slugAuto) patch.slug = slugify(name.sq || name.en || name.me);
     set(patch);
   };
 
@@ -148,7 +148,7 @@ export function PrepareStep({ draft, set, mode, setMode, data, isNew, slugTaken 
           <Note icon={BadgePercent}>
             <p>{t('newHint')}</p>
             <a
-              href={href('/admin/popusti/novi')}
+              href={href('/admin/zbritjet/shto')}
               target="_blank"
               rel="noreferrer"
               className="mt-2.5 inline-flex h-9 items-center gap-1.5 rounded-lg bg-ink px-3.5 text-[13px] font-semibold text-white transition hover:bg-black"
@@ -298,11 +298,11 @@ function ProductsCard({ draft, set, data, discount }: { draft: OfferX; set: (p: 
             </SelectBox>
           </div>
           {collection ? (
-            <ButtonLink to={`/admin/kolekcije/${collection.id}`} variant="outline" shape="rounded" size="sm" iconRight={<ArrowUpRight className="h-3.5 w-3.5" />}>
+            <ButtonLink to={`/admin/koleksionet/${collection.id}`} variant="outline" shape="rounded" size="sm" iconRight={<ArrowUpRight className="h-3.5 w-3.5" />}>
               {t('openCollection')}
             </ButtonLink>
           ) : (
-            <ButtonLink to="/admin/kolekcije/novi" variant="outline" shape="rounded" size="sm" icon={<Plus className="h-3.5 w-3.5" />}>
+            <ButtonLink to="/admin/koleksionet/shto" variant="outline" shape="rounded" size="sm" icon={<Plus className="h-3.5 w-3.5" />}>
               {t('newCollection')}
             </ButtonLink>
           )}
@@ -446,7 +446,7 @@ function DiscountSummary({ d, data, offerId }: { d: Discount; data: OfferData; o
           <span className="truncate text-[13.5px] font-semibold text-ink">{d.title}</span>
           <OfferStatusPill state={state} size="sm" />
         </div>
-        <Link to={`/admin/popusti/${d.id}`} className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-ink hover:underline">
+        <Link to={`/admin/zbritjet/${d.id}`} className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-ink hover:underline">
           {t('openDiscount')}
           <ArrowUpRight className="h-3.5 w-3.5" />
         </Link>

@@ -111,7 +111,7 @@ export default function Dashboard() {
         value={fmtMoney(cur.net)}
         {...compare(cur.net, prev.net, fmtMoney)}
         title={t('net_def')}
-        to={can('analytics') ? `/admin/analitika?period=${period}` : `/admin/narudzbe?period=${period}`}
+        to={can('analytics') ? `/admin/analitika?period=${period}` : `/admin/porosite?period=${period}`}
         linkLabel={open}
       />
     ),
@@ -121,18 +121,18 @@ export default function Dashboard() {
         label={t('kpi_orders')}
         value={cur.orders}
         {...compare(cur.orders, prev.orders, String)}
-        to={`/admin/narudzbe?period=${period}`}
+        to={`/admin/porosite?period=${period}`}
         linkLabel={open}
       />
     ),
-    showStock && <KpiCard key="stock" label={t('kpi_stock')} value={lowCount} caption={t('stock_hint', { n: LOW_STOCK })} to="/admin/proizvodi?zalihe=low" linkLabel={open} />,
+    showStock && <KpiCard key="stock" label={t('kpi_stock')} value={lowCount} caption={t('stock_hint', { n: LOW_STOCK })} to="/admin/produktet?zalihe=low" linkLabel={open} />,
     showContacts && (
       <KpiCard
         key="contacts"
         label={t('kpi_contacts')}
         value={cur.contacts}
         caption={unassigned ? t('contacts_unassigned', { n: unassigned }) : t('contacts_all_assigned')}
-        to={`/admin/kontakti?period=${period}`}
+        to={`/admin/kontaktet?period=${period}`}
         linkLabel={open}
       />
     ),

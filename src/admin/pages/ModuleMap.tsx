@@ -163,7 +163,6 @@ export default function ModuleMap() {
           kicker={t('s1_kicker')}
           title={t('s1_title')}
           text={t('s1_text')}
-          page="47, 49"
           aside={
             <div role="group" aria-label={t('filter')} className="mm-noprint flex flex-wrap gap-1 rounded-lg bg-canvas p-0.5 ring-1 ring-line/70">
               {(
@@ -210,7 +209,7 @@ export default function ModuleMap() {
 
       {/* 02 — Acceptance criteria (p.50) */}
       <section aria-labelledby="mm-criteria" className="scroll-mt-20 space-y-4">
-        <SectionTitle id="mm-criteria" num="02" kicker={t('s2_kicker')} title={t('s2_title')} text={t('s2_text')} page="50" />
+        <SectionTitle id="mm-criteria" num="02" kicker={t('s2_kicker')} title={t('s2_title')} text={t('s2_text')} />
         <div className="space-y-2.5">
           <div className="flex h-2.5 overflow-hidden rounded-full bg-canvas ring-1 ring-line/70" aria-hidden>
             <div className="mm-fill h-full bg-ink" style={{ width: `${(crit.demo / critTotal) * 100}%` }} />
@@ -242,7 +241,6 @@ export default function ModuleMap() {
           kicker={t('s3_kicker')}
           title={t('s3_title')}
           text={t('s3_text')}
-          page="51"
           aside={
             <div className="flex flex-wrap items-center gap-2 md:justify-end">
               <StatusMark state={decided === allDecisions.length ? 'on' : decided ? 'partial' : 'off'}>{t('decided', { d: decided, n: allDecisions.length })}</StatusMark>

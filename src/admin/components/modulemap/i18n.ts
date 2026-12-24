@@ -53,10 +53,9 @@ export const MT = defineDict({
     decided: '{d} od {n} odlučeno',
     reset: 'Poništi statuse',
     resetDone: 'Statusi odluka su poništeni',
-    source: 'Izvor: projekt-prijedlog CMS-a, str. {p}',
   },
   sq: {
-    desc: 'Çfarë hyn në bazë, çfarë vjen më pas dhe çfarë tregon ky demo — sipas projekt-propozimit CMS (fq. 47–51).',
+    desc: 'Çfarë hyn në bazë, çfarë vjen më pas dhe çfarë tregon ky demo.',
     print: 'Printo',
     printHead: '{company} · Harta e moduleve të CMS-it · {date}',
     tile_demo: 'Module në demo',
@@ -97,7 +96,7 @@ export const MT = defineDict({
     see: 'Shiko',
     s3_kicker: 'Vendimet',
     s3_title: 'Vendimet për të nisur implementimin',
-    s3_text: 'Dizajni dhe logjika janë dokumentuar; vendimet e biznesit mbyllin backlog-un e projektit pilot. Pyetjet për klientin:',
+    s3_text: 'Dizajni dhe logjika janë dokumentuar; vendimet e biznesit mbyllin listën e punëve të projektit pilot. Pyetjet për klientin:',
     s3_note: 'Çdo zgjedhje bëhet kërkesë konkrete me kriter pranimi.',
     ds_open: 'E hapur',
     ds_discussed: 'Diskutuar',
@@ -106,10 +105,9 @@ export const MT = defineDict({
     decided: '{d} nga {n} të vendosura',
     reset: 'Rivendos statuset',
     resetDone: 'Statuset e vendimeve u rivendosën',
-    source: 'Burimi: projekt-propozimi CMS, fq. {p}',
   },
   en: {
-    desc: 'What goes into the core, what comes later and what this demo already shows — per the CMS proposal (pp. 47–51).',
+    desc: 'What goes into the core, what comes later and what this demo already shows.',
     print: 'Print',
     printHead: '{company} · CMS module map · {date}',
     tile_demo: 'Modules in the demo',
@@ -159,7 +157,6 @@ export const MT = defineDict({
     decided: '{d} of {n} decided',
     reset: 'Reset statuses',
     resetDone: 'Decision statuses reset',
-    source: 'Source: CMS proposal, p. {p}',
   },
 });
 

@@ -286,8 +286,8 @@ export default function AppointmentServices() {
   return (
     <div className="animate-fade-in pb-24">
       <PageHeader
-        back="/admin/termini"
-        breadcrumbs={[{ label: tadm('nav_appointments'), to: '/admin/termini' }, tadm('nav_services')]}
+        back="/admin/terminet"
+        breadcrumbs={[{ label: tadm('nav_appointments'), to: '/admin/terminet' }, tadm('nav_services')]}
         title={t('title')}
         description={t('desc')}
         actions={
@@ -556,7 +556,7 @@ export default function AppointmentServices() {
                 );
               })}
               <p className="text-[12px] text-muted">{t('reminderNote')}</p>
-              <Link to="/admin/konfiguracija" className="inline-flex text-[13px] font-semibold text-ink underline-offset-2 hover:underline">
+              <Link to="/admin/konfigurimet" className="inline-flex text-[13px] font-semibold text-ink underline-offset-2 hover:underline">
                 {t('manageNotif')} →
               </Link>
             </div>

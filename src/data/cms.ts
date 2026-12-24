@@ -645,7 +645,7 @@ export function buildPlacements(home: HomeSection[]): Placement[] {
         'Jakne softshell −15%, kamina me dru dhe bombola zjarri — gjithçka për stinën e ftohtë.',
         'Softshell jacket −15%, wood stoves and fire extinguishers — everything for the cold season.',
       ),
-      cta: { label: T('Pogledajte kolekciju', 'Shikoni koleksionin', 'See the collection'), href: '/kolekcija/sezoni-i-dimrit' },
+      cta: { label: T('Pogledajte kolekciju', 'Shikoni koleksionin', 'See the collection'), href: '/koleksioni/sezoni-i-dimrit' },
       secondary: { label: T('Zatražite ponudu', 'Kërkoni ofertë', 'Request a quote'), href: '/kontakt' },
       image: '/images/hero/dark.webp',
       alt: T('Tamna pozadina sa dijagonalnim linijama', 'Sfond i errët me vija diagonale', 'Dark background with diagonal stripes'),
@@ -667,7 +667,7 @@ export function buildPlacements(home: HomeSection[]): Placement[] {
         'Ndriçues tavani, me sensor dhe LED shirita — na dërgoni listën e dhomave, ju dërgojmë ofertë.',
         'Ceiling lights, sensor lights and LED strips — send your list of rooms and we will send a quote.',
       ),
-      cta: { label: T('Pogledajte rasvetu', 'Shikoni ndriçimin', 'See lighting'), href: '/proizvodi/ndricim' },
+      cta: { label: T('Pogledajte rasvetu', 'Shikoni ndriçimin', 'See lighting'), href: '/produktet/ndricim' },
       image: '/images/cat/ndricim.webp',
       alt: T('LED plafonjere i zidne svetiljke', 'Ndriçues LED tavani dhe muri', 'LED ceiling and wall lights'),
       textAlign: 'center',
@@ -684,7 +684,7 @@ export function buildPlacements(home: HomeSection[]): Placement[] {
       eyebrow: T('Ponuda za ekipe', 'Ofertë për ekipe', 'Crew offer'),
       title: T('Radna odeća *−10%* od 3 komada', 'Veshje pune *−10%* nga 3 copë', 'Workwear *−10%* from 3 pieces'),
       subtitle: T('Popust se obračunava automatski u korpi — bez koda.', 'Zbritja llogaritet automatikisht në shportë — pa kod.', 'The discount is applied automatically in the cart — no code needed.'),
-      cta: { label: T('Pogledajte radnu odeću', 'Shikoni veshjet e punës', 'Shop workwear'), href: '/proizvodi/veshje-pune' },
+      cta: { label: T('Pogledajte radnu odeću', 'Shikoni veshjet e punës', 'Shop workwear'), href: '/produktet/veshje-pune' },
       image: '/images/cat/veshje-pune.webp',
       alt: T('Radne jakne i duksevi', 'Jakne dhe duksa pune', 'Work jackets and sweatshirts'),
       overlay: 30,
@@ -700,7 +700,7 @@ export function buildPlacements(home: HomeSection[]): Placement[] {
       eyebrow: T('Za izvođače', 'Për kontraktorë', 'For contractors'),
       title: T('−8% uz kod *KANTIER*', '−8% me kodin *KANTIER*', '−8% with code *KANTIER*'),
       subtitle: T('Za porudžbine od 150 € — za veće količine pošaljite upit.', 'Për porosi nga 150 € — për sasi më të mëdha na shkruani.', 'On orders from €150 — for larger quantities, send us an enquiry.'),
-      cta: { label: T('Za gradilište', 'Për kantier', 'For the site'), href: '/kolekcija/per-kantier' },
+      cta: { label: T('Za gradilište', 'Për kantier', 'For the site'), href: '/koleksioni/per-kantier' },
       image: '/images/cat/vegla.webp',
       alt: T('alat i pribor', 'Vegla dhe aksesorë', 'tools and accessories'),
       overlay: 40,
@@ -708,9 +708,9 @@ export function buildPlacements(home: HomeSection[]): Placement[] {
       order: 2,
     },
     ann('pl-a1', 1, T('Dostava širom Kosova — poručite online ili porukom', 'Dërgesë në të gjithë Kosovën — porositni online ose me mesazh', 'Delivery across Kosovo — order online or by message'), undefined, '/kontakt'),
-    ann('pl-a2', 2, T('Radna odeća: −10% od 3 komada, automatski u korpi', 'Veshje pune: −10% nga 3 copë, automatikisht në shportë', 'Workwear: −10% from 3 pieces, applied in the cart'), 'of-veshje', '/proizvodi/veshje-pune'),
+    ann('pl-a2', 2, T('Radna odeća: −10% od 3 komada, automatski u korpi', 'Veshje pune: −10% nga 3 copë, automatikisht në shportë', 'Workwear: −10% from 3 pieces, applied in the cart'), 'of-veshje', '/produktet/veshje-pune'),
     ann('pl-a3', 3, T('Zatražite cenu za LED, alat i aparate za gašenje požara', 'Kërkoni çmimin për LED, vegla dhe bombola zjarri', 'Ask for a price on LED, tools and fire extinguishers'), undefined, '/kontakt'),
-    ann('pl-a4', 4, T('Zimska sezona: softshell jakna −15%', 'Sezoni i dimrit: jakne softshell −15%', 'Winter season: softshell jacket −15%'), 'of-dimri', '/kolekcija/sezoni-i-dimrit'),
+    ann('pl-a4', 4, T('Zimska sezona: softshell jakna −15%', 'Sezoni i dimrit: jakne softshell −15%', 'Winter season: softshell jacket −15%'), 'of-dimri', '/koleksioni/sezoni-i-dimrit'),
   ];
 }
 
@@ -1343,14 +1343,14 @@ export function buildMenus(): Menu[] {
       handle: 'main',
       title: 'Menyja kryesore',
       items: [
-        url('mi-products', T('Proizvodi', 'Produktet', 'Products'), '/proizvodi', [
+        url('mi-products', T('Proizvodi', 'Produktet', 'Products'), '/produktet', [
           ...categories(''),
           { id: 'mi-offer', label: T('Akcija', 'Ofertë', 'Offer'), type: 'offer' as const, target: 'of-veshje' },
         ]),
         url('mi-studio', T('Probajte boju', 'Provo ngjyrën', 'Try a colour'), '/ngjyra'),
         url('mi-lights', T('Planirajte rasvetu', 'Planifiko ndriçimin', 'Plan your lighting'), '/ndricimi'),
-        url('mi-blog', T('Saveti', 'Këshilla', 'Advice'), '/savjeti'),
-        url('mi-about', T('O nama', 'Rreth nesh', 'About'), '/o-nama'),
+        url('mi-blog', T('Saveti', 'Këshilla', 'Advice'), '/keshilla'),
+        url('mi-about', T('O nama', 'Rreth nesh', 'About'), '/rreth-nesh'),
         url('mi-contact', T('Kontakt', 'Kontakt', 'Contact'), '/kontakt'),
       ],
     },
@@ -1359,15 +1359,15 @@ export function buildMenus(): Menu[] {
       handle: 'footer',
       title: 'Fundi i faqes',
       items: [
-        url('mi-f-shop', T('Kupovina', 'Blerja', 'Shop'), '/proizvodi', categories('f-')),
-        url('mi-f-company', T('{shop}', '{shop}', '{shop}'), '/o-nama', [
-          url('mi-f-about', T('O nama', 'Rreth nesh', 'About'), '/o-nama'),
+        url('mi-f-shop', T('Kupovina', 'Blerja', 'Shop'), '/produktet', categories('f-')),
+        url('mi-f-company', T('{shop}', '{shop}', '{shop}'), '/rreth-nesh', [
+          url('mi-f-about', T('O nama', 'Rreth nesh', 'About'), '/rreth-nesh'),
           page('mi-f-paints', paints, 'pg-ngjyra'),
           url('mi-f-studio', T('Probajte boju', 'Provo ngjyrën', 'Try a colour'), '/ngjyra'),
           url('mi-f-lights', T('Planirajte rasvetu', 'Planifiko ndriçimin', 'Plan your lighting'), '/ndricimi'),
           url('mi-f-quote', T('Lista za ponudu', 'Lista e ofertës', 'Quote list'), '/lista-ofertes'),
-          url('mi-f-services', T('Kako radimo', 'Si punojmë', 'How we work'), '/usluge'),
-          url('mi-f-blog', T('Saveti', 'Këshilla', 'Advice'), '/savjeti'),
+          url('mi-f-services', T('Kako radimo', 'Si punojmë', 'How we work'), '/sherbimet'),
+          url('mi-f-blog', T('Saveti', 'Këshilla', 'Advice'), '/keshilla'),
           url('mi-f-contact', T('Kontakt', 'Kontakt', 'Contact'), '/kontakt'),
         ]),
         url('mi-f-help', T('Kupcima', 'Për klientët', 'Customer care'), '', [

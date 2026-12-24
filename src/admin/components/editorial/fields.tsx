@@ -3,10 +3,11 @@ import { CircleAlert, CircleCheck, ExternalLink, RefreshCw, Sparkles, Trash2 } f
 import { Hint, Label, Switch } from '@/components/ui/Field';
 import { Button, buttonClass } from '@/components/ui/Button';
 import { interpolate, useDict } from '@/i18n';
-import type { L10n, Lang } from '@/lib/types';
+import type { L10n } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { href as withBase } from '@/lib/paths';
 import { adm, langShort } from '@/admin/i18n';
+import { activeLangCodes } from '@/i18n/active';
 import { ed } from './i18n';
 
 /* ------------------------------------------------------------------ */
@@ -148,13 +149,11 @@ export function SlugField({
 /* ------------------------------------------------------------------ */
 /* Translation completeness per language                               */
 /* ------------------------------------------------------------------ */
-const LANG_CODES: Lang[] = ['me', 'sq', 'en'];
-
 export function TranslationStatus({ fields, className }: { fields: { label: string; value: L10n; optional?: boolean }[]; className?: string }) {
   const t = useDict(ed, 'admin');
   return (
     <div className={cn('space-y-1.5', className)}>
-      {LANG_CODES.map((code) => {
+      {activeLangCodes().map((code) => {
         const missing = fields.filter((f) => !f.optional && !f.value?.[code]?.trim()).map((f) => f.label);
         const ok = missing.length === 0;
         return (
@@ -192,7 +191,7 @@ export function EditorActions({
   deleteTitle,
   canSave = true,
 }: {
-  /** Storefront path, e.g. "/stranica/dostava" (the base path is added here) */
+  /** Storefront path, e.g. "/faqe/dostava" (the base path is added here) */
   href: string;
   isNew: boolean;
   dirty: boolean;
@@ -251,12 +250,12 @@ export function SwitchRow({ icon, label, hint, checked, onChange }: { icon: Reac
   );
 }
 
-/** Three tiny language markers — filled when every given field is translated. */
+/** Tiny language markers — filled when every given field is translated. */
 export function LangDots({ value }: { value: L10n[] }) {
   const te = useDict(ed, 'admin');
   return (
     <span className="inline-flex shrink-0 items-center gap-1">
-      {(['me', 'sq', 'en'] as const).map((code) => {
+      {activeLangCodes().map((code) => {
         const ok = value.every((v) => v[code]?.trim());
         return (
           <span

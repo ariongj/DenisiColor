@@ -147,7 +147,7 @@ export const DEFAULT_PROVIDER: Partial<Record<IntegrationKind, string>> = { paym
 export function integrationList(stored: Integration[]): IntegrationX[] {
   return KINDS.map((kind) => {
     const found = stored.find((i) => i.kind === kind) as IntegrationX | undefined;
-    const base: IntegrationX = found ?? { id: `int-${kind}`, kind, name: KIND_META[kind].title.me, status: 'disconnected', note: '' };
+    const base: IntegrationX = found ?? { id: `int-${kind}`, kind, name: KIND_META[kind].title.sq, status: 'disconnected', note: '' };
     return {
       ...base,
       provider: base.provider ?? (base.status !== 'disconnected' ? DEFAULT_PROVIDER[kind] : undefined),

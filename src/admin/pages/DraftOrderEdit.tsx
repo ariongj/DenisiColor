@@ -300,20 +300,20 @@ export default function DraftOrderEdit() {
   const { id } = useParams();
   const t = useDict(T, 'admin');
   const ta = useDict(adm, 'admin');
-  const isNew = id === 'novi';
+  const isNew = id === 'shto';
   const stored = useDb((s) => (isNew ? undefined : s.drafts.find((d) => d.id === id || d.number === id)));
 
   if (!isNew && !stored) {
     return (
       <div className="animate-fade-in">
-        <PageHeader back="/admin/nacrti" breadcrumbs={[{ label: ta('nav_orders'), to: '/admin/narudzbe' }, { label: ta('nav_drafts'), to: '/admin/nacrti' }, t('notFound')]} title={t('notFound')} />
+        <PageHeader back="/admin/draftet" breadcrumbs={[{ label: ta('nav_orders'), to: '/admin/porosite' }, { label: ta('nav_drafts'), to: '/admin/draftet' }, t('notFound')]} title={t('notFound')} />
         <Card>
           <EmptyState
             icon={<FileText className="h-6 w-6" />}
             title={t('notFound')}
             text={t('notFoundText')}
             action={
-              <ButtonLink to="/admin/nacrti" size="sm" shape="rounded">
+              <ButtonLink to="/admin/draftet" size="sm" shape="rounded">
                 {t('back')}
               </ButtonLink>
             }
@@ -376,7 +376,7 @@ function Editor({ stored }: { stored: DraftOrder | null }) {
     upsert('drafts', saved);
     setBase(saved);
     setDraft(saved);
-    if (!next.id) navigate(`/admin/nacrti/${saved.id}`, { replace: true });
+    if (!next.id) navigate(`/admin/draftet/${saved.id}`, { replace: true });
     return saved;
   };
 
@@ -412,7 +412,7 @@ function Editor({ stored }: { stored: DraftOrder | null }) {
     const created = convertDraft(saved.id);
     if (!created) return;
     toast.success(t('converted', { n: created.number }));
-    navigate(`/admin/narudzbe/${created.id}`);
+    navigate(`/admin/porosite/${created.id}`);
   };
 
   const del = async () => {
@@ -420,7 +420,7 @@ function Editor({ stored }: { stored: DraftOrder | null }) {
     if (!ok) return;
     remove('drafts', draft.id);
     toast.success(t('deleted', { n: draft.number }));
-    navigate('/admin/nacrti');
+    navigate('/admin/draftet');
   };
 
   const creator = actorName(draft.createdBy, staff, { web: to('by_web'), admin: to('by_admin') });
@@ -429,8 +429,8 @@ function Editor({ stored }: { stored: DraftOrder | null }) {
   return (
     <div className="animate-fade-in pb-24">
       <PageHeader
-        back="/admin/nacrti"
-        breadcrumbs={[{ label: ta('nav_orders'), to: '/admin/narudzbe' }, { label: ta('nav_drafts'), to: '/admin/nacrti' }, draft.number || t('newTitle')]}
+        back="/admin/draftet"
+        breadcrumbs={[{ label: ta('nav_orders'), to: '/admin/porosite' }, { label: ta('nav_drafts'), to: '/admin/draftet' }, draft.number || t('newTitle')]}
         title={title}
         badge={draft.id ? <DraftBadge status={draft.status} /> : undefined}
         description={draft.id ? t('createdBy', { name: creator || '—', date: dateTime(draft.createdAt, lang) }) : t('newDesc')}
@@ -458,7 +458,7 @@ function Editor({ stored }: { stored: DraftOrder | null }) {
         <Banner icon={<CheckCircle2 className="h-4 w-4" />}>
           <span className="flex-1">{t('convertedBanner', { n: order?.number ?? '—' })}</span>
           {order && (
-            <ButtonLink to={`/admin/narudzbe/${order.id}`} size="xs" shape="rounded">
+            <ButtonLink to={`/admin/porosite/${order.id}`} size="xs" shape="rounded">
               {t('openOrder')}
             </ButtonLink>
           )}

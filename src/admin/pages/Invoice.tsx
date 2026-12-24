@@ -212,7 +212,7 @@ export default function Invoice() {
       <div className="no-print sticky top-0 z-20 border-b border-line/80 bg-canvas/85 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-[calc(210mm+2rem)] items-center gap-2 px-4">
           {order ? (
-            <Link to={`/admin/narudzbe/${order.id}`} className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-semibold text-ink-soft hover:bg-ink/[0.05] hover:text-ink">
+            <Link to={`/admin/porosite/${order.id}`} className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-semibold text-ink-soft hover:bg-ink/[0.05] hover:text-ink">
               <ArrowLeft className="h-4 w-4" />
               <span className="hidden sm:inline">{t('back')}</span>
             </Link>
@@ -246,7 +246,7 @@ export default function Invoice() {
           </div>
           <h1 className="mt-4 text-lg font-bold text-ink">{t('notFound')}</h1>
           <p className="mt-1.5 text-sm text-muted">{t('notFoundText')}</p>
-          <ButtonLink to="/admin/narudzbe" variant="dark" size="sm" shape="rounded" className="mt-6">
+          <ButtonLink to="/admin/porosite" variant="dark" size="sm" shape="rounded" className="mt-6">
             {t('toOrders')}
           </ButtonLink>
         </div>

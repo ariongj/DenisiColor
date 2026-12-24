@@ -48,7 +48,7 @@ export function SpecsEditor({ value, onChange }: { value: ProductSpec[]; onChang
     onChange(value.filter((_, k) => k !== i));
   };
   const add = (label: L10n = empty()) => onChange([...value, { label: { ...label }, value: empty() }]);
-  const suggestions = SUGGESTED.filter((s) => !value.some((v) => v.label.me.trim().toLowerCase() === s.me.toLowerCase()));
+  const suggestions = SUGGESTED.filter((s) => !value.some((v) => v.label.sq.trim().toLowerCase() === s.sq.toLowerCase()));
 
   return (
     <Card title={t('c_specs')} description={t('c_specs_d')} actions={value.length > 0 && <LangTabs value={lang} onChange={setLang} missing={missing} title={t('langHint')} />} padded={false}>

@@ -40,7 +40,7 @@ export function Operational({ ops, services, staff }: { ops: Ops; services: Serv
     title: l(p.name),
     meta: p.sku,
     right: <span className="font-semibold tabular-nums text-ink">{t('avail_n', { n: Math.max(0, p.stock - (p.unavailable ?? 0)) })}</span>,
-    to: `/admin/proizvodi/${p.id}`,
+    to: `/admin/produktet/${p.id}`,
   });
   const orderItem = (o: Order, right: ReactNode): Item => ({
     key: o.id,
@@ -51,28 +51,28 @@ export function Operational({ ops, services, staff }: { ops: Ops; services: Serv
     ),
     meta: timeAgo(o.createdAt, lang),
     right,
-    to: `/admin/narudzbe/${o.id}`,
+    to: `/admin/porosite/${o.id}`,
   });
   const inquiryItem = (q: Inquiry): Item => ({
     key: q.id,
     title: q.name,
     meta: [tc(`inq_${q.type}`), q.service, q.city].filter(Boolean).join(' · '),
     right: <span className="text-[12px] text-muted">{timeAgo(q.createdAt, lang)}</span>,
-    to: `/admin/kontakti?id=${q.id}`,
+    to: `/admin/kontaktet?id=${q.id}`,
   });
   const bookingItem = (b: Booking): Item => ({
     key: b.id,
     title: b.customerName,
     meta: [svc.get(b.serviceId) ? l(svc.get(b.serviceId)!.name) : '', who.get(b.staffId)?.name].filter(Boolean).join(' · '),
     right: <span className="whitespace-nowrap text-[12px] font-semibold text-ink-soft">{fmtDateTime(b.start, lang)}</span>,
-    to: `/admin/termini?id=${b.id}`,
+    to: `/admin/terminet?id=${b.id}`,
   });
   const returnItem = (r: ReturnRequest): Item => ({
     key: r.id,
     title: <span className="font-mono text-[12.5px]">{r.number}</span>,
     meta: r.reason,
     right: <span className="font-semibold tabular-nums">{money(r.refundAmount, lang)}</span>,
-    to: '/admin/povrati',
+    to: '/admin/kthimet',
   });
   const payLabel = (o: Order) => {
     const s = paymentOf(o);
@@ -90,17 +90,17 @@ export function Operational({ ops, services, staff }: { ops: Ops; services: Serv
           count={ops.lowStock.length}
           items={ops.lowStock.map(productItem)}
           module="products"
-          links={[{ to: '/admin/proizvodi?zalihe=low', label: t('open_list') }]}
+          links={[{ to: '/admin/produktet?zalihe=low', label: t('open_list') }]}
           footer={
             can('inventory', 'view') ? (
-              <Link to="/admin/inventar" className="inline-flex items-center gap-1.5 text-[12px] text-muted hover:text-ink">
+              <Link to="/admin/inventari" className="inline-flex items-center gap-1.5 text-[12px] text-muted hover:text-ink">
                 <ArrowLeftRight className="h-3.5 w-3.5" />
                 {t('movements', { n: ops.movements7 })}
               </Link>
             ) : undefined
           }
         />
-        <OpsCard icon={PackageX} title={t('op_out')} def={t('d_out')} count={ops.outOfStock.length} items={ops.outOfStock.map(productItem)} module="products" links={[{ to: '/admin/proizvodi?zalihe=low', label: t('open_list') }]} />
+        <OpsCard icon={PackageX} title={t('op_out')} def={t('d_out')} count={ops.outOfStock.length} items={ops.outOfStock.map(productItem)} module="products" links={[{ to: '/admin/produktet?zalihe=low', label: t('open_list') }]} />
         <OpsCard
           icon={Truck}
           title={t('op_incoming')}
@@ -120,10 +120,10 @@ export function Operational({ ops, services, staff }: { ops: Ops; services: Serv
                 {t(po.status === 'partial' ? 'po_partial' : 'po_sent')}
               </StatusMark>
             ),
-            to: '/admin/nabavke',
+            to: '/admin/furnizimet',
           }))}
           module="purchasing"
-          links={[{ to: '/admin/nabavke', label: t('open_list') }]}
+          links={[{ to: '/admin/furnizimet', label: t('open_list') }]}
         />
         <OpsCard
           icon={PackageOpen}
@@ -132,7 +132,7 @@ export function Operational({ ops, services, staff }: { ops: Ops; services: Serv
           count={ops.unfulfilled.length}
           items={ops.unfulfilled.map((o) => orderItem(o, <OrderStatusBadge status={o.status} />))}
           module="orders"
-          links={(['new', 'confirmed', 'processing'] as const).filter((s) => ops.unfulfilledBy[s] > 0).map((s) => ({ to: `/admin/narudzbe?status=${s}`, label: `${tc(`status_${s}`)} · ${ops.unfulfilledBy[s]}` }))}
+          links={(['new', 'confirmed', 'processing'] as const).filter((s) => ops.unfulfilledBy[s] > 0).map((s) => ({ to: `/admin/porosite?status=${s}`, label: `${tc(`status_${s}`)} · ${ops.unfulfilledBy[s]}` }))}
         />
         <OpsCard
           icon={CircleDollarSign}
@@ -152,7 +152,7 @@ export function Operational({ ops, services, staff }: { ops: Ops; services: Serv
             ),
           )}
           module="orders"
-          links={[{ to: '/admin/narudzbe', label: t('open_list') }]}
+          links={[{ to: '/admin/porosite', label: t('open_list') }]}
         />
         <OpsCard
           icon={UserX}
@@ -161,7 +161,7 @@ export function Operational({ ops, services, staff }: { ops: Ops; services: Serv
           count={ops.unassigned.length}
           items={ops.unassigned.map(inquiryItem)}
           module="contacts"
-          links={[{ to: '/admin/kontakti', label: t('open_list') }]}
+          links={[{ to: '/admin/kontaktet', label: t('open_list') }]}
         />
         <OpsCard
           icon={CalendarClock}
@@ -170,7 +170,7 @@ export function Operational({ ops, services, staff }: { ops: Ops; services: Serv
           count={ops.pendingBookings.length}
           items={ops.pendingBookings.map(bookingItem)}
           module="appointments"
-          links={[{ to: '/admin/termini', label: t('open_list') }]}
+          links={[{ to: '/admin/terminet', label: t('open_list') }]}
         />
         <OpsCard
           icon={Hourglass}
@@ -182,16 +182,16 @@ export function Operational({ ops, services, staff }: { ops: Ops; services: Serv
             title: typeof e.name === 'string' ? e.name : l(e.name),
             meta: t(e.kind === 'offer' ? 'kind_offer' : 'kind_discount'),
             right: <span className="whitespace-nowrap text-[12px] font-semibold text-ink-soft">{t('ends', { date: fmtDateTime(e.endsAt, lang) })}</span>,
-            to: e.kind === 'offer' ? `/admin/ponude/${e.id}` : `/admin/popusti/${e.id}`,
+            to: e.kind === 'offer' ? `/admin/ofertat/${e.id}` : `/admin/zbritjet/${e.id}`,
           }))}
           module={null}
-          moduleFor={(it) => (it.to?.startsWith('/admin/ponude') ? 'offers' : 'discounts')}
+          moduleFor={(it) => (it.to?.startsWith('/admin/ofertat') ? 'offers' : 'discounts')}
           links={[
-            { to: '/admin/ponude', label: t('kind_offer'), module: 'offers' },
-            { to: '/admin/popusti', label: t('kind_discount'), module: 'discounts' },
+            { to: '/admin/ofertat', label: t('kind_offer'), module: 'offers' },
+            { to: '/admin/zbritjet', label: t('kind_discount'), module: 'discounts' },
           ]}
         />
-        <OpsCard icon={RotateCcw} title={t('op_returns')} def={t('d_returnsOpen')} count={ops.openReturns.length} items={ops.openReturns.map(returnItem)} module="returns" links={[{ to: '/admin/povrati', label: t('open_list') }]} />
+        <OpsCard icon={RotateCcw} title={t('op_returns')} def={t('d_returnsOpen')} count={ops.openReturns.length} items={ops.openReturns.map(returnItem)} module="returns" links={[{ to: '/admin/kthimet', label: t('open_list') }]} />
       </div>
     </div>
   );

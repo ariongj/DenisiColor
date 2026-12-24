@@ -328,7 +328,7 @@ function TopProducts({ data, products }: { data: CommercialData; products: Map<s
             return (
               <li key={r.key}>
                 {prod && canOpen ? (
-                  <Link to={`/admin/proizvodi/${prod.id}`} className="flex items-center gap-3 px-4 py-3 active:bg-canvas">
+                  <Link to={`/admin/produktet/${prod.id}`} className="flex items-center gap-3 px-4 py-3 active:bg-canvas">
                     {body}
                   </Link>
                 ) : (
@@ -385,7 +385,7 @@ function ProductRowView({ r, i, total, product, canCost, canOpen, name, lang }: 
       <Td className="text-[12px] font-semibold tabular-nums text-muted">{i + 1}</Td>
       <Td className="max-w-[340px]">
         {product && canOpen ? (
-          <Link to={`/admin/proizvodi/${product.id}`} className="flex items-center gap-3 hover:[&_span:first-child]:underline">
+          <Link to={`/admin/produktet/${product.id}`} className="flex items-center gap-3 hover:[&_span:first-child]:underline">
             <Thumb src={r.image} />
             {label}
           </Link>
@@ -532,7 +532,7 @@ function DiscountsCard({ report, returns, discountsById }: { report: DiscountRep
                 <tr key={r.id} className="transition-colors hover:bg-canvas/60">
                   <Td>
                     {live && can('discounts', 'view') ? (
-                      <Link to={`/admin/popusti/${r.id}`} className="font-semibold text-ink hover:underline">
+                      <Link to={`/admin/zbritjet/${r.id}`} className="font-semibold text-ink hover:underline">
                         {name}
                       </Link>
                     ) : (

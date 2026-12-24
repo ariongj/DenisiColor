@@ -58,9 +58,9 @@ function ImgThumb({ src, className }: { src?: string; className?: string }) {
 
 function NoteFor({ type }: { type: 'categories' | 'projects' | 'blog' }) {
   const t = useDict(B, 'admin');
-  if (type === 'categories') return <SourceNote text={t('src_categories')} to="/admin/kategorije" linkLabel={t('openCategories')} />;
-  if (type === 'projects') return <SourceNote text={t('src_projects')} to="/admin/projekti" linkLabel={t('openProjects')} />;
-  return <SourceNote text={t('src_blog')} to="/admin/savjeti" linkLabel={t('openPosts')} />;
+  if (type === 'categories') return <SourceNote text={t('src_categories')} to="/admin/kategorite" linkLabel={t('openCategories')} />;
+  if (type === 'projects') return <SourceNote text={t('src_projects')} to="/admin/projektet" linkLabel={t('openProjects')} />;
+  return <SourceNote text={t('src_blog')} to="/admin/blogu" linkLabel={t('openPosts')} />;
 }
 
 /* ------------------------------------------------------------------ */
@@ -75,7 +75,7 @@ function HeroForm({ data, set }: { data: DataOf<'hero'>; set: SetData<'hero'> })
       eyebrow: emptyL10n(),
       title: { me: B.me.newSlideTitle, sq: B.sq.newSlideTitle, en: B.en.newSlideTitle },
       subtitle: emptyL10n(),
-      primary: first ? structuredClone(first.primary) : { label: emptyL10n(), href: '/proizvodi' },
+      primary: first ? structuredClone(first.primary) : { label: emptyL10n(), href: '/produktet' },
       secondary: first ? structuredClone(first.secondary) : { label: emptyL10n(), href: '/kontakt' },
     };
   };
@@ -114,7 +114,7 @@ function HeroForm({ data, set }: { data: DataOf<'hero'>; set: SetData<'hero'> })
           )}
         />
       </Group>
-      <SourceNote text={t('heroSlidesNote')} to="/admin/prodavnica/slajdovi" linkLabel={t('openSlides')} />
+      <SourceNote text={t('heroSlidesNote')} to="/admin/dyqani/slajdet" linkLabel={t('openSlides')} />
     </Stack>
   );
 }
@@ -386,7 +386,7 @@ function InstagramForm({ data, set }: { data: DataOf<'instagram'>; set: SetData<
       <Group title={t('photos')}>
         <GalleryField value={data.images} onChange={(images) => set({ ...data, images })} />
         <p className="-mt-2 text-xs text-muted">{t('photosHint')}</p>
-        <SourceNote text={t('src_instagram')} to="/admin/konfiguracija" linkLabel={t('openSettings')} />
+        <SourceNote text={t('src_instagram')} to="/admin/konfigurimet" linkLabel={t('openSettings')} />
       </Group>
     </Stack>
   );
@@ -405,7 +405,7 @@ function CtaForm({ data, set }: { data: DataOf<'cta'>; set: SetData<'cta'> }) {
       <Group title={t('grpImage')}>
         <ImageField value={data.image} onChange={(image) => set({ ...data, image })} aspect="aspect-[16/10]" />
       </Group>
-      <SourceNote text={t('src_cta')} to="/admin/kontakti" linkLabel={t('openInquiries')} />
+      <SourceNote text={t('src_cta')} to="/admin/kontaktet" linkLabel={t('openInquiries')} />
     </Stack>
   );
 }

@@ -17,7 +17,7 @@ import { useSettings } from '@/store/hooks';
 import { money } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
-// "How we work" (route /usluge): the shop sells and delivers — no installation crews. The page explains
+// "How we work" (route /sherbimet): the shop sells and delivers — no installation crews. The page explains
 // how to order (message / phone / online / in store), request-a-price and B2B offers, advice and delivery.
 
 const T = defineDict({
@@ -169,11 +169,11 @@ const T = defineDict({
 
 const SERVICES = [
   { icon: Truck, title: 's1t', img: 'karroce', text: 's1', to: '#zone' },
-  { icon: Tag, title: 's2t', img: 'kamina', text: 's2', to: '/proizvodi' },
+  { icon: Tag, title: 's2t', img: 'kamina', text: 's2', to: '/produktet' },
   { icon: Building2, title: 's3t', img: 'bombol', text: 's3', to: '#kerkesa' },
-  { icon: Lightbulb, title: 's4t', img: 'drite', text: 's4', to: '/savjeti' },
+  { icon: Lightbulb, title: 's4t', img: 'drite', text: 's4', to: '/keshilla' },
   { icon: Paintbrush, title: 's5t', img: 'ngjyre', text: 's5', to: '/faqe/ngjyra-fasada' },
-  { icon: HardHat, title: 's6t', img: 'softshell', text: 's6', to: '/proizvodi/veshje-pune' },
+  { icon: HardHat, title: 's6t', img: 'softshell', text: 's6', to: '/produktet/veshje-pune' },
 ] as const;
 
 export default function Services() {
@@ -188,7 +188,7 @@ export default function Services() {
 
   const wa = settings.whatsapp?.trim() ? waHref(settings, ts('waGeneral')) : '';
   const ways = [
-    { icon: ShoppingBag, title: t('w1t'), text: t('w1'), href: '/proizvodi', external: false },
+    { icon: ShoppingBag, title: t('w1t'), text: t('w1'), href: '/produktet', external: false },
     { icon: MessageCircle, title: t('w2t'), text: t('w2'), href: wa || settings.facebook || '', external: true },
     { icon: Phone, title: t('w3t'), text: t('w3'), href: telHref(settings.phone), external: true },
     { icon: Store, title: t('w4t'), text: t('w4'), href: settings.mapUrl, external: true },

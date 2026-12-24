@@ -109,7 +109,7 @@ export function Campaigns({ rows, analytics }: { rows: CampaignRow[]; analytics?
                       <span className={cn('mt-1 h-8 w-1 shrink-0 rounded-full', active ? 'bg-ink' : 'bg-transparent')} />
                       <div className="min-w-0">
                         {can('offers', 'view') ? (
-                          <Link to={`/admin/ponude/${r.offer.id}`} onClick={(e) => e.stopPropagation()} className="font-semibold text-ink hover:underline">
+                          <Link to={`/admin/ofertat/${r.offer.id}`} onClick={(e) => e.stopPropagation()} className="font-semibold text-ink hover:underline">
                             {l(r.offer.name)}
                           </Link>
                         ) : (
@@ -213,7 +213,7 @@ function Traffic({ analytics }: { analytics?: Integration }) {
       </dl>
       <p className="mt-4 text-[12.5px] leading-relaxed text-muted">{t('tr_needs', { name })}</p>
       {can('integrations', 'view') && (
-        <Link to="/admin/integracije" className={buttonClass({ variant: 'outline', size: 'xs', shape: 'rounded', className: 'mt-3 bg-white' })}>
+        <Link to="/admin/integrimet" className={buttonClass({ variant: 'outline', size: 'xs', shape: 'rounded', className: 'mt-3 bg-white' })}>
           <Plug className="h-3.5 w-3.5" />
           {t('tr_open')}
         </Link>

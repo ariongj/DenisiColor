@@ -86,7 +86,7 @@ export const DEFAULT_SETTINGS: Settings = {
     { id: 'int-analytics', kind: 'analytics', name: 'Google Analytics 4', status: 'test', note: 'Matja e vizitave dhe konvertimeve në property testi.' },
   ],
   markets: [
-    { id: 'mk-xk', name: T('Kosovo', 'Kosova', 'Kosovo'), countries: ['XK'], currency: 'EUR', languages: ['sq', 'en', 'me'], status: 'active' },
+    { id: 'mk-xk', name: T('Kosovo', 'Kosova', 'Kosovo'), countries: ['XK'], currency: 'EUR', languages: ['sq', 'en'], status: 'active' },
     { id: 'mk-al', name: T('Albanija', 'Shqipëria', 'Albania'), countries: ['AL'], currency: 'ALL', languages: ['sq', 'en'], status: 'draft' },
     { id: 'mk-mk', name: T('Severna Makedonija', 'Maqedonia e Veriut', 'North Macedonia'), countries: ['MK'], currency: 'MKD', languages: ['sq', 'en'], status: 'draft' },
   ],
@@ -99,7 +99,7 @@ export const DEFAULT_SETTINGS: Settings = {
 /* Homepage sections                                                   */
 /* ------------------------------------------------------------------ */
 // Sections a small shop rarely needs on day one (portfolio, Instagram) stay in the list for the
-// homepage builder but are switched off; `services`, `process`, `stats` and `faq` also feed /usluge and /o-nama.
+// homepage builder but are switched off; `services`, `process`, `stats` and `faq` also feed /sherbimet and /rreth-nesh.
 export function buildHome(_now = new Date()): HomeSection[] {
   return [
     {
@@ -119,7 +119,7 @@ export function buildHome(_now = new Date()): HomeSection[] {
               'Në {shopCity} dhe në gjithë Kosovën — porositni online, me mesazh në WhatsApp ose në telefon, dhe ne jua dërgojmë deri te dera.',
               'In {shopCity} and across Kosovo — order online, by WhatsApp message or by phone, and we deliver to your door.',
             ),
-            primary: { label: T('Pogledajte proizvode', 'Shikoni produktet', 'Browse products'), href: '/proizvodi' },
+            primary: { label: T('Pogledajte proizvode', 'Shikoni produktet', 'Browse products'), href: '/produktet' },
             secondary: { label: T('Probajte boju', 'Provo ngjyrën', 'Try a colour'), href: '/ngjyra' },
           },
           {
@@ -132,8 +132,8 @@ export function buildHome(_now = new Date()): HomeSection[] {
               'Duksa pune nga 19 € në katër ngjyra dhe duksi Ferrano 42 € — madhësitë nga S deri XXL.',
               'Work sweatshirts from €19 in four colours and the Ferrano top at €42 — sizes S to XXL.',
             ),
-            primary: { label: T('Radna odeća', 'Shikoni veshjet', 'Shop workwear'), href: '/proizvodi/veshje-pune' },
-            secondary: { label: T('Softshell jakna', 'Jakne Softshell', 'Softshell jacket'), href: '/proizvod/jakne-pune-softshell' },
+            primary: { label: T('Radna odeća', 'Shikoni veshjet', 'Shop workwear'), href: '/produktet/veshje-pune' },
+            secondary: { label: T('Softshell jakna', 'Jakne Softshell', 'Softshell jacket'), href: '/produkti/jakne-pune-softshell' },
           },
           {
             id: 's3',
@@ -145,7 +145,7 @@ export function buildHome(_now = new Date()): HomeSection[] {
               'Plafonierë me sensor, ndriçues muri IP54, ndriçues rrugorë IP65 dhe LED shirita me profile alumini.',
               'Sensor ceiling lights, IP54 wall lights, IP65 street lights and LED strips with aluminium profiles.',
             ),
-            primary: { label: T('Rasveta', 'Shikoni ndriçimin', 'Shop lighting'), href: '/proizvodi/ndricim' },
+            primary: { label: T('Rasveta', 'Shikoni ndriçimin', 'Shop lighting'), href: '/produktet/ndricim' },
             secondary: { label: T('Planirajte rasvetu', 'Planifiko ndriçimin', 'Plan your lighting'), href: '/ndricimi' },
           },
         ],
@@ -462,7 +462,7 @@ export function buildHome(_now = new Date()): HomeSection[] {
 /* ------------------------------------------------------------------ */
 /* Projects / "Inspirime"                                              */
 /* ------------------------------------------------------------------ */
-// The shop has no published project portfolio. The admin module and /projekti stay, filled with a few
+// The shop has no published project portfolio. The admin module and /rreth-nesh stay, filled with a few
 // clearly labelled examples built from the shop's own product photos — never presented as completed jobs.
 const TAG = {
   lighting: T('Rasveta', 'Ndriçim', 'Lighting'),
@@ -537,7 +537,7 @@ export const PROJECTS: Project[] = [
 /* ------------------------------------------------------------------ */
 // Fees, lead times, return and warranty terms are not published by the shop: every such figure is
 // marked as an example to be confirmed. Ids are stable (menus, Settings → Privacy link to them);
-// `uslovi-kupovine` keeps its slug because checkout links to it.
+// `kushtet-e-blerjes` keeps its slug because checkout links to it.
 export function buildPages(now = new Date()): CmsPage[] {
   const at = now.toISOString();
   const wa = 'https://wa.me/{shopWa}';
@@ -727,7 +727,7 @@ Da. Proizvode sa cenom dodajete u korpu i završavate porudžbinu; za proizvode 
 Cena zavisi od modela, veličine ili količine. Pošaljite upit i javljamo vam tačnu cenu — bez obaveze kupovine.
 
 ## Koliko košta dostava i koliko traje?
-Zavisi od grada — pogledajte stranicu [Dostava](/stranica/dergesa). Iznosi u ovom demou su primeri.
+Zavisi od grada — pogledajte stranicu [Dostava](/faqe/dergesa). Iznosi u ovom demou su primeri.
 
 ## Koje je radno vreme?
 Pon–Sub 07:00–19:00, nedeljom zatvoreno. {shopAddress}, {shopCity}.
@@ -742,7 +742,7 @@ Veličine su od S do XXL i birate ih na stranici proizvoda. Niste sigurni? Napi�
 Da, radimo sa bojama, lakovima i materijalom za fasade po upitu — pogledajte [Boje i fasade](/faqe/ngjyra-fasada).
 
 ## Kako mogu da platim?
-Pouzećem, uplatom na račun ili karticom online — detalji na stranici [Plaćanje](/stranica/pagesa).`,
+Pouzećem, uplatom na račun ili karticom online — detalji na stranici [Plaćanje](/faqe/pagesa).`,
         `Pyetjet më të shpeshta të klientëve. Nuk e gjetët përgjigjen? Na telefononi në {shopPhone} ose na shkruani në [WhatsApp](${wa}).
 
 ## Si të porosis me mesazh?
@@ -755,7 +755,7 @@ Po. Produktet me çmim i shtoni në shportë dhe e përfundoni porosinë; për p
 Çmimi varet nga modeli, madhësia ose sasia. Dërgoni kërkesë dhe ju tregojmë çmimin e saktë — pa detyrim blerjeje.
 
 ## Sa kushton dërgesa dhe sa zgjat?
-Varet nga qyteti — shihni faqen [Dërgesa](/stranica/dergesa). Shumat në këtë demo janë shembuj.
+Varet nga qyteti — shihni faqen [Dërgesa](/faqe/dergesa). Shumat në këtë demo janë shembuj.
 
 ## Cili është orari?
 Hën–Sht 07:00–19:00, e diel mbyllur. {shopAddress}, {shopCity}.
@@ -770,7 +770,7 @@ Madhësitë janë nga S deri XXL dhe i zgjidhni te faqja e produktit. Nuk jeni t
 Po, punojmë me ngjyra, llaqe dhe materiale për fasada sipas kërkesës — shihni [Ngjyra & fasada](/faqe/ngjyra-fasada).
 
 ## Si mund të paguaj?
-Me para në dorë në dorëzim, me transfertë bankare ose me kartelë online — detajet te faqja [Pagesa](/stranica/pagesa).`,
+Me para në dorë në dorëzim, me transfertë bankare ose me kartelë online — detajet te faqja [Pagesa](/faqe/pagesa).`,
         `Our customers' most common questions. Didn't find your answer? Call {shopPhone} or message us on [WhatsApp](${wa}).
 
 ## How do I order by message?
@@ -783,7 +783,7 @@ Yes. Add priced products to the cart and check out; for “Request a price” pr
 The price depends on the model, size or quantity. Send an enquiry and we'll tell you the exact price — no obligation.
 
 ## How much is delivery and how long does it take?
-It depends on your town — see the [Delivery](/stranica/dergesa) page. The amounts in this demo are examples.
+It depends on your town — see the [Delivery](/faqe/dergesa) page. The amounts in this demo are examples.
 
 ## What are your opening hours?
 Mon–Sat 7am–7pm, closed Sunday. {shopAddress}, {shopCity}.
@@ -798,7 +798,7 @@ Sizes run from S to XXL and you pick them on the product page. Not sure? Send us
 Yes, we supply paints, varnishes and facade materials on request — see [Paints & facades](/faqe/ngjyra-fasada).
 
 ## How can I pay?
-Cash on delivery, bank transfer or card online — details on the [Payment](/stranica/pagesa) page.`,
+Cash on delivery, bank transfer or card online — details on the [Payment](/faqe/pagesa) page.`,
       ),
       published: true,
       showInFooter: true,
@@ -876,7 +876,7 @@ Cash on delivery, bank transfer or card online — details on the [Payment](/str
     },
     {
       id: 'pg-uslovi',
-      slug: 'uslovi-kupovine',
+      slug: 'kushtet-e-blerjes',
       title: T('Uslovi kupovine', 'Kushtet e blerjes', 'Terms of purchase'),
       body: T(
         `Ovi uslovi važe za kupovinu u online prodavnici {shop}, {shopAddress}, {shopCity}, Kosovo.
@@ -890,10 +890,10 @@ Porudžbina je potvrđena kada od nas dobijete potvrdu e-mailom, porukom ili tel
 Cene su u evrima i uključuju PDV 18% (potvrđuje radnja). Za potvrđene porudžbine važi cena iz potvrde.
 
 ## Plaćanje i dostava
-Načini plaćanja opisani su na stranici [Plaćanje](/stranica/pagesa), a zone i rokovi na stranici [Dostava](/stranica/dergesa).
+Načini plaćanja opisani su na stranici [Plaćanje](/faqe/pagesa), a zone i rokovi na stranici [Dostava](/faqe/dergesa).
 
 ## Povraćaj i garancija
-Pogledajte [Povraćaj i garancija](/stranica/kthimi-garancia).
+Pogledajte [Povraćaj i garancija](/faqe/kthimi-garancia).
 
 ## Kontakt
 {shopEmail} · {shopPhone}`,
@@ -908,10 +908,10 @@ Porosia konfirmohet kur merrni konfirmimin tonë me e-mail, mesazh ose telefon. 
 Çmimet janë në euro dhe përfshijnë TVSH 18% (për t'u konfirmuar nga dyqani). Për porositë e konfirmuara vlen çmimi nga konfirmimi.
 
 ## Pagesa dhe dërgesa
-Mënyrat e pagesës janë te faqja [Pagesa](/stranica/pagesa), ndërsa zonat dhe afatet te faqja [Dërgesa](/stranica/dergesa).
+Mënyrat e pagesës janë te faqja [Pagesa](/faqe/pagesa), ndërsa zonat dhe afatet te faqja [Dërgesa](/faqe/dergesa).
 
 ## Kthimi dhe garancia
-Shihni [Kthimi & garancia](/stranica/kthimi-garancia).
+Shihni [Kthimi & garancia](/faqe/kthimi-garancia).
 
 ## Kontakt
 {shopEmail} · {shopPhone}`,
@@ -926,10 +926,10 @@ An order is confirmed once you receive our confirmation by e-mail, message or ph
 Prices are in euros and include 18% VAT (to be confirmed by the shop). Confirmed orders keep the confirmed price.
 
 ## Payment and delivery
-Payment methods are on the [Payment](/stranica/pagesa) page; zones and lead times on the [Delivery](/stranica/dergesa) page.
+Payment methods are on the [Payment](/faqe/pagesa) page; zones and lead times on the [Delivery](/faqe/dergesa) page.
 
 ## Returns and warranty
-See [Returns & warranty](/stranica/kthimi-garancia).
+See [Returns & warranty](/faqe/kthimi-garancia).
 
 ## Contact
 {shopEmail} · {shopPhone}`,

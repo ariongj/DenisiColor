@@ -1,5 +1,6 @@
 // Offers centre — pure helpers (no React): participating products, content summary, link validation,
 // pre-activation checks (PDF p.28 "Kontrollet"), UTM parsing and placement scaffolding.
+import { activeLangCodes } from '@/i18n/active';
 import type {
   Category, CmsPage, Collection, Discount, DiscountState, L10n, Lang, Offer, OfferSlot, Placement, PlacementKind, PlacementPosition, Post, Product,
 } from '@/lib/types';
@@ -147,7 +148,7 @@ const CTA_LABEL: L10n = { me: 'Pogledajte ponudu', sq: 'Shikoni ofertën', en: '
 
 export function placementFromOffer(o: OfferX, kind: PlacementKind, order: number, status: Placement['status']): Placement {
   const href = `/oferta/${o.slug}`;
-  const nameMe = o.name.me || o.name.sq || o.name.en || 'Ponuda';
+  const nameMe = o.name.sq || o.name.en || o.name.me || 'Oferta';
   const label = { slide: 'Hero', banner: 'Katalog', announcement: 'Traka' }[kind];
   const barText = (lang: Lang) => [plain(o.badge[lang] || ''), plain(o.landing.title[lang] || o.name[lang] || '')].filter(Boolean).join(' — ');
   return {
@@ -182,7 +183,7 @@ export interface LinkCtx {
   /** Slug of the offer being edited (valid even before it is saved) */
   selfSlug?: string;
 }
-const STATIC = new Set(['/', '/proizvodi', '/usluge', '/projekti', '/o-nama', '/kontakt', '/savjeti', '/korpa', '/pretraga', '/lista-zelja']);
+const STATIC = new Set(['/', '/produktet', '/sherbimet', '/rreth-nesh', '/kontakt', '/keshilla', '/shporta', '/kerko', '/te-preferuarat']);
 
 export function linkOk(href: string, c: LinkCtx): boolean {
   const h = (href ?? '').trim();
@@ -194,17 +195,17 @@ export function linkOk(href: string, c: LinkCtx): boolean {
   const [, a, b, extra] = path.split('/');
   if (!b || extra) return false;
   switch (a) {
-    case 'proizvodi':
+    case 'produktet':
       return c.categories.some((x) => x.slug === b);
-    case 'proizvod':
+    case 'produkti':
       return c.products.some((p) => p.slug === b && p.status === 'active');
-    case 'kolekcija':
+    case 'koleksioni':
       return c.collections.some((x) => x.slug === b && x.published);
     case 'oferta':
       return b === c.selfSlug || c.offers.some((o) => o.slug === b);
-    case 'stranica':
+    case 'faqe':
       return c.pages.some((x) => x.slug === b);
-    case 'savjeti':
+    case 'keshilla':
       return c.posts.some((x) => x.slug === b);
     default:
       return false;
@@ -314,7 +315,7 @@ export function runChecks(x: CheckInput): Check[] {
   else out.push({ id: 'image', group: 'media', level: 'ok', key: 'ck_imageOk' });
   const visual = x.linked.filter((p) => p.kind !== 'announcement');
   const noImg = visual.filter((p) => !p.image);
-  const noAlt = visual.filter((p) => p.image && LANG_CODES.some((lg) => !p.alt[lg]?.trim()));
+  const noAlt = visual.filter((p) => p.image && activeLangCodes().some((lg) => !p.alt[lg]?.trim()));
   if (noImg.length) out.push({ id: 'plMedia', group: 'media', level: 'fail', key: 'ck_placementMedia', vars: { list: list(noImg.map((p) => p.name), 2) }, fix: 'placements' });
   if (noAlt.length) out.push({ id: 'plAlt', group: 'media', level: 'warn', key: 'ck_altMissing', vars: { list: list(noAlt.map((p) => p.name), 2) }, fix: 'placements' });
   if (visual.length && !noImg.length && !noAlt.length) out.push({ id: 'plMedia', group: 'media', level: 'ok', key: 'ck_mediaOk' });
@@ -332,7 +333,7 @@ export function runChecks(x: CheckInput): Check[] {
   ];
   const missing: { key: OfKey; langs: string }[] = [];
   for (const [v, key] of fields) {
-    const langs = LANG_CODES.filter((lg) => !v[lg]?.trim());
+    const langs = activeLangCodes().filter((lg) => !v[lg]?.trim());
     if (langs.length) missing.push({ key, langs: langs.map((s) => s.toUpperCase()).join('/') });
   }
   if (missing.length) out.push({ id: 'i18n', group: 'content', level: 'warn', key: 'ck_translationsMissing', fields: missing, fix: missing[0].key === 'f_name' ? 'basics' : missing[0].key === 'badge' ? 'badge' : 'landing' });

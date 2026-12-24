@@ -140,7 +140,7 @@ export default function About() {
             <div>
               <p className="max-w-xl text-[16px] leading-relaxed text-paper/75 sm:text-[17px]">{l(settings.about)}</p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <ButtonLink to="/proizvodi" size="lg" iconRight={<ArrowRight className="h-4 w-4" />} className="bg-amber-400! text-brand-900! hover:bg-amber-300!">
+                <ButtonLink to="/produktet" size="lg" iconRight={<ArrowRight className="h-4 w-4" />} className="bg-amber-400! text-brand-900! hover:bg-amber-300!">
                   {t('ourWork')}
                 </ButtonLink>
                 <ButtonLink to="/kontakt" size="lg" className="bg-white/10! text-white! ring-1 ring-inset ring-white/25 hover:bg-white/20!">
@@ -201,7 +201,7 @@ export default function About() {
         <ProcessSteps
           data={process}
           action={
-            <ButtonLink to="/usluge" variant="outline" iconRight={<ArrowRight className="h-4 w-4" />}>
+            <ButtonLink to="/sherbimet" variant="outline" iconRight={<ArrowRight className="h-4 w-4" />}>
               {t('allServices')}
             </ButtonLink>
           }

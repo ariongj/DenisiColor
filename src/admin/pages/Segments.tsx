@@ -117,7 +117,7 @@ function SegmentList() {
   const canDelete = can('segments', 'delete');
   const total = customers.length;
 
-  const open = (s: Segment) => navigate(`/admin/segmenti?id=${s.id}`);
+  const open = (s: Segment) => navigate(`/admin/segmentet?id=${s.id}`);
   const duplicate = (s: Segment) => {
     const copy: Segment = { ...structuredClone(s), id: uid('seg'), name: { me: s.name.me + ts('copySuffix'), sq: s.name.sq + ts('copySuffix'), en: s.name.en + ts('copySuffix') } };
     upsert('segments', copy);
@@ -136,7 +136,7 @@ function SegmentList() {
   const menu = (s: Segment) => {
     const used = !!usage.get(s.id)?.discounts.length;
     return [
-      { label: t('viewCustomers'), icon: Users, onSelect: () => navigate(`/admin/kupci?segment=${s.id}`) },
+      { label: t('viewCustomers'), icon: Users, onSelect: () => navigate(`/admin/klientet?segment=${s.id}`) },
       { label: t('edit'), icon: Pencil, onSelect: () => open(s) },
       { label: ts('duplicate'), icon: Copy, onSelect: () => duplicate(s), disabled: !canEdit, hint: tx('noPermission') },
       { label: ts('delete'), icon: Trash2, danger: true, divider: true, onSelect: () => del(s), disabled: !canDelete || used, hint: !canDelete ? tx('noPermission') : ts('deleteBlocked') },
@@ -161,13 +161,13 @@ function SegmentList() {
   return (
     <div className="pb-16">
       <PageHeader
-        breadcrumbs={[{ label: ta('nav_customers'), to: '/admin/kupci' }, ta('nav_segments')]}
+        breadcrumbs={[{ label: ta('nav_customers'), to: '/admin/klientet' }, ta('nav_segments')]}
         title={ta('nav_segments')}
         badge={<Badge tone="gray">{segments.length}</Badge>}
         description={t('subtitle')}
         actions={
           <Gate allowed={canEdit} reason={tx('noPermission')}>
-            <Button shape="rounded" size="sm" icon={<Plus className="h-4 w-4" />} disabled={!canEdit} onClick={() => navigate('/admin/segmenti?id=novi')}>
+            <Button shape="rounded" size="sm" icon={<Plus className="h-4 w-4" />} disabled={!canEdit} onClick={() => navigate('/admin/segmentet?id=novi')}>
               {t('newSegment')}
             </Button>
           </Gate>
@@ -191,7 +191,7 @@ function SegmentList() {
             text={t('emptyText')}
             action={
               canEdit && (
-                <Button shape="rounded" size="sm" icon={<Plus className="h-4 w-4" />} onClick={() => navigate('/admin/segmenti?id=novi')}>
+                <Button shape="rounded" size="sm" icon={<Plus className="h-4 w-4" />} onClick={() => navigate('/admin/segmentet?id=novi')}>
                   {t('newSegment')}
                 </Button>
               )

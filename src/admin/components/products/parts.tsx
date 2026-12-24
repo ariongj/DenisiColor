@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils';
 import { pd } from './dict';
 import { LOW_STOCK, isTracked, variantCount, type ProductX } from './model';
 import { langShort } from '@/admin/i18n';
+import { useActiveLangs, withText } from '@/i18n/active';
 
 /* ------------------------------------------------------------------ */
 /* Status — text + symbol, never colour alone (PDF p.07)               */
@@ -245,11 +246,12 @@ export function Segmented<T extends string>({ value, onChange, options, size = '
   );
 }
 
-/** SQ / SR / EN switch for a whole card (`me` = Serbian); amber dot = translations missing in that language. */
+/** Language switch for a whole card; amber dot = translations missing in that language. */
 export function LangTabs({ value, onChange, missing, title }: { value: Lang; onChange: (l: Lang) => void; missing?: Partial<Record<Lang, number>>; title?: string }) {
+  const langs = useActiveLangs();
   return (
     <div className="flex rounded-lg bg-canvas p-0.5" title={title}>
-      {(['sq', 'me', 'en'] as Lang[]).map((l) => (
+      {langs.map(({ code: l }) => (
         <button
           key={l}
           type="button"
@@ -264,17 +266,17 @@ export function LangTabs({ value, onChange, missing, title }: { value: Lang; onC
   );
 }
 
-/** Single-line localized input driven by an external language (see LangTabs). Shows the ME text as a hint when a translation is missing. */
+/** Single-line localized input driven by an external language (see LangTabs). Shows the Albanian text as a hint when a translation is missing. */
 export function MiniL10n({ value, lang, onChange, placeholder, className, invalid }: { value: L10n; lang: Lang; onChange: (v: L10n) => void; placeholder?: string; className?: string; invalid?: boolean }) {
   const v = value ?? { me: '', sq: '', en: '' };
-  const missing = lang !== 'me' && !v[lang]?.trim() && !!v.me?.trim();
+  const missing = lang !== 'sq' && !v[lang]?.trim() && !!v.sq?.trim();
   return (
     <div className={cn('relative min-w-0', className)}>
       <input
         value={v[lang] ?? ''}
-        placeholder={missing ? v.me : placeholder}
+        placeholder={missing ? v.sq : placeholder}
         aria-invalid={invalid || undefined}
-        onChange={(e) => onChange({ ...v, [lang]: e.target.value })}
+        onChange={(e) => onChange(withText(v, lang, e.target.value))}
         className={cn(
           'h-9 w-full rounded-lg border bg-white pl-3 pr-10 text-[13.5px] text-ink outline-none transition placeholder:text-muted/55 focus:border-ink/40 focus:ring-4 focus:ring-ink/5',
           missing ? 'border-amber-300 placeholder:italic' : invalid ? 'border-red-400' : 'border-line hover:border-ink/20',

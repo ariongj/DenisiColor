@@ -183,12 +183,12 @@ export default function DraftOrders() {
   return (
     <div className="animate-fade-in">
       <PageHeader
-        breadcrumbs={[{ label: ta('nav_orders'), to: '/admin/narudzbe' }, ta('nav_drafts')]}
+        breadcrumbs={[{ label: ta('nav_orders'), to: '/admin/porosite' }, ta('nav_drafts')]}
         title={ta('nav_drafts')}
         description={t('description')}
         actions={
           can('drafts', 'edit') && (
-            <ButtonLink to="/admin/nacrti/novi" size="sm" shape="rounded" icon={<Plus className="h-4 w-4" />}>
+            <ButtonLink to="/admin/draftet/shto" size="sm" shape="rounded" icon={<Plus className="h-4 w-4" />}>
               {t('create')}
             </ButtonLink>
           )
@@ -227,7 +227,7 @@ export default function DraftOrders() {
             action={
               !drafts.length &&
               can('drafts', 'edit') && (
-                <ButtonLink to="/admin/nacrti/novi" size="sm" shape="rounded" icon={<Plus className="h-4 w-4" />}>
+                <ButtonLink to="/admin/draftet/shto" size="sm" shape="rounded" icon={<Plus className="h-4 w-4" />}>
                   {t('create')}
                 </ButtonLink>
               )
@@ -255,7 +255,7 @@ export default function DraftOrders() {
                   const order = d.convertedOrderId ? orders.find((o) => o.id === d.convertedOrderId) : undefined;
                   const sel = selected.has(d.id);
                   return (
-                    <tr key={d.id} onClick={() => navigate(`/admin/nacrti/${d.id}`)} className={cn('cursor-pointer transition-colors', sel ? 'bg-ink/[0.035]' : 'hover:bg-canvas/70')}>
+                    <tr key={d.id} onClick={() => navigate(`/admin/draftet/${d.id}`)} className={cn('cursor-pointer transition-colors', sel ? 'bg-ink/[0.035]' : 'hover:bg-canvas/70')}>
                       <Td className="w-10">
                         <Check
                           checked={sel}
@@ -284,7 +284,7 @@ export default function DraftOrders() {
                       <Td className="whitespace-nowrap text-right font-semibold tabular-nums">{money(totals.get(d.id)?.grandTotal ?? 0, lang)}</Td>
                       <Td className="whitespace-nowrap">
                         {order ? (
-                          <Link to={`/admin/narudzbe/${order.id}`} onClick={(e) => e.stopPropagation()} className="font-semibold text-ink underline-offset-2 hover:underline">
+                          <Link to={`/admin/porosite/${order.id}`} onClick={(e) => e.stopPropagation()} className="font-semibold text-ink underline-offset-2 hover:underline">
                             #{order.number}
                           </Link>
                         ) : (
@@ -300,7 +300,7 @@ export default function DraftOrders() {
             <ul className="divide-y divide-line/70 md:hidden">
               {filtered.map((d) => (
                 <li key={d.id}>
-                  <Link to={`/admin/nacrti/${d.id}`} className="block px-4 py-3.5 active:bg-canvas">
+                  <Link to={`/admin/draftet/${d.id}`} className="block px-4 py-3.5 active:bg-canvas">
                     <span className="flex items-center justify-between gap-3">
                       <span className="text-[14.5px] font-semibold tabular-nums">{d.number}</span>
                       <span className="text-[14.5px] font-semibold tabular-nums">{money(totals.get(d.id)?.grandTotal ?? 0, lang)}</span>

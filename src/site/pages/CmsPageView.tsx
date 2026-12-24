@@ -81,7 +81,7 @@ export default function CmsPageView() {
           return (
             <li key={p.id}>
               <Link
-                to={`/stranica/${p.slug}`}
+                to={`/faqe/${p.slug}`}
                 aria-current={current ? 'page' : undefined}
                 className={cn(
                   'group flex items-center gap-3 rounded-2xl px-3 py-3 text-[14.5px] font-semibold transition-colors',

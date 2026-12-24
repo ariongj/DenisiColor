@@ -12,6 +12,7 @@ import { FormField, NumInput, SelectInput, TextInput, ToggleRow } from './parts'
 import { TagsInput } from './TagsInput';
 import type { Requirement, ShippingInfo } from './model';
 import { langShort } from '@/admin/i18n';
+import { activeLangCodes } from '@/i18n/active';
 
 /* ------------------------------------------------------------------ */
 /* Status + publishing checklist                                       */
@@ -88,7 +89,7 @@ export function StatusCard({
           <div className="flex items-center justify-between gap-3 border-t border-line/70 pt-3.5">
             <span className="text-[13px] font-semibold text-ink-soft">{t('translations')}</span>
             <div className="flex gap-1.5">
-              {(['me', 'sq', 'en'] as Lang[]).map((lg) => {
+              {activeLangCodes().map((lg) => {
                 const miss = translations.miss[lg];
                 return (
                   <span

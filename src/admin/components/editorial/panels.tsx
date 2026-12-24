@@ -152,8 +152,8 @@ export function SeoCard({
   const t = useDict(cx, 'admin');
   const lang = useLang('admin');
   const s = seo ?? emptySeo();
-  const title = s.title[lang]?.trim() || s.title.me.trim() || fallbackTitle;
-  const description = s.description[lang]?.trim() || s.description.me.trim() || fallbackDescription;
+  const title = s.title[lang]?.trim() || s.title.sq.trim() || fallbackTitle;
+  const description = s.description[lang]?.trim() || s.description.sq.trim() || fallbackDescription;
   return (
     <Card title={t('seo')} description={`${t('seoHint')} ${t('seoFallback')}`} bodyClassName="space-y-5">
       <SearchPreview domain={domain} path={path} title={`${title} | ${interpolate('{shop}')}`} description={description} />

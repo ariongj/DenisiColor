@@ -427,7 +427,7 @@ function DuplicateReport({ rows, opts }: { rows: ImportRow[]; opts: ImportOption
           {inCatalog.map((r) => (
             <li key={`c${r.line}`} className="flex items-start gap-1.5">
               <RefreshCw className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-soft" />
-              {t('imp_dupInCatalog', { sku: r.sku, name: r.existing?.name.me ?? '', action: opts.onExisting === 'update' ? t('imp_actUpdate') : t('imp_actSkip') })}
+              {t('imp_dupInCatalog', { sku: r.sku, name: r.existing?.name.sq ?? '', action: opts.onExisting === 'update' ? t('imp_actUpdate') : t('imp_actSkip') })}
             </li>
           ))}
         </ul>

@@ -161,7 +161,7 @@ export function PlacementsCard({
                     <PlacementStatusPill state={state} />
                   </span>
                   {!isNew && (
-                    <Link to={`/admin/prodavnica/slajdovi/${p.id}`} title={ta('edit')} aria-label={ta('edit')} className="grid h-8 w-8 place-items-center rounded-lg text-muted transition hover:bg-canvas hover:text-ink">
+                    <Link to={`/admin/dyqani/slajdet/${p.id}`} title={ta('edit')} aria-label={ta('edit')} className="grid h-8 w-8 place-items-center rounded-lg text-muted transition hover:bg-canvas hover:text-ink">
                       <Pencil className="h-4 w-4" />
                     </Link>
                   )}

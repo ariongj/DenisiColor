@@ -38,22 +38,22 @@ export default function DiscountEdit() {
   const ta = useDict(adm, 'admin');
   const can = useCan();
   const discounts = useDb((s) => s.discounts);
-  const isNew = id === 'novi';
+  const isNew = id === 'shto';
   const existing = isNew ? undefined : discounts.find((d) => d.id === id);
   const kindParam = params.get('lloji');
-  const crumbs = [{ label: ta('nav_discounts'), to: '/admin/popusti' }];
+  const crumbs = [{ label: ta('nav_discounts'), to: '/admin/zbritjet' }];
 
   if (!isNew && !existing)
     return (
       <div className="pb-24">
-        <PageHeader back="/admin/popusti" breadcrumbs={[...crumbs, t('notFoundTitle')]} title={t('notFoundTitle')} />
+        <PageHeader back="/admin/zbritjet" breadcrumbs={[...crumbs, t('notFoundTitle')]} title={t('notFoundTitle')} />
         <Card>
           <div className="flex flex-col items-center px-4 py-12 text-center">
             <div className="mb-4 grid h-12 w-12 place-items-center rounded-xl bg-canvas text-ink-soft ring-1 ring-inset ring-line">
               <FileQuestion className="h-5 w-5" />
             </div>
             <p className="max-w-sm text-[13.5px] text-muted">{t('notFoundText')}</p>
-            <ButtonLink to="/admin/popusti" variant="outline" shape="rounded" size="sm" className="mt-5">
+            <ButtonLink to="/admin/zbritjet" variant="outline" shape="rounded" size="sm" className="mt-5">
               {t('backToList')}
             </ButtonLink>
           </div>
@@ -64,7 +64,7 @@ export default function DiscountEdit() {
   if (isNew && (!isKind(kindParam) || !can('discounts', 'edit')))
     return (
       <div className="pb-24">
-        <PageHeader back="/admin/popusti" breadcrumbs={[...crumbs, t('crumbCreate')]} title={t('chooseTitle')} description={t('chooseText')} />
+        <PageHeader back="/admin/zbritjet" breadcrumbs={[...crumbs, t('crumbCreate')]} title={t('chooseTitle')} description={t('chooseText')} />
         {can('discounts', 'edit') ? <TypeGrid onChoose={(k) => setParams({ lloji: k }, { replace: true })} className="max-w-4xl" /> : <Note icon={<ShieldAlert className="h-3.5 w-3.5" />}>{t('readOnly')}</Note>}
       </div>
     );
@@ -207,11 +207,11 @@ function Editor({ initial, isNew }: { initial: Discount; isNew: boolean }) {
     setShowErrors(false);
     if (isNew) {
       toast.success(canPublish ? t('savedNew') : t('savedPending'), { description: out.method === 'code' ? out.code : out.title });
-      navigate(`/admin/popusti/${out.id}`, { replace: true });
+      navigate(`/admin/zbritjet/${out.id}`, { replace: true });
     } else toast.success(ta('saved'), { description: out.method === 'code' ? out.code : out.title });
   };
   const discard = () => {
-    if (isNew) return navigate('/admin/popusti');
+    if (isNew) return navigate('/admin/zbritjet');
     setD(saved);
     setZonesSome(zonesMode(saved) === 'some');
     setShowErrors(false);
@@ -221,13 +221,13 @@ function Editor({ initial, isNew }: { initial: Discount; isNew: boolean }) {
     const copy: Discount = { ...structuredClone(saved), id, title: `${saved.title}${t('copySuffix')}`, code: saved.method === 'code' ? generateCode({ ...saved, id }, discounts, saved.code) : undefined, status: 'draft', uses: 0, createdAt: new Date().toISOString() };
     upsert('discounts', copy);
     toast.success(t('duplicated'), { description: copy.method === 'code' ? copy.code : copy.title });
-    navigate(`/admin/popusti/${id}`);
+    navigate(`/admin/zbritjet/${id}`);
   };
   const remove = async () => {
     if (!(await confirmDialog({ title: t('deleteTitle', { name: saved.method === 'code' ? normalizeCode(saved.code) : saved.title }), text: t('deleteText'), confirmLabel: ta('delete'), danger: true }))) return;
     removeItem('discounts', saved.id);
     toast.success(t('deletedToast'), { description: saved.title });
-    navigate('/admin/popusti');
+    navigate('/admin/zbritjet');
   };
   const changeType = (k: DiscountKind) => {
     setTypeOpen(false);
@@ -287,8 +287,8 @@ function Editor({ initial, isNew }: { initial: Discount; isNew: boolean }) {
   return (
     <div className="pb-28">
       <PageHeader
-        back="/admin/popusti"
-        breadcrumbs={[{ label: ta('nav_discounts'), to: '/admin/popusti' }, isNew ? t('crumbCreate') : headTitle]}
+        back="/admin/zbritjet"
+        breadcrumbs={[{ label: ta('nav_discounts'), to: '/admin/zbritjet' }, isNew ? t('crumbCreate') : headTitle]}
         title={<span className={cn(!isNew && saved.method === 'code' && 'font-mono tracking-wide')}>{headTitle}</span>}
         badge={!isNew ? <StatePill state={discountState(saved)} /> : undefined}
         actions={actions}

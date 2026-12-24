@@ -44,9 +44,9 @@ export function SeoCard({
   const domain = adminEmail.split('@')[1] || BRAND.domain;
   const seo = draft.seo ?? {};
   // Mirrors the storefront <title>: "{name} — {company}" (see usePageTitle), in the panel language.
-  const autoTitle = `${draft.name[lang]?.trim() || draft.name.me.trim() || t('f_title')} — ${company}`;
+  const autoTitle = `${draft.name[lang]?.trim() || draft.name.sq.trim() || t('f_title')} — ${company}`;
   const title = seo.title?.trim() || autoTitle;
-  const autoDesc = draft.short[lang]?.trim() || draft.description[lang]?.trim() || draft.short.me.trim() || draft.description.me.trim();
+  const autoDesc = draft.short[lang]?.trim() || draft.description[lang]?.trim() || draft.short.sq.trim() || draft.description.sq.trim();
   const desc = seo.description?.trim() || autoDesc;
   const price = basePrice(draft);
   const toOrder = draft.stock >= 999 || draft.stock <= 0;
@@ -75,7 +75,7 @@ export function SeoCard({
               <span className="flex items-center gap-1.5">
                 <Link2 className="h-3.5 w-3.5" />
                 <span>
-                  <span className="max-sm:hidden">{domain}</span>/proizvod/
+                  <span className="max-sm:hidden">{domain}</span>/produkti/
                 </span>
               </span>
             }

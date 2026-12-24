@@ -120,7 +120,7 @@ export function AccountMenu() {
                   <ExternalLink className="h-4 w-4 text-muted" /> {t('viewSite')}
                 </a>
                 {can('settings') && (
-                  <Link to="/admin/konfiguracija" onClick={close} className="flex h-9 items-center gap-2.5 rounded-lg px-2 text-[13px] font-medium text-ink hover:bg-[#f5f5f5]">
+                  <Link to="/admin/konfigurimet" onClick={close} className="flex h-9 items-center gap-2.5 rounded-lg px-2 text-[13px] font-medium text-ink hover:bg-[#f5f5f5]">
                     <Settings className="h-4 w-4 text-muted" /> {t('nav_settings')}
                   </Link>
                 )}

@@ -49,21 +49,21 @@ const blank = (): Collection => ({
 
 export default function CollectionEdit() {
   const { id } = useParams();
-  const isNew = !id || id === 'novi';
+  const isNew = !id || id === 'shto';
   const source = useDb((s) => (isNew ? undefined : s.collections.find((c) => c.id === id)));
   const t = useDict(cd, 'admin');
   const ta = useDict(adm, 'admin');
   if (!isNew && !source) {
     return (
       <div>
-        <PageHeader back="/admin/kolekcije" breadcrumbs={[{ label: ta('nav_products'), to: '/admin/proizvodi' }, { label: ta('nav_collections'), to: '/admin/kolekcije' }, t('notFound')]} title={t('notFound')} />
+        <PageHeader back="/admin/koleksionet" breadcrumbs={[{ label: ta('nav_products'), to: '/admin/produktet' }, { label: ta('nav_collections'), to: '/admin/koleksionet' }, t('notFound')]} title={t('notFound')} />
         <Card>
           <EmptyState
             icon={<FolderSearch className="h-6 w-6" />}
             title={t('notFound')}
             text={t('notFoundText')}
             action={
-              <ButtonLink to="/admin/kolekcije" variant="outline" shape="rounded" size="sm">
+              <ButtonLink to="/admin/koleksionet" variant="outline" shape="rounded" size="sm">
                 {t('backToList')}
               </ButtonLink>
             }
@@ -72,7 +72,7 @@ export default function CollectionEdit() {
       </div>
     );
   }
-  // keyed so "novi" → saved id remounts with the stored data
+  // keyed so "shto" → saved id remounts with the stored data
   return <Editor key={source?.id ?? 'new'} source={source} />;
 }
 
@@ -103,7 +103,7 @@ function Editor({ source }: { source?: Collection }) {
 
   const [original, setOriginal] = useState<Collection>(() => structuredClone(source ?? blank()));
   const [form, setForm] = useState<Collection>(original);
-  const autoFor = (c: Collection) => !c.slug || c.slug === slugify(c.title.me);
+  const autoFor = (c: Collection) => !c.slug || c.slug === slugify(c.title.sq);
   const [slugAuto, setSlugAuto] = useState(() => autoFor(original));
   const [tried, setTried] = useState(false);
   const [showAll, setShowAll] = useState(false);
@@ -125,8 +125,8 @@ function Editor({ source }: { source?: Collection }) {
   type Errors = Partial<Record<'title' | 'slug' | 'rules', string>>;
   const validate = (f: Collection): Errors => {
     const e: Errors = {};
-    if (!f.title.me.trim()) e.title = t('e_title');
-    const slug = slugify(f.slug) || slugify(f.title.me);
+    if (!f.title.sq.trim()) e.title = t('e_title');
+    const slug = slugify(f.slug) || slugify(f.title.sq);
     if (slug && collections.some((c) => c.slug === slug && c.id !== f.id)) e.slug = t('e_slug');
     if (f.kind === 'smart') {
       if (!f.rules.length) e.rules = t('e_noRules');
@@ -151,7 +151,7 @@ function Editor({ source }: { source?: Collection }) {
     const next: Collection = {
       ...form,
       id: cid,
-      slug: uniqueCollectionSlug(slugify(form.slug) || slugify(form.title.me) || cid, cid, collections),
+      slug: uniqueCollectionSlug(slugify(form.slug) || slugify(form.title.sq) || cid, cid, collections),
       published: canPublish ? form.published : original.published,
       seo: seo.title || seo.description ? seo : undefined,
       createdAt: form.createdAt || new Date().toISOString(),
@@ -165,7 +165,7 @@ function Editor({ source }: { source?: Collection }) {
     toast.success(isNew ? t('created') : t('saved'), { description: l(stored.title) });
     if (isNew) {
       bypass.current = true;
-      navigate(`/admin/kolekcije/${cid}`, { replace: true });
+      navigate(`/admin/koleksionet/${cid}`, { replace: true });
     }
   };
   const discard = () => {
@@ -223,7 +223,7 @@ function Editor({ source }: { source?: Collection }) {
     remove('collections', source.id);
     toast.success(t('deleted'), { description: l(source.title) });
     bypass.current = true;
-    navigate('/admin/kolekcije');
+    navigate('/admin/koleksionet');
   };
   const duplicate = () => {
     if (!source) return;
@@ -239,7 +239,7 @@ function Editor({ source }: { source?: Collection }) {
     };
     upsert('collections', copy);
     toast.success(t('duplicated'), { description: l(copy.title) });
-    navigate(`/admin/kolekcije/${cid}`);
+    navigate(`/admin/koleksionet/${cid}`);
   };
   const setKind = (kind: Collection['kind']) =>
     setForm((f) => {
@@ -248,7 +248,7 @@ function Editor({ source }: { source?: Collection }) {
       return { ...f, kind };
     });
 
-  const siteUrl = href(`/kolekcija/${original.slug}${original.published ? '' : '?preview=1'}`);
+  const siteUrl = href(`/koleksioni/${original.slug}${original.published ? '' : '?preview=1'}`);
   const menu: MenuItem[] = isNew
     ? []
     : [
@@ -262,8 +262,8 @@ function Editor({ source }: { source?: Collection }) {
   return (
     <div className="pb-28">
       <PageHeader
-        back="/admin/kolekcije"
-        breadcrumbs={[{ label: ta('nav_products'), to: '/admin/proizvodi' }, { label: ta('nav_collections'), to: '/admin/kolekcije' }, l(original.title) || t('newTitle')]}
+        back="/admin/koleksionet"
+        breadcrumbs={[{ label: ta('nav_products'), to: '/admin/produktet' }, { label: ta('nav_collections'), to: '/admin/koleksionet' }, l(original.title) || t('newTitle')]}
         title={<span className="line-clamp-2">{l(form.title) || t('newTitle')}</span>}
         badge={!isNew && <PublishedLabel published={original.published} />}
         description={!isNew && original.createdAt ? t('createdOn', { date: date(original.createdAt, lang) }) : t('description')}
@@ -313,7 +313,7 @@ function Editor({ source }: { source?: Collection }) {
                       label={t('f_title')}
                       required
                       value={form.title}
-                      onChange={(title) => setForm((f) => ({ ...f, title, slug: slugAuto ? slugify(title.me) : f.slug }))}
+                      onChange={(title) => setForm((f) => ({ ...f, title, slug: slugAuto ? slugify(title.sq) : f.slug }))}
                       className={cn(errors.title && '[&_input]:border-red-500 [&_input]:ring-4 [&_input]:ring-red-500/10')}
                     />
                     <FieldError>{errors.title}</FieldError>
@@ -437,7 +437,7 @@ function Editor({ source }: { source?: Collection }) {
                             type="button"
                             onClick={() => {
                               setSlugAuto(true);
-                              set({ slug: slugify(form.title.me) });
+                              set({ slug: slugify(form.title.sq) });
                             }}
                             className="inline-flex items-center gap-1 font-semibold text-ink hover:underline"
                           >
@@ -452,7 +452,7 @@ function Editor({ source }: { source?: Collection }) {
                         <span className="flex items-center gap-1.5">
                           <Link2 className="h-3.5 w-3.5" />
                           <span>
-                            <span className="max-sm:hidden">{domain}</span>/kolekcija/
+                            <span className="max-sm:hidden">{domain}</span>/koleksioni/
                           </span>
                         </span>
                       }
@@ -468,10 +468,10 @@ function Editor({ source }: { source?: Collection }) {
                     />
                   </FormField>
                   <FormField label={t('f_metaTitle')} hint={t('f_metaTitle_h')} aside={<Counter n={(form.seo?.title ?? '').length} max={60} />}>
-                    <TextInput value={form.seo?.title ?? ''} placeholder={`${form.title.me.trim() || t('f_title')} — ${companyName}`} onChange={(e) => set({ seo: { ...form.seo, title: e.target.value } })} aria-label={t('f_metaTitle')} />
+                    <TextInput value={form.seo?.title ?? ''} placeholder={`${form.title.sq.trim() || t('f_title')} — ${companyName}`} onChange={(e) => set({ seo: { ...form.seo, title: e.target.value } })} aria-label={t('f_metaTitle')} />
                   </FormField>
                   <FormField label={t('f_metaDesc')} hint={t('f_metaDesc_h')} aside={<Counter n={(form.seo?.description ?? '').length} max={160} />}>
-                    <Textarea rows={3} value={form.seo?.description ?? ''} placeholder={form.description.me} onChange={(e) => set({ seo: { ...form.seo, description: e.target.value } })} aria-label={t('f_metaDesc')} className="rounded-lg! px-3! py-2.5! text-[14px]!" />
+                    <Textarea rows={3} value={form.seo?.description ?? ''} placeholder={form.description.sq} onChange={(e) => set({ seo: { ...form.seo, description: e.target.value } })} aria-label={t('f_metaDesc')} className="rounded-lg! px-3! py-2.5! text-[14px]!" />
                   </FormField>
                   <div>
                     <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
@@ -479,10 +479,10 @@ function Editor({ source }: { source?: Collection }) {
                     </div>
                     <div className="rounded-xl border border-line bg-white p-4 shadow-[0_1px_6px_rgb(32_33_36/0.08)]" style={{ fontFamily: 'arial, sans-serif' }}>
                       <div className="truncate text-[12px] text-[#4d5156]">
-                        https://{domain} › kolekcija › {slugify(form.slug) || slugify(form.title.me) || '…'}
+                        https://{domain} › koleksioni › {slugify(form.slug) || slugify(form.title.sq) || '…'}
                       </div>
-                      <div className="mt-1 line-clamp-1 text-[19px] leading-snug text-[#1a0dab]">{form.seo?.title?.trim() || `${form.title.me.trim() || t('f_title')} — ${companyName}`}</div>
-                      <p className="mt-1 line-clamp-2 text-[13.5px] leading-[1.55] text-[#4d5156]">{form.seo?.description?.trim() || form.description.me.trim() || '—'}</p>
+                      <div className="mt-1 line-clamp-1 text-[19px] leading-snug text-[#1a0dab]">{form.seo?.title?.trim() || `${form.title.sq.trim() || t('f_title')} — ${companyName}`}</div>
+                      <p className="mt-1 line-clamp-2 text-[13.5px] leading-[1.55] text-[#4d5156]">{form.seo?.description?.trim() || form.description.sq.trim() || '—'}</p>
                     </div>
                   </div>
                 </div>
@@ -542,13 +542,13 @@ function Editor({ source }: { source?: Collection }) {
                 ) : (
                   <ul className="space-y-1.5 text-[13.5px]">
                     {usage.discounts.map((d) => (
-                      <UsageRow key={d.id} kind={t('usage_discount')} label={d.title} to={`/admin/popusti/${d.id}`} />
+                      <UsageRow key={d.id} kind={t('usage_discount')} label={d.title} to={`/admin/zbritjet/${d.id}`} />
                     ))}
                     {usage.offers.map((o) => (
-                      <UsageRow key={o.id} kind={t('usage_offer')} label={l(o.name)} to={`/admin/ponude/${o.id}`} />
+                      <UsageRow key={o.id} kind={t('usage_offer')} label={l(o.name)} to={`/admin/ofertat/${o.id}`} />
                     ))}
                     {usage.menus.map((m) => (
-                      <UsageRow key={m.id} kind={t('usage_menu')} label={m.title} to="/admin/meniji" />
+                      <UsageRow key={m.id} kind={t('usage_menu')} label={m.title} to="/admin/menute" />
                     ))}
                   </ul>
                 )}

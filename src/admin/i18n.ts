@@ -163,7 +163,7 @@ export const adm = defineDict({
   },
   sq: {
     loginHero: 'Dyqani, porositë dhe ofertat — në një panel.',
-    loginHeroText: 'Produktet, porositë, kërkesat për ofertë dhe përmbajtja e faqes — në shqip, serbisht dhe anglisht.',
+    loginHeroText: 'Produktet, porositë, kërkesat për ofertë dhe përmbajtja e faqes — në shqip dhe anglisht.',
     nav_overview: 'Përmbledhje',
     nav_orders: 'Porositë',
     nav_drafts: 'Draftet',
@@ -319,7 +319,7 @@ export const adm = defineDict({
   },
   en: {
     loginHero: 'Your shop, orders and quotes — in one panel.',
-    loginHeroText: 'Products, orders, quote requests and website content — in Albanian, Serbian and English.',
+    loginHeroText: 'Products, orders, quote requests and website content — in Albanian and English.',
     nav_overview: 'Overview',
     nav_orders: 'Orders',
     nav_drafts: 'Drafts',

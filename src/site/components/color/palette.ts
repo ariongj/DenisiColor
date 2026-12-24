@@ -249,7 +249,7 @@ export function mix(a: string, b: string, t: number) {
 /** Display name of a paint in the given language (custom colours show their hex). */
 export function paintName(paint: Paint, lang: Lang, customLabel: string) {
   const s = swatch(paint.code);
-  if (s) return s.name[lang] || s.name.me;
+  if (s) return s.name[lang] || s.name.sq;
   return customLabel;
 }
 

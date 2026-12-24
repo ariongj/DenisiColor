@@ -1,5 +1,5 @@
 // Konfigurimet — a separate settings space (proposal pp.39–42, mock-up p.41):
-// sub-navigation on the left, one section per route (/admin/konfiguracija/:section), one shared draft + SaveBar.
+// sub-navigation on the left, one section per route (/admin/konfigurimet/:section), one shared draft + SaveBar.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Navigate, useParams } from 'react-router';
 import { toast } from 'sonner';
@@ -45,7 +45,7 @@ function validate(d: SettingsX, t: (k: 'invalidPrefix' | 'needLocation' | 'subje
   if (d.adminEmail && !isEmail(d.adminEmail)) e.adminEmail = invalidEmail;
   const locs = d.locations ?? [];
   if (!locs.length || !locs.some((l) => l.isDefault)) e.locations = t('needLocation');
-  if ((d.notifications ?? []).some((n) => !n.subject?.me?.trim())) e.notifications = t('subjectMissing');
+  if ((d.notifications ?? []).some((n) => !n.subject?.sq?.trim())) e.notifications = t('subjectMissing');
   return e;
 }
 
@@ -117,7 +117,7 @@ export default function SettingsPage() {
     return out;
   }, [draft]);
 
-  if (!def) return <Navigate to="/admin/konfiguracija" replace />;
+  if (!def) return <Navigate to="/admin/konfigurimet" replace />;
   if (def.to) return <Navigate to={def.to} replace />;
 
   const props: SecProps = { s: draft, set, setExt, errors, readOnly };

@@ -47,10 +47,10 @@ export function OfferEnded({ slug, offer, state, others }: { slug?: string; offe
             </div>
           )}
           <div className="mt-8 flex w-full animate-fade-up flex-col items-stretch justify-center gap-3 [animation-delay:220ms] sm:w-auto sm:flex-row sm:items-center">
-            <ButtonLink to="/proizvodi" size="lg" icon={<Percent className="h-4 w-4" />}>
+            <ButtonLink to="/produktet" size="lg" icon={<Percent className="h-4 w-4" />}>
               {t('onSale')}
             </ButtonLink>
-            <ButtonLink to="/proizvodi" size="lg" variant="outline" iconRight={<ArrowRight className="h-4 w-4" />}>
+            <ButtonLink to="/produktet" size="lg" variant="outline" iconRight={<ArrowRight className="h-4 w-4" />}>
               {t('allProducts')}
             </ButtonLink>
           </div>

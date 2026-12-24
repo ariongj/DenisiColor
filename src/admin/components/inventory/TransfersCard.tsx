@@ -61,7 +61,7 @@ export function TransfersCard() {
           </ul>
           <p className="mt-3 border-t border-line/70 pt-3 text-[12.5px] text-ink-soft">{locations.length > 1 ? t('tr_ready', { n: locations.length }) : t('tr_one')}</p>
           {can('settings') && (
-            <Link to="/admin/konfiguracija" className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-ink hover:underline">
+            <Link to="/admin/konfigurimet" className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-ink hover:underline">
               <Settings2 className="h-3.5 w-3.5" />
               {t('tr_manage')}
             </Link>

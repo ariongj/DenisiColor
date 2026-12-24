@@ -56,20 +56,20 @@ function useNotifications() {
     if (can('orders')) {
       for (const o of orders) {
         if (o.seen) continue;
-        out.push({ id: o.id, kind: 'order', group: 'new', at: o.createdAt, when: timeAgo(o.createdAt, lang), to: `/admin/narudzbe/${o.id}`, title: t('newOrder', { n: o.number }), sub: `${o.customer.firstName} ${o.customer.lastName} · ${money(o.total, lang)}` });
+        out.push({ id: o.id, kind: 'order', group: 'new', at: o.createdAt, when: timeAgo(o.createdAt, lang), to: `/admin/porosite/${o.id}`, title: t('newOrder', { n: o.number }), sub: `${o.customer.firstName} ${o.customer.lastName} · ${money(o.total, lang)}` });
       }
     }
     if (can('contacts')) {
       for (const q of inquiries) {
         if (q.seen) continue;
-        out.push({ id: q.id, kind: 'contact', group: 'new', at: q.createdAt, when: timeAgo(q.createdAt, lang), to: `/admin/kontakti?id=${q.id}`, title: t('newInquiry', { name: q.name }), sub: q.message.replace(/\s+/g, ' ').slice(0, 80) });
+        out.push({ id: q.id, kind: 'contact', group: 'new', at: q.createdAt, when: timeAgo(q.createdAt, lang), to: `/admin/kontaktet?id=${q.id}`, title: t('newInquiry', { name: q.name }), sub: q.message.replace(/\s+/g, ' ').slice(0, 80) });
       }
     }
     if (can('appointments')) {
       for (const b of bookings) {
         if (b.status !== 'pending') continue;
         const svc = services.find((s) => s.id === b.serviceId);
-        out.push({ id: b.id, kind: 'booking', group: 'attention', at: b.start, when: dateTime(b.start, lang), to: `/admin/termini?id=${b.id}`, title: t('pendingBooking', { name: b.customerName }), sub: [svc && l(svc.name), b.city].filter(Boolean).join(' · ') });
+        out.push({ id: b.id, kind: 'booking', group: 'attention', at: b.start, when: dateTime(b.start, lang), to: `/admin/terminet?id=${b.id}`, title: t('pendingBooking', { name: b.customerName }), sub: [svc && l(svc.name), b.city].filter(Boolean).join(' · ') });
       }
     }
     if (can('offers')) {
@@ -77,7 +77,7 @@ function useNotifications() {
         if (!o.endsAt || offerState(o, now) !== 'active') continue;
         const left = new Date(o.endsAt).getTime() - now;
         if (left <= 0 || left > H48) continue;
-        out.push({ id: o.id, kind: 'offer', group: 'attention', at: o.endsAt, when: dateTime(o.endsAt, lang), to: `/admin/ponude/${o.id}`, title: t('offerEnding', { name: l(o.name), h: Math.max(1, Math.round(left / 3600000)) }), sub: l(o.badge) || l(o.description) });
+        out.push({ id: o.id, kind: 'offer', group: 'attention', at: o.endsAt, when: dateTime(o.endsAt, lang), to: `/admin/ofertat/${o.id}`, title: t('offerEnding', { name: l(o.name), h: Math.max(1, Math.round(left / 3600000)) }), sub: l(o.badge) || l(o.description) });
       }
     }
     const fresh = out.filter((n) => n.group === 'new').sort((a, b) => b.at.localeCompare(a.at));
@@ -106,7 +106,7 @@ export function useNewOrderToasts() {
       if (!can('orders')) continue;
       toast.success(t('newOrder', { n: o.number }), {
         description: `${o.customer.firstName} ${o.customer.lastName} · ${money(o.total, lang)}`,
-        action: { label: t('open'), onClick: () => navigate(`/admin/narudzbe/${o.id}`) },
+        action: { label: t('open'), onClick: () => navigate(`/admin/porosite/${o.id}`) },
       });
     }
   }, [orders, t, lang, can, navigate]);

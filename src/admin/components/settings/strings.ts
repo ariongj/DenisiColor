@@ -52,7 +52,7 @@ export const S = defineDict({
   sq: {
     invalidPrefix: 'Prefiksi: 1–6 karaktere (shkronja të mëdha, numra, vizë)',
     needLocation: 'Duhet të paktën një lokacion, njëri prej tyre parazgjedhur',
-    subjectMissing: 'Çdo shabllon duhet të ketë titull në serbisht (çelësi bazë)',
+    subjectMissing: 'Çdo shabllon duhet të ketë titull në shqip',
     title: 'Konfigurimet',
     navLabel: 'Seksionet e konfigurimeve',
     chooseSection: 'Zgjidhni seksionin',
@@ -99,7 +99,7 @@ export const S = defineDict({
   en: {
     invalidPrefix: 'Prefix: 1–6 characters (capitals, digits, hyphen)',
     needLocation: 'At least one location is needed, one of them the default',
-    subjectMissing: 'Every template needs a Serbian (base) subject',
+    subjectMissing: 'Every template needs a subject in Albanian',
     title: 'Settings',
     navLabel: 'Settings sections',
     chooseSection: 'Choose a section',

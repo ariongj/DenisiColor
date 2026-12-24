@@ -191,7 +191,7 @@ export function ModelDrawer({
             <CalendarClock className="mt-0.5 h-4 w-4 shrink-0" />
             <span>
               {t('pdfNote2')}{' '}
-              <Link to="/admin/termini/usluge" className="font-semibold text-ink underline-offset-2 hover:underline">
+              <Link to="/admin/terminet/sherbimet" className="font-semibold text-ink underline-offset-2 hover:underline">
                 {t('c3Link')} →
               </Link>
             </span>

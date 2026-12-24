@@ -85,18 +85,18 @@ function PurchaseOrderList() {
     };
   }, [purchaseOrders]);
 
-  const open = (p: PurchaseOrder) => navigate(`/admin/nabavke?id=${p.id}`);
+  const open = (p: PurchaseOrder) => navigate(`/admin/furnizimet?id=${p.id}`);
   const expected = (p: PurchaseOrder) => (p.expectedAt ? date(p.expectedAt, lang, { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
 
   return (
     <div className="space-y-5 pb-16">
       <PageHeader
-        breadcrumbs={[{ label: ta('nav_products'), to: '/admin/proizvodi' }, ta('nav_purchasing')]}
+        breadcrumbs={[{ label: ta('nav_products'), to: '/admin/produktet' }, ta('nav_purchasing')]}
         title={t('po_title')}
         description={t('po_subtitle')}
         actions={
           <Gate allowed={canEdit} reason={t('ed_noPermEdit')}>
-            <ButtonLink to="/admin/nabavke?id=novi" shape="rounded" size="sm" icon={<Plus className="h-4 w-4" />} aria-disabled={!canEdit} tabIndex={canEdit ? undefined : -1}>
+            <ButtonLink to="/admin/furnizimet?id=novi" shape="rounded" size="sm" icon={<Plus className="h-4 w-4" />} aria-disabled={!canEdit} tabIndex={canEdit ? undefined : -1}>
               {t('po_new')}
             </ButtonLink>
           </Gate>
@@ -151,7 +151,7 @@ function PurchaseOrderList() {
                 </Button>
               ) : (
                 canEdit && (
-                  <ButtonLink to="/admin/nabavke?id=novi" shape="rounded" size="sm" icon={<Plus className="h-4 w-4" />}>
+                  <ButtonLink to="/admin/furnizimet?id=novi" shape="rounded" size="sm" icon={<Plus className="h-4 w-4" />}>
                     {t('po_new')}
                   </ButtonLink>
                 )

@@ -481,7 +481,7 @@ export const T = defineDict({
     lang_me_d: 'Serbian (Latin script) — Kosovo’s other official language.',
     lang_sq_d: 'Primary site language — always on.',
     lang_en_d: 'For the diaspora and foreign customers.',
-    langNote: 'Disabled languages disappear from the language switcher on the site. The admin panel is always available in all three languages.',
+    langNote: 'Disabled languages disappear from the language switcher on the site. The admin panel is always available in Albanian and English.',
 
     message: 'Message {n}',
     addMessage: 'Add message',

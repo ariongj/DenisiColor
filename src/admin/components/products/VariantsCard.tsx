@@ -135,7 +135,7 @@ export function VariantsCard({
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] text-muted">
             {incoming > 0 && <span className="tabular-nums">{t('inv_incoming', { n: num(incoming, lang) })}</span>}
             {blocked > 0 && <span className="tabular-nums">{t('inv_blocked', { n: num(blocked, lang) })}</span>}
-            <Link to="/admin/inventar" className="inline-flex items-center gap-1 font-semibold text-ink-soft hover:text-ink hover:underline hover:underline-offset-2">
+            <Link to="/admin/inventari" className="inline-flex items-center gap-1 font-semibold text-ink-soft hover:text-ink hover:underline hover:underline-offset-2">
               {t('inv_link')} <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>

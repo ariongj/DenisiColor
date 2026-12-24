@@ -132,7 +132,7 @@ function Body({ ret, order, cap, step }: Props) {
         <div className="flex items-start justify-between gap-3">
           <Eyebrow>{t('order')}</Eyebrow>
           {order && (
-            <Link to={`/admin/narudzbe/${order.id}`} className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-ink-soft hover:text-ink hover:underline">
+            <Link to={`/admin/porosite/${order.id}`} className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-ink-soft hover:text-ink hover:underline">
               {t('openOrder')} <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           )}
@@ -140,7 +140,7 @@ function Body({ ret, order, cap, step }: Props) {
         {order ? (
           <div className="mt-1.5">
             <p className="flex flex-wrap items-baseline gap-x-2">
-              <Link to={`/admin/narudzbe/${order.id}`} className="text-[15px] font-bold tabular-nums text-ink hover:underline">
+              <Link to={`/admin/porosite/${order.id}`} className="text-[15px] font-bold tabular-nums text-ink hover:underline">
                 #{order.number}
               </Link>
               <span className="text-[12.5px] text-muted">
@@ -380,7 +380,7 @@ function Footer({ ret, order, cap, step }: Props) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 text-[12.5px] text-muted">{!editable && <><Lock className="h-3.5 w-3.5" /> {t('readOnly')}</>}</span>
         {order ? (
-          <Link to={`/admin/narudzbe/${order.id}`} className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-ink/15 bg-white px-4 text-[13px] font-semibold text-ink hover:border-ink/35">
+          <Link to={`/admin/porosite/${order.id}`} className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-ink/15 bg-white px-4 text-[13px] font-semibold text-ink hover:border-ink/35">
             {t('openOrder')} #{order.number} <ArrowUpRight className="h-4 w-4" />
           </Link>
         ) : (

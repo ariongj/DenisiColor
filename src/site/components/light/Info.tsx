@@ -7,8 +7,8 @@ import { PRESETS } from './model';
 import { ROOM_ICON } from './parts';
 
 // Blog posts in src/data/content.ts (buildPosts)
-const IP_POST = '/savjeti/cfare-do-te-thote-ip20-ip54-ip65';
-const CCT_POST = '/savjeti/temperatura-e-drites-led-3000k-4000k-6500k';
+const IP_POST = '/keshilla/cfare-do-te-thote-ip20-ip54-ip65';
+const CCT_POST = '/keshilla/temperatura-e-drites-led-3000k-4000k-6500k';
 
 /** The assumptions behind the estimate: target lux per space + formula + efficacy. */
 export function HowWeEstimate() {

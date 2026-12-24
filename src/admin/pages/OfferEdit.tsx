@@ -31,9 +31,9 @@ import { EndedBanner, Stepper, SummaryRow, useStepTitles, type StepInfo } from '
 import { ActionMenu, OfferStatusPill, StaffAvatar, contentLines, periodLines, ruleLines, useOT, type MenuItem } from '@/admin/components/offers/ui';
 
 export default function OfferEdit() {
-  const { id = 'novi' } = useParams();
+  const { id = 'shto' } = useParams();
   const exists = useDb((s) => s.offers.some((o) => o.id === id));
-  if (id !== 'novi' && !exists) return <NotFound />;
+  if (id !== 'shto' && !exists) return <NotFound />;
   return <Editor key={id} id={id} />;
 }
 
@@ -42,14 +42,14 @@ function NotFound() {
   const ta = useDict(adm, 'admin');
   return (
     <div>
-      <PageHeader back="/admin/ponude" breadcrumbs={[ta('nav_growth'), { label: ta('nav_offers'), to: '/admin/ponude' }]} title={t('notFound')} />
+      <PageHeader back="/admin/ofertat" breadcrumbs={[ta('nav_growth'), { label: ta('nav_offers'), to: '/admin/ofertat' }]} title={t('notFound')} />
       <Card>
         <EmptyState
           icon={<Megaphone className="h-6 w-6" />}
           title={t('notFound')}
           text={t('notFoundText')}
           action={
-            <ButtonLink to="/admin/ponude" shape="rounded" size="sm" variant="outline" icon={<ArrowLeft className="h-4 w-4" />}>
+            <ButtonLink to="/admin/ofertat" shape="rounded" size="sm" variant="outline" icon={<ArrowLeft className="h-4 w-4" />}>
               {t('backToList')}
             </ButtonLink>
           }
@@ -64,7 +64,7 @@ const keyOf = (o: OfferX, linked: string[], created: Placement[]) =>
   JSON.stringify([{ ...o, placements: o.placements.includes('home-block') }, [...linked].sort(), created.map((c) => c.id)]);
 
 function Editor({ id }: { id: string }) {
-  const isNew = id === 'novi';
+  const isNew = id === 'shto';
   const t = useOT();
   const ta = useDict(adm, 'admin');
   const l = useL('admin');
@@ -202,7 +202,7 @@ function Editor({ id }: { id: string }) {
     setDraft(next);
     setBase({ offer: next, linked: ids, mode });
     if (!quiet) toast.success(isNew ? t('createdToast') : t('saved'), { description: l(next.name) });
-    if (isNew) navigate(`/admin/ponude/${next.id}?hapi=${step}`, { replace: true });
+    if (isNew) navigate(`/admin/ofertat/${next.id}?hapi=${step}`, { replace: true });
     return next;
   };
   const discard = () => {
@@ -217,7 +217,7 @@ function Editor({ id }: { id: string }) {
   const changeStatus = (status: OfferStatus) => {
     const next = save({ status }, true);
     if (!next) return;
-    logAudit({ action: status === 'active' ? 'publish' : status === 'draft' ? 'unpublish' : 'status', object: 'offer', objectId: next.id, detail: `${next.name.me} → ${status}` });
+    logAudit({ action: status === 'active' ? 'publish' : status === 'draft' ? 'unpublish' : 'status', object: 'offer', objectId: next.id, detail: `${next.name.sq} → ${status}` });
     toast.success(status === 'paused' ? t('toast_paused') : status === 'draft' ? t('toast_draft') : t('toast_resumed'), { description: l(next.name) });
   };
 
@@ -231,7 +231,7 @@ function Editor({ id }: { id: string }) {
       if (d && d.status !== 'active') upsert('discounts', { ...d, status: 'active' });
     }
     if (o.content) for (const p of s.placements) if (p.offerId === next.id && p.status === 'draft') upsert('placements', { ...p, status: 'active' });
-    logAudit({ action: 'publish', object: 'offer', objectId: next.id, detail: next.name.me });
+    logAudit({ action: 'publish', object: 'offer', objectId: next.id, detail: next.name.sq });
     const later = new Date(next.startsAt).getTime() > Date.now();
     toast.success(later ? t('scheduledToast', { d: fullDate(next.startsAt, lang) }) : t('published'), { description: l(next.name) });
     if (!isNew) goStep(later ? 2 : 3);
@@ -246,7 +246,7 @@ function Editor({ id }: { id: string }) {
       const d = s.discounts.find((x) => x.id === next.discountId);
       if (d && d.status === 'active') upsert('discounts', { ...d, status: 'paused' });
     }
-    logAudit({ action: 'archive', object: 'offer', objectId: next.id, detail: next.name.me });
+    logAudit({ action: 'archive', object: 'offer', objectId: next.id, detail: next.name.sq });
     toast.success(t('ended'), { description: l(next.name) });
   };
 
@@ -288,7 +288,7 @@ function Editor({ id }: { id: string }) {
       </Button>
     ) : savedState === 'expired' ? (
       canEdit && (
-        <Button shape="rounded" size="sm" className={cn(full && 'w-full')} icon={<Copy className="h-4 w-4" />} onClick={() => navigate(`/admin/ponude/${act.duplicate(stored!)}`)}>
+        <Button shape="rounded" size="sm" className={cn(full && 'w-full')} icon={<Copy className="h-4 w-4" />} onClick={() => navigate(`/admin/ofertat/${act.duplicate(stored!)}`)}>
           {ta('duplicate')}
         </Button>
       )
@@ -300,7 +300,7 @@ function Editor({ id }: { id: string }) {
 
   const menu: MenuItem[] = [];
   if (stored) {
-    if (canEdit) menu.push({ label: ta('duplicate'), icon: Copy, onSelect: () => navigate(`/admin/ponude/${act.duplicate(stored)}`) });
+    if (canEdit) menu.push({ label: ta('duplicate'), icon: Copy, onSelect: () => navigate(`/admin/ofertat/${act.duplicate(stored)}`) });
     if (savedState === 'scheduled' || savedState === 'paused') menu.push({ label: t('a_unpublish'), icon: RotateCcw, disabled: !canPublish, reason: t('noPublishPerm'), onSelect: () => changeStatus('draft') });
     if (savedState === 'active' || savedState === 'paused') menu.push({ label: t('a_end'), icon: Flag, disabled: !can('offers', 'archive'), reason: t('noPerm'), onSelect: () => goStep(3, 'of-end') });
     if (can('offers', 'delete'))
@@ -310,7 +310,7 @@ function Editor({ id }: { id: string }) {
         danger: true,
         divider: true,
         onSelect: async () => {
-          if (await act.del(stored)) navigate('/admin/ponude');
+          if (await act.del(stored)) navigate('/admin/ofertat');
         },
       });
   }
@@ -366,8 +366,8 @@ function Editor({ id }: { id: string }) {
   return (
     <div className="pb-28">
       <PageHeader
-        back="/admin/ponude"
-        breadcrumbs={[ta('nav_growth'), { label: ta('nav_offers'), to: '/admin/ponude' }, isNew ? t('newTitle') : name]}
+        back="/admin/ofertat"
+        breadcrumbs={[ta('nav_growth'), { label: ta('nav_offers'), to: '/admin/ofertat' }, isNew ? t('newTitle') : name]}
         title={name}
         badge={<OfferStatusPill state={isNew ? 'draft' : state} />}
         actions={

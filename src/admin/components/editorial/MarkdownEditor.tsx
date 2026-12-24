@@ -1,6 +1,6 @@
 import { TokenHint } from '@/admin/components/TokenHint';
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { useActiveLangs } from '@/i18n/active';
+import { useActiveLangs, withText } from '@/i18n/active';
 import { Bold, ChevronDown, CircleHelp, Columns2, Copy, Eye, Heading2, Heading3, Info, Italic, Link2, List, ListOrdered, PenLine, TextQuote } from 'lucide-react';
 import { Markdown } from '@/components/ui/Markdown';
 import { interpolate, useDict, useLang } from '@/i18n';
@@ -54,7 +54,7 @@ export function MarkdownEditor({
   const words = countWords(previewSource);
 
   const commit = (next: string, selStart?: number, selEnd?: number) => {
-    onChange({ ...v, [lang]: next });
+    onChange(withText(v, lang, next));
     if (selStart === undefined) return;
     requestAnimationFrame(() => {
       const el = ta.current;
@@ -267,10 +267,10 @@ export function MarkdownEditor({
             </span>
           ))}
         </div>
-        {lang !== 'me' && !text.trim() && v.me.trim() && (
+        {lang !== 'sq' && !text.trim() && v.sq.trim() && (
           <button
             type="button"
-            onClick={() => commit(v.me)}
+            onClick={() => commit(v.sq)}
             className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-[12px] font-semibold text-muted transition-colors hover:bg-white hover:text-ink"
           >
             <Copy className="h-3.5 w-3.5" /> {t('copyFromMe')}

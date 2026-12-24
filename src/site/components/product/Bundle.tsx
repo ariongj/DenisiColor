@@ -81,11 +81,11 @@ export function Bundle({ cfg, className }: { cfg: Configurator; className?: stri
                       <Plus className="h-4 w-4" strokeWidth={3} />
                     </span>
                   )}
-                  <Link to={`/proizvod/${r.p.slug}`} tabIndex={-1} className="block w-24 shrink-0 overflow-hidden rounded-2xl bg-sand sm:w-full">
+                  <Link to={`/produkti/${r.p.slug}`} tabIndex={-1} className="block w-24 shrink-0 overflow-hidden rounded-2xl bg-sand sm:w-full">
                     <Img src={variantImage(r.p, r.options)} small alt="" className="aspect-square w-full object-cover" />
                   </Link>
                   <div className="min-w-0 flex-1 sm:px-1.5 sm:pb-1 sm:pt-4">
-                    <Link to={`/proizvod/${r.p.slug}`} className="line-clamp-2 text-[14.5px] font-semibold leading-snug text-ink hover:text-brand-700">
+                    <Link to={`/produkti/${r.p.slug}`} className="line-clamp-2 text-[14.5px] font-semibold leading-snug text-ink hover:text-brand-700">
                       {l(r.p.name)}
                     </Link>
                     <div className="mt-0.5 truncate text-[12.5px] text-muted">{i === 0 ? (opts ? `${t('bundleYours')} · ${opts}` : t('bundleYours')) : opts || '\u00a0'}</div>

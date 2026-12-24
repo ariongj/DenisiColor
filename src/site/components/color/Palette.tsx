@@ -106,7 +106,7 @@ export function PalettePanel({ current, onPick, className }: { current?: Paint; 
                 key={s.code}
                 header={header ? l(fam.name) : undefined}
                 hex={s.hex}
-                name={s.name[lang] || s.name.me}
+                name={s.name[lang] || s.name.sq}
                 code={s.code}
                 on={on}
                 onClick={() => onPick({ hex: s.hex, code: s.code })}

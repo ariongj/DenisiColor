@@ -232,7 +232,7 @@ export function ExplodedLamp() {
           {current === 'diffuser' || still ? (
             <div className="flex animate-fade-up flex-wrap justify-center gap-3">
               {product && (
-                <ButtonLink to={`/proizvod/${product.slug}`} variant="light" iconRight={<ArrowRight className="h-4 w-4" />}>
+                <ButtonLink to={`/produkti/${product.slug}`} variant="light" iconRight={<ArrowRight className="h-4 w-4" />}>
                   {t('shop')}
                 </ButtonLink>
               )}

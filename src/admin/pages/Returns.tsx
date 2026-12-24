@@ -89,7 +89,7 @@ export default function Returns() {
   return (
     <div className="animate-fade-in">
       <PageHeader
-        breadcrumbs={[{ label: ta('nav_orders'), to: '/admin/narudzbe' }, ta('nav_returns')]}
+        breadcrumbs={[{ label: ta('nav_orders'), to: '/admin/porosite' }, ta('nav_returns')]}
         title={ta('nav_returns')}
         description={t('description')}
         actions={
@@ -163,7 +163,7 @@ export default function Returns() {
                       <Td className="whitespace-nowrap font-semibold tabular-nums">{r.number}</Td>
                       <Td className="whitespace-nowrap">
                         {o ? (
-                          <Link to={`/admin/narudzbe/${o.id}`} onClick={(e) => e.stopPropagation()} className="font-medium tabular-nums text-ink underline-offset-2 hover:underline">
+                          <Link to={`/admin/porosite/${o.id}`} onClick={(e) => e.stopPropagation()} className="font-medium tabular-nums text-ink underline-offset-2 hover:underline">
                             #{o.number}
                           </Link>
                         ) : (

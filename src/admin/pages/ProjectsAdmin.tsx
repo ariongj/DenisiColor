@@ -80,7 +80,7 @@ const T = defineDict({
     addCardText: 'Foto, vendndodhja dhe përshkrim i shkurtër',
     editTitle: 'Ndrysho projektin',
     newTitle: 'Projekt i ri',
-    modalText: 'Shfaqet në portofolin e faqes, në të tri gjuhët.',
+    modalText: 'Shfaqet në portofolin e faqes, në shqip dhe anglisht.',
     fTitle: 'Emri i projektit',
     fTitlePh: 'p.sh. Vilë me pishinë — dogramë alumini',
     fSummary: 'Përshkrim i shkurtër',
@@ -99,7 +99,7 @@ const T = defineDict({
     locationRequired: 'Shkruani vendndodhjen.',
     yearInvalid: 'Shkruani një vit të saktë.',
     imageRequired: 'Zgjidhni një fotografi.',
-    stats: '{n} projekte · {f} në ballinë · {c} qytete',
+    stats: '{n} projekte · {f} në ballinë · qytete: {c}',
   },
   en: {
     description: 'Portfolio of completed projects — entries of the “Projects” model. Featured ones (★) appear on the homepage, all of them on the “Projects” page.',
@@ -119,7 +119,7 @@ const T = defineDict({
     addCardText: 'Photo, location and a short description',
     editTitle: 'Edit project',
     newTitle: 'New project',
-    modalText: 'Shown in the portfolio on the site, in all three languages.',
+    modalText: 'Shown in the portfolio on the site, in Albanian and English.',
     fTitle: 'Project name',
     fTitlePh: 'e.g. Villa with pool — aluminium glazing',
     fSummary: 'Short description',
@@ -138,7 +138,7 @@ const T = defineDict({
     locationRequired: 'Enter a location.',
     yearInvalid: 'Enter a valid year.',
     imageRequired: 'Choose a photo.',
-    stats: '{n} projects · {f} on homepage · {c} cities',
+    stats: '{n} projects · {f} on homepage · cities: {c}',
   },
 });
 
@@ -153,7 +153,7 @@ const blankProject = (): Project => ({
   featured: false,
 });
 
-const tagKey = (tag: L10n) => tag.me.trim().toLowerCase();
+const tagKey = (tag: L10n) => tag.sq.trim().toLowerCase();
 
 export default function ProjectsAdmin() {
   const t = useDict(T, 'admin');
@@ -174,7 +174,7 @@ export default function ProjectsAdmin() {
   const canEdit = can('content', 'edit');
   const canDelete = can('content', 'delete');
 
-  // Deep links: /admin/projekti?id=<project> (media usage, content models) and ?novi=1
+  // Deep links: /admin/projektet?id=<project> (media usage, content models) and ?novi=1
   const deepId = params.get('id');
   const deepNew = params.get('novi');
   useEffect(() => {
@@ -257,7 +257,7 @@ export default function ProjectsAdmin() {
         description={t('description')}
         actions={
           <>
-            <ButtonLink to="/admin/modeli?model=cm-projekti" variant="outline" shape="rounded" size="sm" icon={<Database className="h-4 w-4" />}>
+            <ButtonLink to="/admin/modelet?model=cm-projekti" variant="outline" shape="rounded" size="sm" icon={<Database className="h-4 w-4" />}>
               {t('model')}
             </ButtonLink>
             {canEdit && (
@@ -472,7 +472,7 @@ function ProjectModal({
   const currentYear = new Date().getFullYear();
   const errors = d
     ? {
-        title: !d.title.me.trim() ? te('titleRequired') : undefined,
+        title: !d.title.sq.trim() ? te('titleRequired') : undefined,
         location: !d.location.trim() ? t('locationRequired') : undefined,
         year: !d.year || d.year < 1990 || d.year > currentYear + 1 ? t('yearInvalid') : undefined,
         image: !d.image ? t('imageRequired') : undefined,

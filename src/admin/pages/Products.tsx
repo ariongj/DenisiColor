@@ -259,7 +259,7 @@ export default function Products() {
     const id = duplicateProduct(p.id);
     if (!id) return;
     toast.success(t('duplicated'), { description: l(p.name) });
-    navigate(`/admin/proizvodi/${id}`);
+    navigate(`/admin/produktet/${id}`);
   };
 
   const anyNotActive = selected.some((p) => p.status !== 'active');
@@ -276,9 +276,9 @@ export default function Products() {
   ];
 
   const menuFor = (p: ProductX): MenuItem[] => {
-    const items: MenuItem[] = [{ label: canEdit ? t('edit') : ta('open'), icon: Pencil, onSelect: () => navigate(`/admin/proizvodi/${p.id}`) }];
+    const items: MenuItem[] = [{ label: canEdit ? t('edit') : ta('open'), icon: Pencil, onSelect: () => navigate(`/admin/produktet/${p.id}`) }];
     if (canEdit) items.push({ label: t('duplicate'), icon: Copy, onSelect: () => duplicate(p) });
-    if (p.status === 'active') items.push({ label: t('viewOnSite'), icon: ExternalLink, onSelect: () => window.open(href(`/proizvod/${p.slug}`), '_blank', 'noopener') });
+    if (p.status === 'active') items.push({ label: t('viewOnSite'), icon: ExternalLink, onSelect: () => window.open(href(`/produkti/${p.slug}`), '_blank', 'noopener') });
     if (p.status !== 'active') items.push({ label: t('publish'), icon: Eye, onSelect: () => one(p, 'active'), disabled: !canPublish, hint: t('noPermPublish'), divider: true });
     if (p.status === 'active') items.push({ label: t('toDraft'), icon: CircleDashed, onSelect: () => one(p, 'draft'), disabled: !canEdit, hint: t('noPerm'), divider: true });
     if (p.status === 'archived') items.push({ label: t('restore'), icon: ArchiveRestore, onSelect: () => one(p, 'draft'), disabled: !canArchive, hint: t('noPerm') });
@@ -286,7 +286,7 @@ export default function Products() {
     items.push({ label: t('delete'), icon: Trash2, onSelect: () => setToDelete([p]), danger: true, divider: true, disabled: !canDelete, hint: t('noPerm') });
     return items;
   };
-  const open = (p: ProductX) => navigate(`/admin/proizvodi/${p.id}`);
+  const open = (p: ProductX) => navigate(`/admin/produktet/${p.id}`);
   const stop = (e: React.MouseEvent) => e.stopPropagation();
   const catLabel = (p: ProductX) => {
     const c = catById.get(p.categoryId);
@@ -333,7 +333,7 @@ export default function Products() {
   return (
     <div className="pb-16">
       <PageHeader
-        breadcrumbs={[{ label: t('title'), to: '/admin/proizvodi' }, tabLabel]}
+        breadcrumbs={[{ label: t('title'), to: '/admin/produktet' }, tabLabel]}
         title={t('title')}
         actions={
           <>
@@ -348,7 +348,7 @@ export default function Products() {
               </Button>
             )}
             {canEdit && (
-              <ButtonLink to="/admin/proizvodi/novi" shape="rounded" size="sm" icon={<Plus className="h-4 w-4" />}>
+              <ButtonLink to="/admin/produktet/shto" shape="rounded" size="sm" icon={<Plus className="h-4 w-4" />}>
                 {t('addProduct')}
               </ButtonLink>
             )}
@@ -480,7 +480,7 @@ export default function Products() {
                   </Button>
                 )}
                 {canEdit && (
-                  <ButtonLink to="/admin/proizvodi/novi" shape="rounded" size="sm" icon={<Plus className="h-4 w-4" />}>
+                  <ButtonLink to="/admin/produktet/shto" shape="rounded" size="sm" icon={<Plus className="h-4 w-4" />}>
                     {t('addProduct')}
                   </ButtonLink>
                 )}
@@ -537,7 +537,7 @@ export default function Products() {
                           <div className="flex min-w-0 items-center gap-3">
                             <Thumb src={p.images[0]} className={cn('h-10 w-10', p.status === 'archived' && 'opacity-60 grayscale')} />
                             <div className="min-w-0">
-                              <Link to={`/admin/proizvodi/${p.id}`} onClick={stop} className={cn('block max-w-[340px] truncate font-semibold hover:underline hover:underline-offset-2', p.status === 'archived' ? 'text-ink-soft' : 'text-ink')}>
+                              <Link to={`/admin/produktet/${p.id}`} onClick={stop} className={cn('block max-w-[340px] truncate font-semibold hover:underline hover:underline-offset-2', p.status === 'archived' ? 'text-ink-soft' : 'text-ink')}>
                                 {l(p.name) || '—'}
                               </Link>
                               <div className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[12px] text-muted">

@@ -158,11 +158,11 @@ export function ListPanel({
               const swatches = p.options.find((o) => o.id === 'color');
               return (
                 <li key={x.key} className="flex gap-3 px-4 py-3.5 sm:px-5">
-                  <Link to={`/proizvod/${p.slug}`} className="shrink-0">
+                  <Link to={`/produkti/${p.slug}`} className="shrink-0">
                     <AdImage src={variantImage(p, x.options)} small alt={l(p.name)} className="h-14 w-14 rounded-xl ring-1 ring-line" />
                   </Link>
                   <div className="min-w-0 flex-1">
-                    <Link to={`/proizvod/${p.slug}`} className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink hover:text-brand-700">
+                    <Link to={`/produkti/${p.slug}`} className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink hover:text-brand-700">
                       {l(p.name)}
                     </Link>
                     {hasHousing && swatches ? (

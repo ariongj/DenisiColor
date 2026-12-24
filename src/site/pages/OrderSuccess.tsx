@@ -405,7 +405,7 @@ function Success({ order }: { order: Order }) {
           )}
 
           <div className="flex flex-wrap gap-3 pt-2">
-            <ButtonLink to="/proizvodi" size="lg" iconRight={<ArrowRight className="h-4 w-4" />}>
+            <ButtonLink to="/produktet" size="lg" iconRight={<ArrowRight className="h-4 w-4" />}>
               {t('continue')}
             </ButtonLink>
             <ButtonLink to="/" size="lg" variant="outline" icon={<Home className="h-4 w-4" />}>
@@ -414,7 +414,7 @@ function Success({ order }: { order: Order }) {
           </div>
 
           <Link
-            to={`/admin/narudzbe/${order.id}`}
+            to={`/admin/porosite/${order.id}`}
             className="group flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-dashed border-ink/20 px-4 py-3.5 text-[13px] text-muted transition-colors hover:border-ink/40 hover:bg-white/60"
           >
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ink text-paper">

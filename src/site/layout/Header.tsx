@@ -63,12 +63,12 @@ function useMainNav(): { items: NavItem[]; fallback: boolean } {
       fallback: true,
       items: [
         {
-          ...link('nav-products', '/proizvodi', t('nav_products')),
-          children: cats.map((c): NavItem => ({ id: c.id, label: l(c.name), to: `/proizvodi/${c.slug}`, external: false, type: 'category', image: c.image, sub: l(c.tagline), children: [] })),
+          ...link('nav-products', '/produktet', t('nav_products')),
+          children: cats.map((c): NavItem => ({ id: c.id, label: l(c.name), to: `/produktet/${c.slug}`, external: false, type: 'category', image: c.image, sub: l(c.tagline), children: [] })),
         },
         link('nav-colors', '/faqe/ngjyra-fasada', t('nav_colors')),
-        link('nav-blog', '/savjeti', t('nav_blog')),
-        link('nav-about', '/o-nama', t('nav_about')),
+        link('nav-blog', '/keshilla', t('nav_blog')),
+        link('nav-about', '/rreth-nesh', t('nav_about')),
         link('nav-contact', '/kontakt', t('nav_contact')),
       ],
     };
@@ -80,7 +80,7 @@ const pathOf = (to: string) => to.split(/[?#]/)[0];
 /** Highlight a dropdown parent while the shopper is inside its section. */
 function inSection(n: NavItem, pathname: string) {
   const shop = n.children.some((c) => c.type === 'category' || c.type === 'product' || c.type === 'collection');
-  if (shop && (pathname.startsWith('/proizvod') || pathname.startsWith('/kolekcija'))) return true;
+  if (shop && (pathname.startsWith('/produkt') || pathname.startsWith('/koleksioni'))) return true;
   return [n, ...n.children].some((x) => {
     const p = pathOf(x.to);
     return !x.external && p.length > 1 && (pathname === p || pathname.startsWith(`${p}/`));
@@ -112,7 +112,7 @@ function AnnouncementBar() {
   const l = useL();
   const [i, setI] = useState(0);
   const items = useMemo(() => {
-    const live = bar.filter((p) => p.title.me.trim()).map((p) => ({ id: p.id, text: p.title, href: p.cta?.href?.trim() ?? '' }));
+    const live = bar.filter((p) => p.title.sq.trim()).map((p) => ({ id: p.id, text: p.title, href: p.cta?.href?.trim() ?? '' }));
     return live.length ? live : settings.announcements.map((text, n) => ({ id: `a${n}`, text, href: '' }));
   }, [bar, settings.announcements]);
   useEffect(() => {
@@ -314,7 +314,7 @@ export function Header({ transparentTop = false }: { transparentTop?: boolean })
             <button className={iconBtn} onClick={() => setSearchOpen(true)} aria-label={t('searchPlaceholder')}>
               <Search className="h-[19px] w-[19px]" />
             </button>
-            <Link to="/lista-zelja" className={cn(iconBtn, 'hidden sm:grid')} aria-label={t('wishlist')}>
+            <Link to="/te-preferuarat" className={cn(iconBtn, 'hidden sm:grid')} aria-label={t('wishlist')}>
               <Heart className="h-[19px] w-[19px]" />
               {wishCount > 0 && <span className="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-brand-600 px-1 text-[10px] font-bold text-white">{wishCount}</span>}
             </Link>
@@ -375,7 +375,7 @@ function MobileMenu({ open, onClose, nav, fallback }: { open: boolean; onClose: 
     { key: 'home', to: '/', label: t('home'), external: false, sub: [] },
     ...nav.map((n) =>
       n === shop
-        ? { key: n.id, to: n.to || '/proizvodi', label: n.to ? t('allProducts') : n.label, external: n.external, sub: fallback ? [] : n.children.filter((c) => !isTile(c)) }
+        ? { key: n.id, to: n.to || '/produktet', label: n.to ? t('allProducts') : n.label, external: n.external, sub: fallback ? [] : n.children.filter((c) => !isTile(c)) }
         : { key: n.id, to: n.to, label: n.label, external: n.external, sub: n.children },
     ),
   ];

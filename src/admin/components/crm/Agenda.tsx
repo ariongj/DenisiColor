@@ -83,7 +83,7 @@ export function Agenda({ inquiries, bookings, now, active, onPick, className }: 
       <Tile icon={UserRoundX} label={t('unassigned')} value={s.unassigned} sub={t('unassignedSub')} on={active === 'unassigned'} onClick={() => onPick(active === 'unassigned' ? null : 'unassigned')} hint={active === 'unassigned' ? t('filterOn') : undefined} />
       <Tile icon={AlarmClock} label={t('overdue')} value={s.overdue} sub={t('overdueSub', { n: s.today })} alert={s.overdue > 0} on={active === 'overdue'} onClick={() => onPick(active === 'overdue' ? null : 'overdue')} hint={active === 'overdue' ? t('filterOn') : undefined} />
       <Link
-        to="/admin/termini"
+        to="/admin/terminet"
         className="group flex min-w-0 items-start gap-3 rounded-xl border border-line/80 bg-white px-3.5 py-3 shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-colors hover:border-ink/25 sm:px-4"
       >
         <TileBody icon={CalendarDays} label={t('visits')} value={s.visits} sub={t('visitsSub')} />

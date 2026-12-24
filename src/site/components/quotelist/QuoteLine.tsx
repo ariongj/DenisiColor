@@ -23,7 +23,7 @@ export function QuoteLine({ line, size = 'drawer', onNavigate }: { line: QuoteLi
   const { item, product: p } = line;
   const [noteOpen, setNoteOpen] = useState(!!item.note);
   const opts = optionsLabel(p, item.options, lang);
-  const href = `/proizvod/${p.slug}`;
+  const href = `/produkti/${p.slug}`;
   const big = size === 'page';
 
   return (

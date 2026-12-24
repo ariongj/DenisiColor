@@ -42,7 +42,7 @@ export function SearchOverlay() {
   const submit = () => {
     if (!q.trim()) return;
     close();
-    navigate(`/pretraga?q=${encodeURIComponent(q.trim())}`);
+    navigate(`/kerko?q=${encodeURIComponent(q.trim())}`);
   };
 
   return createPortal(
@@ -94,7 +94,7 @@ export function SearchOverlay() {
                     <div className="eyebrow mb-3 text-muted">{t('categories')}</div>
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                       {cats.map((c) => (
-                        <Link key={c.id} to={`/proizvodi/${c.slug}`} onClick={close} className="group flex items-center gap-3 rounded-xl p-2 hover:bg-white">
+                        <Link key={c.id} to={`/produktet/${c.slug}`} onClick={close} className="group flex items-center gap-3 rounded-xl p-2 hover:bg-white">
                           <span className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-white ring-1 ring-line">
                             <Img src={c.image} small alt="" className="h-full w-full object-cover" />
                           </span>
@@ -116,7 +116,7 @@ export function SearchOverlay() {
                   </div>
                   <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                     {results.slice(0, 9).map((p) => (
-                      <Link key={p.id} to={`/proizvod/${p.slug}`} onClick={close} className="flex items-center gap-4 rounded-2xl p-2.5 transition-colors hover:bg-white">
+                      <Link key={p.id} to={`/produkti/${p.slug}`} onClick={close} className="flex items-center gap-4 rounded-2xl p-2.5 transition-colors hover:bg-white">
                         <span className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-white ring-1 ring-line">
                           <Img src={p.images[0]} small alt="" className="h-full w-full object-cover" />
                         </span>

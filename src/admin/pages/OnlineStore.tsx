@@ -89,7 +89,7 @@ export default function OnlineStore() {
   return (
     <div className="pb-28">
       <PageHeader
-        breadcrumbs={[{ label: ta('nav_onlineStore'), to: '/admin/prodavnica' }, ta('nav_theme')]}
+        breadcrumbs={[{ label: ta('nav_onlineStore'), to: '/admin/dyqani' }, ta('nav_theme')]}
         title={ta('nav_theme')}
         description={t('subtitle')}
         actions={
@@ -97,7 +97,7 @@ export default function OnlineStore() {
             <a href={href('/')} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-ink/15 bg-white px-4 text-[13px] font-semibold text-ink transition hover:border-ink/35">
               <ExternalLink className="h-4 w-4" /> {t('viewStore')}
             </a>
-            <ButtonLink to="/admin/prodavnica/editor" shape="rounded" size="sm" icon={<Paintbrush className="h-4 w-4" />}>
+            <ButtonLink to="/admin/dyqani/editori" shape="rounded" size="sm" icon={<Paintbrush className="h-4 w-4" />}>
               {t('customize')}
             </ButtonLink>
           </>
@@ -379,7 +379,7 @@ export default function OnlineStore() {
                       ))}
                     </div>
                   </div>
-                  <Link to="/admin/trzista" className="inline-flex items-center gap-1 text-[13px] font-semibold text-ink-soft hover:text-ink">
+                  <Link to="/admin/tregjet" className="inline-flex items-center gap-1 text-[13px] font-semibold text-ink-soft hover:text-ink">
                     {t('manageMarkets')} <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
@@ -448,7 +448,7 @@ function ThemeCard() {
         </div>
 
         {/* details */}
-        <div className="flex flex-col p-5 sm:p-6">
+        <div className="flex min-w-0 flex-col p-5 sm:p-6">
           <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">{t('currentTheme')}</div>
           <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
             <h2 className="text-[20px] font-bold tracking-tight text-ink">{shopName}</h2>
@@ -478,9 +478,9 @@ function ThemeCard() {
           </ul>
 
 
-          <div className="mt-auto grid gap-2 pt-5">
-            <QuickLink to="/admin/prodavnica/editor" icon={<LayoutTemplate className="h-4 w-4" />} title={ta('nav_editor')} text={t('editorDesc')} />
-            <QuickLink to="/admin/prodavnica/slajdovi" icon={<GalleryHorizontalEnd className="h-4 w-4" />} title={ta('nav_slides')} text={t('slidesDesc', { a: counts.slides, b: counts.banners, c: counts.bars })} />
+          <div className="mt-auto grid grid-cols-[minmax(0,1fr)] gap-2 pt-5">
+            <QuickLink to="/admin/dyqani/editori" icon={<LayoutTemplate className="h-4 w-4" />} title={ta('nav_editor')} text={t('editorDesc')} />
+            <QuickLink to="/admin/dyqani/slajdet" icon={<GalleryHorizontalEnd className="h-4 w-4" />} title={ta('nav_slides')} text={t('slidesDesc', { a: counts.slides, b: counts.banners, c: counts.bars })} />
           </div>
         </div>
       </div>
@@ -494,7 +494,7 @@ function QuickLink({ to, icon, title, text }: { to: string; icon: ReactNode; tit
       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-ink/[0.05] text-ink">{icon}</span>
       <span className="min-w-0 flex-1">
         <span className="block text-[13.5px] font-semibold text-ink">{title}</span>
-        <span className="block truncate text-[12.5px] text-muted">{text}</span>
+        <span className="line-clamp-2 text-[12.5px] leading-snug text-muted">{text}</span>
       </span>
       <ArrowRight className="h-4 w-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-ink" />
     </Link>

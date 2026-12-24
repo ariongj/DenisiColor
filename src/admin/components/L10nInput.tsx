@@ -4,13 +4,13 @@ import { Copy } from 'lucide-react';
 import type { L10n, Lang } from '@/lib/types';
 import { Label, Hint } from '@/components/ui/Field';
 import { useDict, useLang } from '@/i18n';
-import { useActiveLangs } from '@/i18n/active';
+import { useActiveLangs, withText } from '@/i18n/active';
 import { adm } from '@/admin/i18n';
 import { cn } from '@/lib/utils';
 
 
 /**
- * One field, three languages. Tabs show a dot when a translation is missing.
+ * One field, every active language. Tabs show a dot when a translation is missing.
  * Starts on the admin's panel language.
  */
 export function L10nInput({
@@ -42,7 +42,7 @@ export function L10nInput({
   const t = useDict(adm, 'admin');
   const id = useId();
   const v = value ?? { me: '', sq: '', en: '' };
-  const set = (text: string) => onChange({ ...v, [lang]: text });
+  const set = (text: string) => onChange(withText(v, lang, text));
   const ctl =
     'w-full rounded-lg border border-line bg-white px-3 text-[14px] text-ink outline-none transition focus:border-ink/40 focus:ring-4 focus:ring-ink/5';
 

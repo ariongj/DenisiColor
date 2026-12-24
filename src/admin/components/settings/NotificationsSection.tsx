@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { Switch } from '@/components/ui/Field';
 import { Modal } from '@/components/ui/Overlay';
 import { defineDict, interpolate, useDict, useLang } from '@/i18n';
-import { useActiveLangs } from '@/i18n/active';
+import { useActiveLangs, withText } from '@/i18n/active';
 import { date, dateTime, money, timeAgo } from '@/lib/format';
 import type { Lang, NotificationEvent, NotificationTemplate } from '@/lib/types';
 import { cn } from '@/lib/utils';
@@ -285,7 +285,7 @@ function useSamples(lang: Lang) {
         email: b?.email ?? 'klienti@example.com',
         date: date(start, lang, { day: 'numeric', month: 'long' }),
         time: date(start, lang, { hour: '2-digit', minute: '2-digit' }),
-        service: svc ? svc.name[lang] || svc.name.me : N[lang].sampleService,
+        service: svc ? svc.name[lang] || svc.name.sq : N[lang].sampleService,
       },
     };
   }, [orders, inquiries, bookings, services, lang]);
@@ -334,7 +334,7 @@ function TemplateModal({ open, tpl, onClose, onApply, sender, staffEmail, compan
             {readOnly ? ta('close') : ta('cancel')}
           </Button>
           {!readOnly && (
-            <Button size="sm" shape="rounded" disabled={!subject.me.trim()} onClick={() => onApply({ ...tpl, subject })}>
+            <Button size="sm" shape="rounded" disabled={!subject.sq.trim()} onClick={() => onApply({ ...tpl, subject })}>
               {tAdmin('apply')}
             </Button>
           )}
@@ -351,9 +351,9 @@ function TemplateModal({ open, tpl, onClose, onApply, sender, staffEmail, compan
           <TextField
             label={`${tAdmin('subject')} · ${langShort(lang)}`}
             value={subject[lang]}
-            onChange={(v) => setSubject({ ...subject, [lang]: v })}
+            onChange={(v) => setSubject(withText(subject, lang, v))}
             readOnly={readOnly}
-            error={!subject.me.trim() ? tAdmin('emptySubject') : unknown.length ? tAdmin('unknownVar', { vars: unknown.map((u) => `{${u}}`).join(', ') }) : undefined}
+            error={!subject.sq.trim() ? tAdmin('emptySubject') : unknown.length ? tAdmin('unknownVar', { vars: unknown.map((u) => `{${u}}`).join(', ') }) : undefined}
           />
           <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
             <span className="mr-1 text-[12px] text-muted">{tAdmin('variables')}:</span>
@@ -380,7 +380,7 @@ function TemplateModal({ open, tpl, onClose, onApply, sender, staffEmail, compan
             </div>
             <div className="flex gap-2">
               <span className="w-14 shrink-0 text-muted">{t('subjectShort')}</span>
-              <span className="min-w-0 font-semibold text-ink">{interpolate(subject[lang] || subject.me, vars)}</span>
+              <span className="min-w-0 font-semibold text-ink">{interpolate(subject[lang] || subject.sq, vars)}</span>
             </div>
           </div>
           <div className="bg-white px-5 py-5 text-[13.5px] leading-relaxed text-ink-soft">
@@ -462,7 +462,7 @@ export function NotificationsSection({ s, set, errors, readOnly }: SecProps) {
                 </div>
               </div>
               <div className={cn('min-w-0 flex-1 pl-12 text-[13px] md:pl-0', n.enabled ? 'text-ink-soft' : 'text-muted')}>
-                <Subject text={n.subject[lang] || n.subject.me} />
+                <Subject text={n.subject[lang] || n.subject.sq} />
               </div>
               <div className="flex shrink-0 items-center gap-3 pl-12 md:pl-0">
                 <StateText tone={n.enabled ? 'ok' : 'off'} className="w-[72px]">
@@ -559,7 +559,7 @@ export function NotificationsSection({ s, set, errors, readOnly }: SecProps) {
         )}
       </Panel>
 
-      {list.some((n) => !n.subject.me.trim()) && (
+      {list.some((n) => !n.subject.sq.trim()) && (
         <Note tone="amber" icon={TriangleAlert}>
           {t('emptySubject')}
         </Note>

@@ -137,8 +137,8 @@ export function OptionsFields({ value, onChange, lang }: { value: ProductOption[
   const setValues = (i: number, values: ProductOptionValue[]) => update(i, { values });
   const addOption = () => onChange([...value, { id: uid('opt'), name: empty(), type: 'button', values: [{ id: uid('v'), label: empty() }] }]);
   const presets = PRESETS.filter((p) => {
-    const name = p.make().name.me.toLowerCase();
-    return !value.some((o) => o.name.me.trim().toLowerCase() === name);
+    const name = p.make().name.sq.toLowerCase();
+    return !value.some((o) => o.name.sq.trim().toLowerCase() === name);
   });
 
   return (

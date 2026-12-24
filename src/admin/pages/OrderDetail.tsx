@@ -299,14 +299,14 @@ export default function OrderDetail() {
   if (!order) {
     return (
       <div className="animate-fade-in">
-        <PageHeader back="/admin/narudzbe" breadcrumbs={[{ label: ta('nav_orders'), to: '/admin/narudzbe' }, t('notFound')]} title={t('notFound')} />
+        <PageHeader back="/admin/porosite" breadcrumbs={[{ label: ta('nav_orders'), to: '/admin/porosite' }, t('notFound')]} title={t('notFound')} />
         <Card>
           <EmptyState
             icon={<SearchX className="h-6 w-6" />}
             title={t('notFound')}
             text={t('notFoundText')}
             action={
-              <ButtonLink to="/admin/narudzbe" size="sm" shape="rounded">
+              <ButtonLink to="/admin/porosite" size="sm" shape="rounded">
                 {t('backToOrders')}
               </ButtonLink>
             }
@@ -359,7 +359,7 @@ function OrderView({ order }: { order: Order }) {
   };
 
   const menu: MenuItem[] = [
-    { label: t('printInvoice'), icon: <Printer />, onClick: () => window.open(href(`/admin/faktura/${order.id}`), '_blank', 'noopener') },
+    { label: t('printInvoice'), icon: <Printer />, onClick: () => window.open(href(`/admin/fatura/${order.id}`), '_blank', 'noopener') },
     {
       label: t('refund'),
       icon: <RotateCcw />,
@@ -367,7 +367,7 @@ function OrderView({ order }: { order: Order }) {
       disabled: !can('orders', 'refund') || !refundable,
       hint: !can('orders', 'refund') ? to('noPermission') : t('nothingToRefund'),
     },
-    ...(can('returns', 'edit') && !cancelled ? [{ label: t('createReturn'), icon: <PackageX />, to: `/admin/povrati?order=${order.id}&new=1` } as MenuItem] : []),
+    ...(can('returns', 'edit') && !cancelled ? [{ label: t('createReturn'), icon: <PackageX />, to: `/admin/kthimet?order=${order.id}&new=1` } as MenuItem] : []),
     { type: 'separator' },
     archivedAt
       ? { label: t('unarchive'), icon: <ArchiveRestore />, onClick: () => setArchived(false), disabled: !can('orders', 'archive'), hint: to('noPermission') }
@@ -382,8 +382,8 @@ function OrderView({ order }: { order: Order }) {
   return (
     <div className="animate-fade-in">
       <PageHeader
-        back="/admin/narudzbe"
-        breadcrumbs={[{ label: ta('nav_orders'), to: '/admin/narudzbe' }, `#${order.number}`]}
+        back="/admin/porosite"
+        breadcrumbs={[{ label: ta('nav_orders'), to: '/admin/porosite' }, `#${order.number}`]}
         title={`#${order.number}`}
         badge={
           <span className="flex flex-wrap items-center gap-1.5">
@@ -408,8 +408,8 @@ function OrderView({ order }: { order: Order }) {
         actions={
           <>
             <span className="hidden items-center sm:inline-flex">
-              <NavArrow to={nav.prev ? `/admin/narudzbe/${nav.prev.id}` : null} label={t('prev')} icon={<ChevronLeft className="h-4 w-4" />} className="rounded-l-lg" />
-              <NavArrow to={nav.next ? `/admin/narudzbe/${nav.next.id}` : null} label={t('next')} icon={<ChevronRight className="h-4 w-4" />} className="-ml-px rounded-r-lg" />
+              <NavArrow to={nav.prev ? `/admin/porosite/${nav.prev.id}` : null} label={t('prev')} icon={<ChevronLeft className="h-4 w-4" />} className="rounded-l-lg" />
+              <NavArrow to={nav.next ? `/admin/porosite/${nav.next.id}` : null} label={t('next')} icon={<ChevronRight className="h-4 w-4" />} className="-ml-px rounded-r-lg" />
             </span>
             <ActionMenu label={t('actions')} items={menu} />
           </>
@@ -514,7 +514,7 @@ function ItemsCard({ order, t, onFulfil }: { order: Order; t: Dict; onFulfil: ()
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                   <div className="min-w-0">
                     {product && can('products') ? (
-                      <Link to={`/admin/proizvodi/${product.id}`} className="font-semibold leading-snug text-ink hover:underline">
+                      <Link to={`/admin/produktet/${product.id}`} className="font-semibold leading-snug text-ink hover:underline">
                         {loc.name}
                       </Link>
                     ) : (
@@ -769,7 +769,7 @@ function CustomerCard({ order, t }: { order: Order; t: Dict }) {
           ) : (
             <span className="font-semibold text-ink">{customerName(order)}</span>
           )}
-          <Link to={`/admin/narudzbe?q=${encodeURIComponent(c.email || c.phone)}`} className="block text-[12.5px] text-muted hover:text-ink hover:underline">
+          <Link to={`/admin/porosite?q=${encodeURIComponent(c.email || c.phone)}`} className="block text-[12.5px] text-muted hover:text-ink hover:underline">
             {to(pluralKey('orders', count, lang), { n: count })}
           </Link>
         </div>
@@ -1012,7 +1012,7 @@ function DiscountCard({ order, t }: { order: Order; t: Dict }) {
                     )}
                   </span>
                   {exists && can('discounts') ? (
-                    <Link to={`/admin/popusti/${d.id}`} className="mt-0.5 block truncate text-[12.5px] text-muted hover:text-ink hover:underline">
+                    <Link to={`/admin/zbritjet/${d.id}`} className="mt-0.5 block truncate text-[12.5px] text-muted hover:text-ink hover:underline">
                       {name}
                     </Link>
                   ) : (
@@ -1040,7 +1040,7 @@ function ReturnsCard({ order, t }: { order: Order; t: Dict }) {
       <ul className="space-y-2.5 text-[13.5px]">
         {returns.map((r) => (
           <li key={r.id}>
-            <Link to={`/admin/povrati?id=${r.id}`} className="flex items-center justify-between gap-3 rounded-lg px-1 py-0.5 hover:bg-canvas">
+            <Link to={`/admin/kthimet?id=${r.id}`} className="flex items-center justify-between gap-3 rounded-lg px-1 py-0.5 hover:bg-canvas">
               <span className="flex min-w-0 items-center gap-2">
                 <span className="font-semibold text-ink">{r.number}</span>
                 <ReturnBadge status={r.status} />

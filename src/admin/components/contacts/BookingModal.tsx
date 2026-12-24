@@ -160,8 +160,8 @@ function BookingForm({ inquiry: q, onClose }: { inquiry: InquiryX; onClose: () =
     }
     const id = res.booking.id;
     onClose();
-    toast.success(t('created', { when: dateTime(res.booking.start, lang) }), { action: { label: t('openCal'), onClick: () => navigate(`/admin/termini?id=${id}`) } });
-    navigate(`/admin/termini?id=${id}`);
+    toast.success(t('created', { when: dateTime(res.booking.start, lang) }), { action: { label: t('openCal'), onClick: () => navigate(`/admin/terminet?id=${id}`) } });
+    navigate(`/admin/terminet?id=${id}`);
   };
 
   return (

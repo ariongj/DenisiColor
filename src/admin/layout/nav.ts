@@ -31,73 +31,73 @@ export interface NavItem extends NavLeaf {
 export const NAV: NavItem[] = [
   { id: 'overview', to: '/admin', label: 'nav_overview', icon: House, module: 'overview', section: 'main' },
   {
-    id: 'orders', to: '/admin/narudzbe', label: 'nav_orders', icon: ShoppingBag, module: 'orders', section: 'main', badge: 'newOrders',
+    id: 'orders', to: '/admin/porosite', label: 'nav_orders', icon: ShoppingBag, module: 'orders', section: 'main', badge: 'newOrders',
     children: [
-      { to: '/admin/narudzbe', label: 'nav_orders', module: 'orders' },
-      { to: '/admin/nacrti', label: 'nav_drafts', module: 'drafts' },
-      { to: '/admin/povrati', label: 'nav_returns', module: 'returns' },
+      { to: '/admin/porosite', label: 'nav_orders', module: 'orders' },
+      { to: '/admin/draftet', label: 'nav_drafts', module: 'drafts' },
+      { to: '/admin/kthimet', label: 'nav_returns', module: 'returns' },
     ],
   },
   {
-    id: 'products', to: '/admin/proizvodi', label: 'nav_products', icon: Tag, module: 'products', section: 'main',
+    id: 'products', to: '/admin/produktet', label: 'nav_products', icon: Tag, module: 'products', section: 'main',
     children: [
-      { to: '/admin/proizvodi', label: 'nav_products', module: 'products' },
-      { to: '/admin/kolekcije', label: 'nav_collections', module: 'collections' },
-      { to: '/admin/kategorije', label: 'nav_categories', module: 'products' },
-      { to: '/admin/inventar', label: 'nav_inventory', module: 'inventory' },
-      { to: '/admin/nabavke', label: 'nav_purchasing', module: 'purchasing' },
+      { to: '/admin/produktet', label: 'nav_products', module: 'products' },
+      { to: '/admin/koleksionet', label: 'nav_collections', module: 'collections' },
+      { to: '/admin/kategorite', label: 'nav_categories', module: 'products' },
+      { to: '/admin/inventari', label: 'nav_inventory', module: 'inventory' },
+      { to: '/admin/furnizimet', label: 'nav_purchasing', module: 'purchasing' },
     ],
   },
   {
-    id: 'customers', to: '/admin/kupci', label: 'nav_customers', icon: User, module: 'customers', section: 'main',
+    id: 'customers', to: '/admin/klientet', label: 'nav_customers', icon: User, module: 'customers', section: 'main',
     children: [
-      { to: '/admin/kupci', label: 'nav_customers', module: 'customers' },
-      { to: '/admin/segmenti', label: 'nav_segments', module: 'segments' },
+      { to: '/admin/klientet', label: 'nav_customers', module: 'customers' },
+      { to: '/admin/segmentet', label: 'nav_segments', module: 'segments' },
     ],
   },
   {
-    id: 'growth', to: '/admin/ponude', label: 'nav_growth', icon: TrendingUp, module: 'offers', section: 'main',
-    children: [{ to: '/admin/ponude', label: 'nav_offers', module: 'offers' }],
+    id: 'growth', to: '/admin/ofertat', label: 'nav_growth', icon: TrendingUp, module: 'offers', section: 'main',
+    children: [{ to: '/admin/ofertat', label: 'nav_offers', module: 'offers' }],
   },
-  { id: 'discounts', to: '/admin/popusti', label: 'nav_discounts', icon: BadgePercent, module: 'discounts', section: 'main' },
+  { id: 'discounts', to: '/admin/zbritjet', label: 'nav_discounts', icon: BadgePercent, module: 'discounts', section: 'main' },
   {
-    id: 'content', to: '/admin/stranice', label: 'nav_content', icon: FileText, module: 'content', section: 'main',
+    id: 'content', to: '/admin/faqet', label: 'nav_content', icon: FileText, module: 'content', section: 'main',
     children: [
-      { to: '/admin/stranice', label: 'nav_pages', module: 'content' },
-      { to: '/admin/savjeti', label: 'nav_blog', module: 'content' },
-      { to: '/admin/projekti', label: 'nav_projects', module: 'content' },
-      { to: '/admin/meniji', label: 'nav_menus', module: 'content' },
-      { to: '/admin/modeli', label: 'nav_models', module: 'content' },
-      { to: '/admin/mediji', label: 'nav_media', module: 'content' },
+      { to: '/admin/faqet', label: 'nav_pages', module: 'content' },
+      { to: '/admin/blogu', label: 'nav_blog', module: 'content' },
+      { to: '/admin/projektet', label: 'nav_projects', module: 'content' },
+      { to: '/admin/menute', label: 'nav_menus', module: 'content' },
+      { to: '/admin/modelet', label: 'nav_models', module: 'content' },
+      { to: '/admin/skedaret', label: 'nav_media', module: 'content' },
     ],
   },
-  { id: 'markets', to: '/admin/trzista', label: 'nav_markets', icon: Globe, module: 'markets', section: 'main' },
+  { id: 'markets', to: '/admin/tregjet', label: 'nav_markets', icon: Globe, module: 'markets', section: 'main' },
   { id: 'analytics', to: '/admin/analitika', label: 'nav_analytics', icon: ChartColumn, module: 'analytics', section: 'main' },
   {
-    id: 'contacts', to: '/admin/kontakti', label: 'nav_contacts', icon: MessagesSquare, module: 'contacts', section: 'main', badge: 'newInquiries',
+    id: 'contacts', to: '/admin/kontaktet', label: 'nav_contacts', icon: MessagesSquare, module: 'contacts', section: 'main', badge: 'newInquiries',
     children: [
-      { to: '/admin/kontakti', label: 'nav_inbox', module: 'contacts' },
-      { to: '/admin/kontakti/ponude', label: 'nav_quotes', module: 'quotes' },
+      { to: '/admin/kontaktet', label: 'nav_inbox', module: 'contacts' },
+      { to: '/admin/kontaktet/ofertat', label: 'nav_quotes', module: 'quotes' },
     ],
   },
   {
-    id: 'appointments', to: '/admin/termini', label: 'nav_appointments', icon: CalendarDays, module: 'appointments', section: 'main', badge: 'pendingBookings',
+    id: 'appointments', to: '/admin/terminet', label: 'nav_appointments', icon: CalendarDays, module: 'appointments', section: 'main', badge: 'pendingBookings',
     children: [
-      { to: '/admin/termini', label: 'nav_calendar', module: 'appointments' },
-      { to: '/admin/termini/usluge', label: 'nav_services', module: 'appointments' },
+      { to: '/admin/terminet', label: 'nav_calendar', module: 'appointments' },
+      { to: '/admin/terminet/sherbimet', label: 'nav_services', module: 'appointments' },
     ],
   },
   {
-    id: 'onlineStore', to: '/admin/prodavnica', label: 'nav_onlineStore', icon: Store, module: 'onlineStore', section: 'channels',
+    id: 'onlineStore', to: '/admin/dyqani', label: 'nav_onlineStore', icon: Store, module: 'onlineStore', section: 'channels',
     children: [
-      { to: '/admin/prodavnica', label: 'nav_theme', module: 'onlineStore' },
-      { to: '/admin/prodavnica/editor', label: 'nav_editor', module: 'onlineStore' },
-      { to: '/admin/prodavnica/slajdovi', label: 'nav_slides', module: 'onlineStore' },
+      { to: '/admin/dyqani', label: 'nav_theme', module: 'onlineStore' },
+      { to: '/admin/dyqani/editori', label: 'nav_editor', module: 'onlineStore' },
+      { to: '/admin/dyqani/slajdet', label: 'nav_slides', module: 'onlineStore' },
     ],
   },
-  { id: 'integrations', to: '/admin/integracije', label: 'nav_integrations', icon: Plug, module: 'integrations', section: 'channels' },
-  { id: 'settings', to: '/admin/konfiguracija', label: 'nav_settings', icon: Settings, module: 'settings', section: 'bottom' },
-  { id: 'moduleMap', to: '/admin/moduli', label: 'nav_moduleMap', icon: LayoutGrid, module: null, section: 'bottom' },
+  { id: 'integrations', to: '/admin/integrimet', label: 'nav_integrations', icon: Plug, module: 'integrations', section: 'channels' },
+  { id: 'settings', to: '/admin/konfigurimet', label: 'nav_settings', icon: Settings, module: 'settings', section: 'bottom' },
+  { id: 'moduleMap', to: '/admin/modulet', label: 'nav_moduleMap', icon: LayoutGrid, module: null, section: 'bottom' },
 ];
 
 /** Readable module names (no-permission screen, role tables). */
@@ -126,7 +126,7 @@ export const MODULE_LABEL: Record<Module, NavKey> = {
   staff: 'nav_staff',
 };
 
-/** Segment-aware prefix match: '/admin/kontakti' matches '/admin/kontakti/x' but not '/admin/kontaktiX'. */
+/** Segment-aware prefix match: '/admin/kontaktet' matches '/admin/kontaktet/x' but not '/admin/kontaktiX'. */
 export function pathMatches(path: string, to: string) {
   if (to === '/admin') return path === '/admin' || path === '/admin/';
   return path === to || path.startsWith(`${to}/`);

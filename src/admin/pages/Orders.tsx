@@ -417,7 +417,7 @@ export default function Orders() {
 
   const canArchive = can('orders', 'archive');
   const canExport = can('orders', 'export');
-  const open = (o: Order) => navigate(`/admin/narudzbe/${o.id}`);
+  const open = (o: Order) => navigate(`/admin/porosite/${o.id}`);
   const sortBy = (key: SortKey) => setSort((s) => (s.key === key ? { key, dir: s.dir === 'desc' ? 'asc' : 'desc' } : { key, dir: 'desc' }));
   const SortIcon = ({ k }: { k: SortKey }) => (sort.key === k ? sort.dir === 'desc' ? <ArrowDown className="h-3.5 w-3.5" /> : <ArrowUp className="h-3.5 w-3.5" /> : null);
 
@@ -451,7 +451,7 @@ export default function Orders() {
               </Button>
             )}
             {can('drafts', 'edit') && (
-              <ButtonLink to="/admin/nacrti/novi" size="sm" shape="rounded" icon={<Plus className="h-4 w-4" />}>
+              <ButtonLink to="/admin/draftet/shto" size="sm" shape="rounded" icon={<Plus className="h-4 w-4" />}>
                 {t('create')}
               </ButtonLink>
             )}
@@ -463,7 +463,7 @@ export default function Orders() {
         <Stat label={t('stat_unfulfilled')} value={stats.unfulfilled} hint={t('stat_unfulfilledHint')} onClick={() => setParam('tab', 'unfulfilled')} active={tab === 'unfulfilled'} />
         <Stat label={t('stat_unpaid')} value={money(stats.unpaidSum, lang, { decimals: false })} hint={plural('orders', stats.unpaidCount)} onClick={() => setParam('tab', 'unpaid')} active={tab === 'unpaid'} />
         <Stat label={t('stat_net')} value={money(stats.net, lang, { decimals: false })} hint={t('stat_netHint')} />
-        <Stat label={t('stat_returns')} value={stats.returns} hint={t('stat_returnsHint')} onClick={() => navigate('/admin/povrati')} />
+        <Stat label={t('stat_returns')} value={stats.returns} hint={t('stat_returnsHint')} onClick={() => navigate('/admin/kthimet')} />
       </div>
 
       <Card padded={false}>
