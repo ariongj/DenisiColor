@@ -5,6 +5,13 @@ import { money } from '@/lib/format';
 /** Strings for the storefront product page (/proizvod/:slug). */
 export const PD = defineDict({
   me: {
+    detailTitle: 'Pojedinosti *izbliza*',
+    bundleEyebrow: 'Za isti posao',
+    bundleTitle: 'Idu *zajedno*',
+    bundleYours: 'Vaš izbor',
+    bundleCount: 'Ukupno za {n}',
+    bundleAdd: 'Dodaj sve u korpu',
+    relatedMixed: 'Preporuka',
     notFoundTitle: 'Proizvod nije pronađen',
     notFoundText: 'Proizvod koji tražite više nije u ponudi ili je link neispravan. Pogledajte slične proizvode u našem asortimanu.',
     browse: 'Pogledaj ponudu',
@@ -128,6 +135,13 @@ export const PD = defineDict({
     deliveryShort: 'Dostava',
   },
   sq: {
+    detailTitle: 'Nga *afër*',
+    bundleEyebrow: 'Për të njëjtën punë',
+    bundleTitle: 'Shkojnë *bashkë*',
+    bundleYours: 'Zgjedhja juaj',
+    bundleCount: 'Totali për {n} produkte',
+    bundleAdd: 'Shto të gjitha në shportë',
+    relatedMixed: 'Rekomandim',
     notFoundTitle: 'Produkti nuk u gjet',
     notFoundText: 'Produkti që kërkoni nuk është më në ofertë ose lidhja është e pasaktë. Shikoni produkte të ngjashme në asortimentin tonë.',
     browse: 'Shiko ofertën',
@@ -251,6 +265,13 @@ export const PD = defineDict({
     deliveryShort: 'Dërgesa',
   },
   en: {
+    detailTitle: 'Up *close*',
+    bundleEyebrow: 'For the same job',
+    bundleTitle: 'Goes well *together*',
+    bundleYours: 'Your choice',
+    bundleCount: 'Total for {n} items',
+    bundleAdd: 'Add all to cart',
+    relatedMixed: 'Recommended',
     notFoundTitle: 'Product not found',
     notFoundText: 'The product you’re looking for is no longer available or the link is broken. Have a look at similar products in our range.',
     browse: 'Browse the range',

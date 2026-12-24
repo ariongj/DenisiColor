@@ -6,6 +6,8 @@ import { useDict } from '@/i18n';
 import { site } from '@/i18n/site';
 import { common } from '@/i18n/common';
 import { cn } from '@/lib/utils';
+import { ProductScene, useScene } from './ProductScene';
+import type { Scene } from './scenes';
 
 /** Eyebrow + bold display title (supports *accent*) + optional subtitle and action. */
 export function SectionHeading({
@@ -62,35 +64,43 @@ export function Breadcrumbs({ items, tone = 'dark' }: { items: { label: string; 
 }
 
 /**
- * Top-of-page hero for secondary pages. With `image` it renders a dark brand header with the stripe motif:
- * a backdrop graphic (/images/hero/…) fills it, any other picture (square product pictures) sits in a
- * framed card on the right. Without an image, a calm paper header.
+ * Top-of-page hero for secondary pages. A `scene` of floating products (or an `image`: backdrop graphic or framed photo)
+ * gives the dark brand header; without either it is a calm paper header.
  */
-export function PageHero({ eyebrow, title, subtitle, image, crumbs, children }: { eyebrow?: string; title: string; subtitle?: string; image?: string; crumbs?: { label: string; to?: string }[]; children?: ReactNode }) {
-  if (image) {
-    const backdrop = image.includes('/images/hero/');
+export function PageHero({ eyebrow, title, subtitle, image, scene, art, crumbs, children }: { eyebrow?: string; title: string; subtitle?: string; image?: string; scene?: Scene; art?: ReactNode; crumbs?: { label: string; to?: string }[]; children?: ReactNode }) {
+  const live = useScene(scene);
+  if (image || live || art) {
+    const backdrop = !!image?.includes('/images/hero/');
     return (
       <section className="relative isolate overflow-hidden bg-brand-900 bg-linear-to-br from-brand-700 via-brand-800 to-brand-900">
         <Img src={backdrop ? image : '/images/hero/dark.webp'} eager alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
         <div className="bg-stripes absolute inset-0 -z-10 opacity-70" />
-        <div className="container-x grid items-center gap-10 pb-14 pt-12 sm:pb-20 sm:pt-16 lg:grid-cols-[1fr_auto]">
-          <div>
+        <div className={cn('container-x grid items-center pt-7 sm:pt-9', art ? 'gap-10 pb-12 sm:pb-16 lg:grid-cols-[1.1fr_0.9fr]' : live ? 'gap-3 lg:grid-cols-[1.15fr_1fr]' : 'gap-10 pb-14 sm:pb-20 lg:grid-cols-[1fr_auto]')}>
+          <div className={cn('relative z-10', live && !art && 'lg:pb-16')}>
             {crumbs && <Breadcrumbs items={crumbs} tone="light" />}
-            {eyebrow && <div className="eyebrow mb-3 mt-8 text-amber-400!">{eyebrow}</div>}
-            <h1 className={cn('display max-w-3xl text-[40px] leading-[1.04] text-white sm:text-[56px]', !eyebrow && 'mt-8')}>
-              <Accent text={title} accentClassName="text-amber-400!" />
-            </h1>
-            <div className="mt-6 h-1 w-16 rounded-full bg-amber-400" />
-            {subtitle && <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-paper/75">{subtitle}</p>}
-            {children}
-          </div>
-          {!backdrop && (
-            <div className="relative hidden w-[300px] lg:block xl:w-[340px]">
-              <div className="absolute -inset-3 -z-10 rotate-6 rounded-[26px] bg-amber-400/90" />
-              <div className="-rotate-2 overflow-hidden rounded-[20px] bg-white p-2 shadow-[0_40px_80px_-30px_rgb(5_14_28/0.7)]">
-                <Img src={image} eager alt="" className="aspect-square w-full rounded-[14px] object-cover" />
-              </div>
+            <div className="animate-fade-up">
+              {eyebrow && <div className="eyebrow mb-3 mt-8 text-amber-400! sm:mt-12">{eyebrow}</div>}
+              <h1 className={cn('display max-w-3xl text-[40px] leading-[1.02] text-white sm:text-[60px]', !eyebrow && 'mt-8')}>
+                <Accent text={title} accentClassName="text-amber-400!" />
+              </h1>
+              <div className="mt-6 h-1 w-16 rounded-full bg-amber-400" />
+              {subtitle && <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-paper/75 sm:text-[17px]">{subtitle}</p>}
+              {children}
             </div>
+          </div>
+          {art ? (
+            <div className="relative">{art}</div>
+          ) : live ? (
+            <ProductScene scene={live} drift className="h-[230px] sm:h-[320px] lg:h-[460px]" />
+          ) : (
+            image && !backdrop && (
+              <div className="relative hidden w-[300px] lg:block xl:w-[340px]">
+                <div className="absolute -inset-3 -z-10 rotate-6 rounded-[26px] bg-amber-400/90" />
+                <div className="-rotate-2 overflow-hidden rounded-[20px] bg-white p-2 shadow-[0_40px_80px_-30px_rgb(5_14_28/0.7)]">
+                  <Img src={image} eager alt="" className="aspect-square w-full rounded-[14px] object-cover" />
+                </div>
+              </div>
+            )
           )}
         </div>
       </section>

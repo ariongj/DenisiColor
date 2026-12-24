@@ -13,6 +13,10 @@ import { Stripes } from '@/site/components/Stripes';
 import { AdImage } from '@/site/components/AdImage';
 import { waHref } from '@/site/components/quote';
 import { SectionHeading } from '@/site/components/SectionHeading';
+import { ProductScene, useScene } from '@/site/components/ProductScene';
+import { sceneForImage } from '@/site/components/scenes';
+import { StepArt } from '@/site/components/StepArt';
+import { Storefront } from '@/site/components/Storefront';
 import { ProductCard } from '@/site/components/ProductCard';
 import { MeasureForm } from '@/site/components/MeasureForm';
 import { defineDict, useDict, useL, useLang } from '@/i18n';
@@ -57,7 +61,6 @@ const H = defineDict({
     askOffer: 'Zatražite ponudu',
     followFb: 'Pratite nas na Facebook-u',
     priced: 'Sa cenom',
-    step: 'Korak',
   },
   sq: {
     days: 'ditë',
@@ -89,7 +92,6 @@ const H = defineDict({
     askOffer: 'Kërko ofertë',
     followFb: 'Na ndiqni në Facebook',
     priced: 'Me çmim',
-    step: 'Hapi',
   },
   en: {
     days: 'days',
@@ -121,7 +123,6 @@ const H = defineDict({
     askOffer: 'Request an offer',
     followFb: 'Follow us on Facebook',
     priced: 'Priced',
-    step: 'Step',
   },
 });
 
@@ -308,6 +309,7 @@ export function PromoSection({ data }: { data: DataOf<'promo'> }) {
   const l = useL();
   const h = useDict(H);
   const cd = useCountdown(data.endsAt);
+  const scene = useScene(sceneForImage(data.image));
   const countdown = !!data.endsAt && !Number.isNaN(new Date(data.endsAt).getTime()) && !cd.done;
   const cells: [number, string][] = [
     [cd.days, h('days')],
@@ -318,7 +320,7 @@ export function PromoSection({ data }: { data: DataOf<'promo'> }) {
   const href = data.cta.href.trim() || '/proizvodi';
   const external = /^(?:https?:|mailto:|tel:)/i.test(href);
   return (
-    <section className="pb-24 sm:pb-28">
+    <section className="py-16 sm:py-24">
       <div className="container-x">
         <Reveal>
           <div className="relative grid overflow-hidden rounded-[28px] bg-brand-900 lg:grid-cols-2">
@@ -326,9 +328,13 @@ export function PromoSection({ data }: { data: DataOf<'promo'> }) {
             {/* Product pictures are square → framed, not stretched */}
             <div className="relative grid place-items-center p-6 sm:p-10 lg:order-2 lg:p-12">
               <Stripes className="absolute -right-8 top-0 h-full w-72 opacity-90" />
+              {scene ? (
+                <ProductScene scene={scene} className="h-[260px] w-full sm:h-[360px] lg:h-[420px]" />
+              ) : (
               <div className="relative w-full max-w-[420px] -rotate-2 overflow-hidden rounded-[22px] bg-white p-2 shadow-[0_40px_80px_-30px_rgb(5_14_28/0.7)]">
                 <AdImage src={data.image} className="aspect-square w-full rounded-[16px]" />
               </div>
+              )}
             </div>
             <div className="relative flex flex-col justify-center p-8 pt-2 sm:p-12 lg:p-16">
               <div className="eyebrow text-amber-400">{l(data.eyebrow)}</div>
@@ -386,25 +392,23 @@ export function PromoSection({ data }: { data: DataOf<'promo'> }) {
 /* ------------------------------------------------------------------ */
 export function ProcessSection({ data }: { data: DataOf<'process'> }) {
   const l = useL();
-  const h = useDict(H);
   return (
     <section className="bg-sand/60 py-24 sm:py-28">
       <div className="container-x">
         <Reveal>
           <SectionHeading eyebrow={l(data.eyebrow)} title={l(data.title)} align="center" />
         </Reveal>
-        <ol className="relative mt-16 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          <div className="pointer-events-none absolute left-0 right-0 top-[27px] hidden border-t border-dashed border-ink/20 lg:block" />
+        <ol className="swipe mt-12 grid gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {data.steps.map((s, i) => (
-            <Reveal as="li" key={i} delay={i * 110} className="relative">
-              <div className="relative z-10 grid h-14 w-14 place-items-center rounded-full bg-paper text-brand-700 ring-1 ring-line">
-                <span className="display text-xl">{String(i + 1).padStart(2, '0')}</span>
+            <Reveal as="li" key={i} delay={i * 110}>
+              <div className="group flex h-full flex-col rounded-3xl bg-paper p-6 ring-1 ring-line sm:p-7">
+                <div className="flex items-start justify-between">
+                  <span className="display text-[52px] leading-none text-brand-600">{String(i + 1).padStart(2, '0')}</span>
+                  <StepArt index={i} count={data.steps.length} className="-mr-2 -mt-3" />
+                </div>
+                <h3 className="mt-6 text-xl font-bold text-ink">{l(s.title)}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{l(s.text)}</p>
               </div>
-              <div className="mt-6 text-[11px] font-bold uppercase tracking-[0.2em] text-muted">
-                {h('step')} {i + 1}
-              </div>
-              <h3 className="mt-2 text-xl font-bold text-ink">{l(s.title)}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">{l(s.text)}</p>
             </Reveal>
           ))}
         </ol>
@@ -504,10 +508,14 @@ export function StatsSection({ data }: { data: DataOf<'stats'> }) {
     <section className="py-24 sm:py-28">
       <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <Reveal className="relative">
-          <div className="aspect-square overflow-hidden rounded-[28px] bg-white ring-1 ring-line">
-            <Img src={data.image} alt="" className="h-full w-full object-cover" />
-          </div>
-          <div className="absolute -bottom-8 left-6 right-6 rounded-3xl bg-white p-6 shadow-[0_30px_60px_-30px_rgba(19,36,59,0.45)] ring-1 ring-line sm:left-auto sm:right-[-24px] sm:w-[380px]">
+          {/images\/misc\/koleksioni\.webp$/.test(data.image) ? (
+            <Storefront className="rounded-[28px] sm:aspect-[4/3]!" />
+          ) : (
+            <div className="aspect-square overflow-hidden rounded-[28px] bg-white ring-1 ring-line">
+              <Img src={data.image} alt="" className="h-full w-full object-cover" />
+            </div>
+          )}
+          <div className="relative mx-4 -mt-10 rounded-3xl sm:absolute sm:-bottom-8 sm:left-auto sm:mx-0 sm:mt-0 bg-white p-6 shadow-[0_30px_60px_-30px_rgba(19,36,59,0.45)] ring-1 ring-line sm:right-[-24px] sm:w-[380px]">
             <MessageCircle className="h-6 w-6 text-brand-600" />
             <p className="display mt-3 text-[22px] leading-snug text-ink">„{l(data.quote)}“</p>
           </div>
@@ -678,7 +686,7 @@ export function CtaSection({ data }: { data: DataOf<'cta'> }) {
               <Img src={data.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-35" />
               <div className="bg-stripes absolute inset-0" />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-900 via-brand-900/70 to-brand-900/30" />
-              <Stripes className="absolute -right-6 top-0 h-40 w-56" />
+              <Stripes className="absolute -right-6 top-0 hidden h-40 w-56 sm:block" />
               <div className="relative flex h-full flex-col justify-end p-7 sm:p-10">
                 <div className="eyebrow text-amber-400">{l(data.eyebrow)}</div>
                 <h2 className="display mt-3 text-[34px] leading-[1.04] text-white sm:text-5xl">

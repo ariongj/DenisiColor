@@ -277,12 +277,12 @@ export function Header({ transparentTop = false }: { transparentTop?: boolean })
         )}
         onMouseLeave={() => setMega(null)}
       >
-        <div className="container-x flex h-[76px] items-center gap-3">
+        <div className="container-x flex h-[76px] items-center gap-3 max-[380px]:gap-1.5">
           <button className={cn(iconBtn, 'lg:hidden -ml-2')} onClick={() => setMobileOpen(true)} aria-label={t('menu')}>
             <Menu className="h-5 w-5" />
           </button>
           <Link to="/" className="shrink-0" aria-label={settings.companyName}>
-            <Logo tone={tone} className="h-[46px]" />
+            <Logo tone={tone} className="h-[46px] max-[380px]:h-10" />
           </Link>
 
           <nav className="ml-6 hidden items-center gap-0.5 lg:flex">

@@ -4,6 +4,7 @@ import { Accent, Accordion, Reveal } from '@/components/ui/misc';
 import { Button, buttonClass } from '@/components/ui/Button';
 import { FacebookIcon, WhatsAppIcon } from '@/components/brand/Social';
 import { PageHero, SectionHeading } from '@/site/components/SectionHeading';
+import { SCENES } from '@/site/components/scenes';
 import { MeasureForm } from '@/site/components/MeasureForm';
 import { usePageTitle } from '@/site/layout/SiteLayout';
 import { ProcessSteps } from '@/site/components/company/Blocks';
@@ -167,12 +168,12 @@ const T = defineDict({
 });
 
 const SERVICES = [
-  { icon: Truck, title: 's1t', text: 's1', to: '#zone' },
-  { icon: Tag, title: 's2t', text: 's2', to: '/proizvodi' },
-  { icon: Building2, title: 's3t', text: 's3', to: '#kerkesa' },
-  { icon: Lightbulb, title: 's4t', text: 's4', to: '/savjeti' },
-  { icon: Paintbrush, title: 's5t', text: 's5', to: '/faqe/ngjyra-fasada' },
-  { icon: HardHat, title: 's6t', text: 's6', to: '/proizvodi/veshje-pune' },
+  { icon: Truck, title: 's1t', img: 'karroce', text: 's1', to: '#zone' },
+  { icon: Tag, title: 's2t', img: 'kamina', text: 's2', to: '/proizvodi' },
+  { icon: Building2, title: 's3t', img: 'bombol', text: 's3', to: '#kerkesa' },
+  { icon: Lightbulb, title: 's4t', img: 'drite', text: 's4', to: '/savjeti' },
+  { icon: Paintbrush, title: 's5t', img: 'ngjyre', text: 's5', to: '/faqe/ngjyra-fasada' },
+  { icon: HardHat, title: 's6t', img: 'softshell', text: 's6', to: '/proizvodi/veshje-pune' },
 ] as const;
 
 export default function Services() {
@@ -195,7 +196,7 @@ export default function Services() {
 
   return (
     <>
-      <PageHero image="/images/misc/koleksioni.webp" crumbs={[{ label: ts('nav_services') }]} eyebrow={t('eyebrow')} title={t('title')} subtitle={t('subtitle')}>
+      <PageHero scene={SCENES.dergesa} image="/images/misc/koleksioni.webp" crumbs={[{ label: ts('nav_services') }]} eyebrow={t('eyebrow')} title={t('title')} subtitle={t('subtitle')}>
         <div className="mt-9 flex flex-wrap items-center gap-3">
           <Button size="lg" onClick={() => scrollToId('kerkesa')} iconRight={<ArrowRight className="h-4 w-4" />} className="bg-amber-400! text-brand-900! hover:bg-amber-300!">
             {t('ctaOffer')}
@@ -214,7 +215,7 @@ export default function Services() {
           <Reveal>
             <SectionHeading eyebrow={t('waysEyebrow')} title={t('waysTitle')} />
           </Reveal>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          <div className="swipe mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
             {ways.map((w, i) => {
               const Icon = w.icon;
               const body = (
@@ -257,13 +258,16 @@ export default function Services() {
           <Reveal>
             <SectionHeading eyebrow={t('whatEyebrow')} title={t('whatTitle')} />
           </Reveal>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          <div className="swipe mt-4 grid gap-x-4 gap-y-12 pt-14 sm:mt-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-5">
             {SERVICES.map((s, i) => {
               const Icon = s.icon;
               const inner = (
                 <>
-                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-700 transition-colors group-hover:bg-brand-600 group-hover:text-white">
-                    <Icon className="h-5 w-5" />
+                  <span className="flex h-[104px] items-end justify-between">
+                    <span className="grid h-11 w-11 place-items-center self-start rounded-xl bg-brand-50 text-brand-700 transition-colors group-hover:bg-brand-600 group-hover:text-white">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <img src={`${import.meta.env.BASE_URL}images/boom/${s.img}.webp`} alt="" loading="lazy" className="pop -mb-2 -mr-2 h-[150px] w-[150px] max-w-none" />
                   </span>
                   <h3 className="mt-6 text-lg font-bold text-ink">{t(s.title)}</h3>
                   <p className="mt-2 flex-1 text-[14.5px] leading-relaxed text-muted">{t(s.text)}</p>

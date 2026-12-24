@@ -6,6 +6,7 @@ import { Accent, EmptyState, Reveal, plain } from '@/components/ui/misc';
 import { AdImage } from '@/site/components/AdImage';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { PageHero } from '@/site/components/SectionHeading';
+import { SCENES } from '@/site/components/scenes';
 import { AuthorAvatar, PostCard, PostMeta } from '@/site/components/content/PostCard';
 import { C } from '@/site/components/content/dict';
 import { postHref, tagKey, telHref, usePublishedPosts } from '@/site/components/content/posts';
@@ -171,10 +172,10 @@ export default function Blog() {
 
   return (
     <>
-      <PageHero eyebrow={t('eyebrow')} title={t('heroTitle')} subtitle={t('heroText')} crumbs={[{ label: t('title') }]}>
+      <PageHero eyebrow={t('eyebrow')} title={t('heroTitle')} subtitle={t('heroText')} crumbs={[{ label: t('title') }]} scene={SCENES.keshilla}>
         {tags.length > 1 && (
           <div className="mt-9 flex flex-wrap items-center gap-2" role="tablist" aria-label={t('topics')}>
-            <span className="mr-2 hidden text-[11px] font-bold uppercase tracking-[0.18em] text-muted sm:inline">{t('topics')}</span>
+            <span className="mr-2 hidden text-[11px] font-bold uppercase tracking-[0.18em] text-paper/60 sm:inline">{t('topics')}</span>
             {[{ key: '', label: t('all'), n: posts.length }, ...tags.map((x) => ({ key: x.key, label: l(x.post.tag), n: x.n }))].map((chip) => (
               <button
                 key={chip.key || 'all'}
@@ -184,11 +185,11 @@ export default function Blog() {
                 onClick={() => select(chip.key)}
                 className={cn(
                   'inline-flex h-10 items-center gap-2 rounded-full border pl-4 pr-2 text-[13.5px] font-semibold transition-colors',
-                  active === chip.key ? 'border-ink bg-ink text-paper' : 'border-line bg-white text-ink-soft hover:border-ink/30 hover:text-ink',
+                  active === chip.key ? 'border-amber-400 bg-amber-400 text-brand-900' : 'border-white/15 bg-white/10 text-white hover:bg-white/20',
                 )}
               >
                 {chip.label}
-                <span className={cn('grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-[11px] font-bold tabular-nums', active === chip.key ? 'bg-white/15 text-paper' : 'bg-sand text-ink-soft')}>{chip.n}</span>
+                <span className={cn('grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-[11px] font-bold tabular-nums', active === chip.key ? 'bg-brand-900/15 text-brand-900' : 'bg-white/15 text-white')}>{chip.n}</span>
               </button>
             ))}
           </div>

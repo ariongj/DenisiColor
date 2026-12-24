@@ -11,6 +11,9 @@ import { defineDict, useDict, useL } from '@/i18n';
 import { site } from '@/i18n/site';
 import { useSettings } from '@/store/hooks';
 import { cn } from '@/lib/utils';
+import { ProductScene, useScene } from '@/site/components/ProductScene';
+import { sceneForImage } from '@/site/components/scenes';
+import { StepArt } from '@/site/components/StepArt';
 import { pad2, telHref, useMeasureHref, type SectionData } from './data';
 
 /** Strings shared by the company pages (services, projects, about). */
@@ -88,7 +91,6 @@ export function StatsBand({ data }: { data: SectionData<'stats'> }) {
 /* ------------------------------------------------------------------ */
 export function ProcessSteps({ data, action, className, tone = 'sand' }: { data: SectionData<'process'>; action?: ReactNode; className?: string; tone?: 'sand' | 'plain' }) {
   const l = useL();
-  const t = useDict(C);
   const n = data.steps.length;
   return (
     <section className={cn('py-24 sm:py-28', tone === 'sand' && 'bg-sand/60', className)}>
@@ -96,17 +98,15 @@ export function ProcessSteps({ data, action, className, tone = 'sand' }: { data:
         <Reveal>
           <SectionHeading eyebrow={l(data.eyebrow)} title={l(data.title)} action={action} />
         </Reveal>
-        <ol className={cn('mt-14 grid gap-4 sm:grid-cols-2 lg:gap-5', n >= 4 ? 'lg:grid-cols-4' : n === 3 && 'lg:grid-cols-3')}>
+        <ol className={cn('swipe mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 lg:gap-5', n >= 4 ? 'lg:grid-cols-4' : n === 3 && 'lg:grid-cols-3')}>
           {data.steps.map((s, i) => (
             <Reveal as="li" key={i} delay={i * 100}>
-              <div className={cn('flex h-full flex-col rounded-3xl p-7 ring-1 ring-line transition-[box-shadow,transform] duration-500 hover:-translate-y-1 hover:shadow-[0_28px_60px_-34px_rgba(19,36,59,0.4)]', tone === 'sand' ? 'bg-paper' : 'bg-white')}>
+              <div className={cn('group flex h-full flex-col rounded-3xl p-7 ring-1 ring-line transition-[box-shadow,transform] duration-500 hover:-translate-y-1 hover:shadow-[0_28px_60px_-34px_rgba(19,36,59,0.4)]', tone === 'sand' ? 'bg-paper' : 'bg-white')}>
                 <div className="flex items-start justify-between gap-4">
                   <span className="display text-[56px] leading-none text-brand-600">{pad2(i + 1)}</span>
-                  <span className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-muted">
-                    {t('step')} {i + 1}/{n}
-                  </span>
+                  <StepArt index={i} count={n} className="-mr-2 -mt-3" />
                 </div>
-                <h3 className="mt-10 text-xl font-bold text-ink">{l(s.title)}</h3>
+                <h3 className="mt-6 text-xl font-bold text-ink">{l(s.title)}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{l(s.text)}</p>
                 <div className="mt-auto pt-8">
                   <div className="h-1 overflow-hidden rounded-full bg-line">
@@ -130,6 +130,7 @@ export function CtaBand({ image, className }: { image: string; className?: strin
   const ts = useDict(site);
   const settings = useSettings();
   const measureHref = useMeasureHref();
+  const scene = useScene(sceneForImage(image));
   return (
     <section className={cn('pt-24 sm:pt-28', className)}>
       <div className="container-x">
@@ -156,9 +157,13 @@ export function CtaBand({ image, className }: { image: string; className?: strin
                 {ts('callUs')}: {settings.phone}
               </a>
             </div>
-            <div className="relative mx-auto hidden w-[300px] -rotate-3 overflow-hidden rounded-[22px] bg-white p-2 shadow-[0_40px_80px_-30px_rgb(5_14_28/0.7)] sm:block xl:w-[340px]">
-              <AdImage src={image} className="aspect-square w-full rounded-[16px]" />
-            </div>
+            {scene ? (
+              <ProductScene scene={scene} links={false} className="-mb-8 h-[230px] w-full sm:h-[300px] lg:mb-0 lg:mr-16 lg:h-[340px] lg:w-[400px]" />
+            ) : (
+              <div className="relative mx-auto hidden w-[300px] -rotate-3 overflow-hidden rounded-[22px] bg-white p-2 shadow-[0_40px_80px_-30px_rgb(5_14_28/0.7)] sm:block xl:w-[340px]">
+                <AdImage src={image} className="aspect-square w-full rounded-[16px]" />
+              </div>
+            )}
           </div>
         </Reveal>
       </div>

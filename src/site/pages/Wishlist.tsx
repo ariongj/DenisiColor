@@ -5,6 +5,7 @@ import { WhatsAppLink } from '@/site/components/quote';
 import { Accent } from '@/components/ui/misc';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { Breadcrumbs } from '@/site/components/SectionHeading';
+import { EmptyScene } from '@/site/components/EmptyScene';
 import { usePageTitle } from '@/site/layout/SiteLayout';
 import { ProductGrid } from '@/site/components/utility/ProductGrid';
 import { CtaBand } from '@/site/components/utility/CtaBand';
@@ -139,11 +140,7 @@ export default function Wishlist() {
       <div className="container-x pt-12 sm:pt-16">
         {empty ? (
           <div className="mx-auto flex max-w-xl animate-fade-up flex-col items-center py-6 text-center sm:py-10">
-            <span className="relative grid h-24 w-24 place-items-center">
-              <span className="absolute inset-0 rounded-full bg-brand-100/70" />
-              <span className="absolute inset-3 rounded-full bg-brand-50 ring-1 ring-brand-200/70" />
-              <Heart className="relative h-9 w-9 text-brand-600" strokeWidth={1.6} />
-            </span>
+            <EmptyScene icon={<Heart className="h-10 w-10" strokeWidth={1.6} />} />
             <h2 className="display mt-7 text-[34px] leading-[1.06] text-ink sm:text-[44px]">
               <Accent text={t('emptyTitle')} />
             </h2>

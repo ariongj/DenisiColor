@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router';
 import { ArrowRight, Compass, Percent, RotateCcw, SearchX } from 'lucide-react';
 import { ProductCard } from '@/site/components/ProductCard';
@@ -29,6 +29,7 @@ import {
 import { AllHeader, CategoryBanner, CategoryChips, shopHref } from '@/site/components/shop/ShopHeader';
 import { FilterPanel } from '@/site/components/shop/FilterPanel';
 import { DensityToggle, FilterButton, FilterPills, SortSelect, type Pill } from '@/site/components/shop/Toolbar';
+import { LastTile, ToolTile, useCategoryPost } from '@/site/components/shop/GridTiles';
 import { HelpBand } from '@/site/components/shop/HelpBand';
 
 const PAGE = 24;
@@ -103,6 +104,18 @@ function ShopView({ slug }: { slug?: string }) {
   const [paging, setPaging] = useState({ sig, n: PAGE });
   const limit = paging.sig === sig ? paging.n : PAGE;
   const shown = results.slice(0, limit);
+
+  // Tool tiles and the closing tile only appear in the plain, unfiltered view
+  const plain = nActive === 0 && sort === 'popular' && shown.length === results.length;
+  const tools: Record<number, 'studio' | 'planner'> = !plain ? {} : !category ? { 5: 'studio', 9: 'planner' } : category.slug === 'ndricim' ? { 2: 'planner' } : {};
+  const post = useCategoryPost(category);
+  const cells = results.length + 2 * Object.keys(tools).filter((i) => +i < results.length).length;
+  const free = (cols: number) => cols - (cells % cols);
+  const lastSpan = cn(
+    free(2) === 1 ? 'col-span-1' : 'col-span-2',
+    ['', 'md:col-span-1', 'md:col-span-2', 'md:col-span-3'][free(3)],
+    density === 4 && ['', 'xl:col-span-1', 'xl:col-span-2', 'xl:col-span-3', 'xl:col-span-4'][free(4)],
+  );
 
   // Close the drawer when the layout switches to desktop
   useEffect(() => {
@@ -200,7 +213,7 @@ function ShopView({ slug }: { slug?: string }) {
 
           <div className="min-w-0">
             {/* Mobile: sticky filter + sort bar */}
-            <div className="sticky top-[76px] z-30 -mx-4 mb-4 flex gap-2 border-b border-line/70 bg-paper/92 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:hidden">
+            <div className="sticky top-[76px] z-30 -mx-4 mb-4 flex gap-2 border-b border-line/70 bg-paper px-4 py-3 sm:-mx-6 sm:px-6 lg:hidden">
               <FilterButton count={nActive} onClick={() => setDrawer(true)} />
               <SortSelect value={sort} onChange={setSort} compact className="flex-1" />
             </div>
@@ -223,13 +236,17 @@ function ShopView({ slug }: { slug?: string }) {
               <>
                 <div
                   key={`${sort}-${density}`}
-                  className={cn('mt-6 grid grid-cols-2 gap-x-3.5 gap-y-9 sm:gap-x-5 md:grid-cols-3 lg:mt-7 lg:gap-x-6 lg:gap-y-12', density === 4 && 'xl:grid-cols-4 xl:gap-x-5')}
+                  className={cn('mt-6 grid grid-flow-dense grid-cols-2 gap-x-3.5 gap-y-9 sm:gap-x-5 md:grid-cols-3 lg:mt-7 lg:gap-x-6 lg:gap-y-12', density === 4 && 'xl:grid-cols-4 xl:gap-x-5')}
                 >
                   {shown.map((p, i) => (
-                    <div key={p.id} className="animate-fade-up" style={{ animationDelay: `${Math.min(i % PAGE, 11) * 45}ms` }}>
-                      <ProductCard product={p} priority={i < 8} />
-                    </div>
+                    <Fragment key={p.id}>
+                      {tools[i] && <ToolTile kind={tools[i]} className="animate-fade-up" />}
+                      <div className="animate-fade-up" style={{ animationDelay: `${Math.min(i % PAGE, 11) * 45}ms` }}>
+                        <ProductCard product={p} priority={i < 8} />
+                      </div>
+                    </Fragment>
                   ))}
+                  {plain && category && <LastTile post={post} span={lastSpan} />}
                 </div>
                 {results.length > shown.length && (
                   <div className="mt-14 flex flex-col items-center">

@@ -1,20 +1,32 @@
 import { use, type ComponentType } from 'react';
 
 type Loader = () => Promise<{ default: ComponentType }>;
-const waiting: (() => Promise<unknown>)[] = [];
+type Loaded = Promise<ComponentType> & { status?: 'fulfilled'; value?: ComponentType };
+const waiting: (() => Loaded)[] = [];
 
 /** Like React.lazy, but once its file is here the page renders straight away — no loading flash on navigation. */
 export function page(load: Loader) {
-  let ready: ComponentType | undefined;
-  let pending: Promise<void> | undefined;
-  const get = () => (pending ??= load().then((m) => void (ready = m.default)).catch((e) => {
-    pending = undefined; // a failed download can be tried again
-    throw e;
-  }));
+  let pending: Loaded | undefined;
+  const get = () => {
+    if (!pending) {
+      const p: Loaded = load().then(
+        (m) => {
+          // marking the promise as settled lets `use` read it without suspending
+          p.status = 'fulfilled';
+          return (p.value = m.default);
+        },
+        (e) => {
+          pending = undefined; // a failed download can be tried again
+          throw e;
+        },
+      );
+      pending = p;
+    }
+    return pending;
+  };
   waiting.push(get);
   return function Page() {
-    if (!ready) use(get());
-    const Ready = ready!;
+    const Ready = use(get() as Promise<ComponentType>);
     return <Ready />;
   };
 }

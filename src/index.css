@@ -300,6 +300,63 @@ html[data-admin] ::selection {
   to { transform: translate3d(0, calc(1.3 * var(--u)), 0) rotate(1.6deg); }
 }
 
+/* ------------------------------------------------------------------ */
+/* Floating product scenes on the inner pages (ProductScene). Same rules as the hero: transform/opacity only.  */
+/* ------------------------------------------------------------------ */
+.scene { position: relative; container-type: size; }
+.scene-back, .scene-piece { position: absolute; left: 50%; top: 50%; }
+.scene-back { opacity: 0; pointer-events: none; }
+.scene-disc { width: 82cqmin; height: 82cqmin; margin: -41cqmin 0 0 -41cqmin; border-radius: 999px; background: linear-gradient(160deg, #fcd34d, #f59e0b); }
+.scene-glow { width: 150cqmin; height: 150cqmin; margin: -75cqmin 0 0 -75cqmin; background: radial-gradient(closest-side, rgb(252 211 77 / 0.6), rgb(245 158 11 / 0.22) 45%, transparent); }
+.scene-splash { width: 128cqmin; max-width: none; margin: -64cqmin 0 0 -64cqmin; }
+.scene-on .scene-back { opacity: 1; animation: scene-back 0.8s cubic-bezier(0.16, 1.1, 0.3, 1) backwards; }
+@keyframes scene-back { from { opacity: 0; transform: scale(0.3); } }
+.scene-piece {
+  width: calc(var(--size) * 1cqmin);
+  height: calc(var(--size) * 1cqmin);
+  margin: calc(var(--size) * -0.5cqmin) 0 0 calc(var(--size) * -0.5cqmin);
+  transform: translate(calc(var(--x) * 1cqmin), calc(var(--y) * 1cqmin)) rotate(var(--rot));
+  opacity: 0;
+  pointer-events: none;
+}
+.scene-on .scene-piece { opacity: 1; animation: scene-in 0.95s cubic-bezier(0.13, 1.12, 0.3, 1) calc(0.08s + var(--i) * 0.07s) backwards; }
+@keyframes scene-in {
+  0% { opacity: 0; transform: translate(0, 12cqmin) rotate(calc(var(--rot) * 4)) scale(0.35); }
+  35% { opacity: 1; }
+}
+.scene-link { display: block; height: 100%; border-radius: 999px; animation: scene-float calc(5.5s + var(--i) * 0.7s) ease-in-out calc(var(--i) * -1.3s) infinite alternate; }
+a.scene-link { pointer-events: auto; }
+.scene-rest .scene-link { animation-play-state: paused; }
+@keyframes scene-float {
+  from { transform: translate3d(0, -1.4cqmin, 0) rotate(-1.2deg); }
+  to { transform: translate3d(0, 1.4cqmin, 0) rotate(1.2deg); }
+}
+/* the pictures carry a 1/16 margin for their shadow */
+.scene-piece img { width: 112.5%; max-width: none; margin: -6.25%; pointer-events: none; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+a.scene-link:hover img { transform: scale(1.07) rotate(2deg); }
+@supports (animation-timeline: scroll()) {
+  .scene-drift.scene-on .scene-piece {
+    animation:
+      scene-in 0.95s cubic-bezier(0.13, 1.12, 0.3, 1) calc(0.08s + var(--i) * 0.07s) backwards,
+      scene-drift linear both;
+    animation-timeline: auto, scroll(root);
+    animation-range: normal, 0px 600px;
+  }
+}
+@keyframes scene-drift { to { translate: calc(var(--x) * 0.35cqmin) calc(var(--d) * -22cqmin); } }
+/* card groups become a swipeable row on phones instead of a very long page */
+@media (max-width: 639px) {
+  .swipe { display: flex; gap: 12px; margin-inline: -16px; padding-inline: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; }
+  .swipe::-webkit-scrollbar { display: none; }
+  .swipe > * { flex: 0 0 80%; scroll-snap-align: start; }
+}
+/* example chat: the messages arrive one after another */
+.chat-in { animation: chat-in 0.5s cubic-bezier(0.16, 1.1, 0.3, 1) backwards; }
+@keyframes chat-in { from { opacity: 0; transform: translateY(14px) scale(0.94); } }
+/* a cut-out that rises out of its card on hover */
+.pop { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.group:hover .pop, .group:focus-visible .pop { transform: translateY(-8%) scale(1.1) rotate(-3deg); }
+
 /* Product photo morphs from the card into the product page */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.28s; }
 ::view-transition-group(product-photo) { animation-duration: 0.5s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
@@ -307,5 +364,6 @@ html[data-admin] ::selection {
 @media (prefers-reduced-motion: reduce) {
   .burst *, .burst-splash { animation: none !important; transition: none !important; }
   .burst-ring { display: none; }
+  .scene *, .pop, .chat-in { animation: none !important; transition: none !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

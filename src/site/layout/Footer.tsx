@@ -2,7 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, Clock, Mail, MapPin, Phone, ArrowUp, MessageCircle } from 'lucide-react';
 import { toast } from 'sonner';
-import { Logo } from '@/components/brand/Logo';
+import { Logo, widthOf } from '@/components/brand/Logo';
 import { InstagramIcon, FacebookIcon, WhatsAppIcon } from '@/components/brand/Social';
 import { useDict, useL } from '@/i18n';
 import { site } from '@/i18n/site';
@@ -20,6 +20,8 @@ export function Footer() {
   const settings = useSettings();
   const menu = useNavMenu('footer');
   const [email, setEmail] = useState('');
+  const wide = settings.companyName.trim().toUpperCase();
+  const big = Math.min(220, 1130 / Math.max(1, widthOf(wide, 1)));
   const year = new Date().getFullYear();
 
   return (
@@ -57,8 +59,8 @@ export function Footer() {
         </div>
 
         {/* Columns */}
-        <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-12 lg:gap-x-10">
+          <div className="col-span-2 lg:col-span-3">
             <Logo tone="light" className="h-14" />
             <p className="mt-5 max-w-xs text-[14px] leading-relaxed text-paper/60">{t('footerAbout')}</p>
             <div className="mt-6 flex gap-2">
@@ -82,7 +84,7 @@ export function Footer() {
 
           {menu.length ? <MenuColumns nodes={menu} /> : <DefaultColumns />}
 
-          <div className="lg:col-span-4">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-3">
             <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.2em] text-paper/45">{t('footer_contact')}</h3>
             <ul className="space-y-4 text-[14.5px] text-paper/80">
               <li className="flex gap-3">
@@ -129,6 +131,13 @@ export function Footer() {
             </div>
           </div>
         </div>
+
+        {/* The shop's name, as wide as the page */}
+        <svg viewBox={`0 0 1200 ${(big * 1.02).toFixed(0)}`} className="block w-full select-none" aria-hidden>
+          <text x="600" y={(big * 0.95).toFixed(0)} textAnchor="middle" fill="#ffffff" fillOpacity="0.07" style={{ font: `800 ${big.toFixed(0)}px var(--font-display)` }}>
+            {wide}
+          </text>
+        </svg>
 
         <div className="flex flex-col gap-3 border-t border-white/10 py-6 text-[12.5px] text-paper/45 sm:flex-row sm:items-center sm:justify-between">
           <span>
@@ -186,12 +195,13 @@ function MenuColumns({ nodes }: { nodes: NavNode[] }) {
     if (loose.length) out.push({ id: 'loose', heading: '', to: '', external: false, links: loose });
     return out;
   }, [nodes, l]);
-  const split = Math.floor(groups.length / 2);
-  const slots = groups.length === 1 ? [groups] : [groups.slice(0, split), groups.slice(split)];
+  // up to three groups stand side by side; more are stacked in three columns
+  const per = Math.ceil(groups.length / 3) || 1;
+  const slots = Array.from({ length: Math.ceil(groups.length / per) }, (_, i) => groups.slice(i * per, (i + 1) * per));
   return (
     <>
       {slots.map((slot, si) => (
-        <div key={si} className={groups.length === 1 ? 'lg:col-span-4' : 'lg:col-span-2'}>
+        <div key={si} className={['', 'lg:col-span-6', 'lg:col-span-3', 'lg:col-span-2'][slots.length]}>
           {slot.map((g, gi) => (
             <div key={g.id}>
               {g.heading && (
@@ -261,7 +271,10 @@ function DefaultColumns() {
                 </li>
               ))}
             </ul>
-            {pages.length > 0 && <h3 className="mb-4 mt-8 text-[11px] font-bold uppercase tracking-[0.2em] text-paper/45">{t('footer_help')}</h3>}
+          </div>
+
+          <div className="lg:col-span-2">
+            {pages.length > 0 && <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.2em] text-paper/45">{t('footer_help')}</h3>}
             <ul className="space-y-2.5 text-[14.5px]">
               {pages.map((p) => (
                 <li key={p.id}>

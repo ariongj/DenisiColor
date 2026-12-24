@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Banknote, CalendarCheck, Clock, Hammer, MapPin, MessageCircle, RotateCcw, ShieldCheck, ShoppingBag, Store, Tag, Truck, Wrench } from 'lucide-react';
 import type { Category, Product } from '@/lib/types';
-import { Img, Tabs } from '@/components/ui/misc';
+import { Tabs } from '@/components/ui/misc';
 import { useDict, useL, useLang } from '@/i18n';
 import { useSettings } from '@/store/hooks';
 import { money, num, unitLabel } from '@/lib/format';
@@ -66,24 +66,9 @@ function Description({ product: p }: { product: Product }) {
             <p key={i}>{para}</p>
           ))}
         </div>
-        {p.specs.length > 0 && (
-          <div className="mt-8 flex flex-wrap gap-2">
-            {p.specs.slice(0, 4).map((s, i) => (
-              <span key={i} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-2 text-[13px]">
-                <span className="text-muted">{l(s.label)}</span>
-                <span className="font-semibold text-ink">{l(s.value)}</span>
-              </span>
-            ))}
-          </div>
-        )}
       </div>
       <div className="lg:col-span-5">
         <div className="overflow-hidden rounded-3xl bg-white ring-1 ring-line">
-          {p.images[1] && (
-            <div className="aspect-[4/3] overflow-hidden border-b border-line bg-white">
-              <Img src={p.images[1]} small alt="" className="h-full w-full object-contain" />
-            </div>
-          )}
           <div className="p-5 sm:p-6">
             <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted">{t('highlights')}</div>
             <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-5">

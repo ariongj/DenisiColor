@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Link } from 'react-router';
-import { ArrowUpRight, LayoutGrid, MessageCircle, Percent, Tag, Wrench } from 'lucide-react';
+import { LayoutGrid, MessageCircle, Percent, Tag, Wrench } from 'lucide-react';
 import type { Category, Product } from '@/lib/types';
 import { Accent, Img } from '@/components/ui/misc';
 import { Breadcrumbs } from '@/site/components/SectionHeading';
@@ -11,6 +11,8 @@ import { money, perUnit } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { T, countLabel } from './dict';
 import { needsQuote } from '@/site/components/quote';
+import { ProductScene, useScene } from '@/site/components/ProductScene';
+import { SCENES, sceneForImage } from '@/site/components/scenes';
 
 /** Link to a category (or the all-products view) keeping ?akcija / ?sort. */
 export function shopHref(slug: string | null, params: URLSearchParams, patch: Record<string, string | null> = {}) {
@@ -36,18 +38,20 @@ export function CategoryBanner({ category, products, sale }: { category: Categor
   const quotes = products.filter(needsQuote).length;
   const installs = products.some((p) => p.installation?.available);
   const maxPct = Math.max(0, ...products.map(discountPct));
-  const pill = 'inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-semibold text-white ring-1 ring-inset ring-white/15 backdrop-blur-md';
+  const pill = 'inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-semibold text-white ring-1 ring-inset ring-white/15';
+
+  const scene = useScene(sceneForImage(category.image));
 
   return (
     <section className="relative isolate overflow-hidden bg-brand-900 bg-linear-to-br from-brand-700 via-brand-800 to-brand-900">
       <Img src="/images/hero/dark.webp" eager alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
       <div className="bg-stripes absolute inset-0 -z-10 opacity-70" />
-      <div className="container-x grid items-center gap-10 pb-12 pt-7 sm:pb-14 sm:pt-9 lg:grid-cols-[1fr_auto]">
-        <div>
+      <div className={cn('container-x grid items-center pt-7 sm:pt-9', scene ? 'gap-3 lg:grid-cols-[1.1fr_1fr]' : 'gap-10 pb-12 sm:pb-14 lg:grid-cols-[1fr_auto]')}>
+        <div className={cn('relative z-10', scene && 'lg:pb-14')}>
           <Breadcrumbs tone="light" items={[{ label: ts('nav_products'), to: '/proizvodi' }, { label: l(category.name) }]} />
-          <div className="mt-10 animate-fade-up sm:mt-14">
+          <div className="mt-8 animate-fade-up sm:mt-14">
             <div className="eyebrow text-amber-400!">{l(category.tagline)}</div>
-            <h1 className="display mt-3 text-[46px] uppercase leading-[0.98] text-white sm:text-[72px]">{l(category.name)}</h1>
+            <h1 className="display mt-3 text-[44px] uppercase leading-[0.98] text-white sm:text-[76px]">{l(category.name)}</h1>
             <div className="mt-5 h-1 w-16 rounded-full bg-amber-400" />
             <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-paper/75 sm:text-[17px]">{l(category.description)}</p>
             <div className="mt-7 flex flex-wrap gap-2">
@@ -81,13 +85,17 @@ export function CategoryBanner({ category, products, sale }: { category: Categor
             </div>
           </div>
         </div>
-        {/* Category picture = a crop of their ad → framed card, never a full-bleed backdrop */}
-        <div className="relative mx-auto hidden w-[240px] animate-fade-up sm:block lg:w-[280px]">
-          <div className="absolute -inset-3 -z-10 rotate-6 rounded-[26px] bg-amber-400/90" />
-          <div className="-rotate-2 overflow-hidden rounded-[20px] bg-white p-2 shadow-[0_40px_80px_-30px_rgb(5_14_28/0.7)]">
-            <Img src={category.image} eager alt="" className="aspect-[4/5] w-full rounded-[14px] object-cover" />
+        {/* Floating products; a picture chosen in the CMS is framed instead */}
+        {scene ? (
+          <ProductScene scene={scene} drift className="h-[230px] sm:h-[320px] lg:h-[470px]" />
+        ) : (
+          <div className="relative mx-auto hidden w-[240px] animate-fade-up sm:block lg:w-[280px]">
+            <div className="absolute -inset-3 -z-10 rotate-6 rounded-[26px] bg-amber-400/90" />
+            <div className="-rotate-2 overflow-hidden rounded-[20px] bg-white p-2 shadow-[0_40px_80px_-30px_rgb(5_14_28/0.7)]">
+              <Img src={category.image} eager alt="" className="aspect-[4/5] w-full rounded-[14px] object-cover" />
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );
@@ -105,61 +113,67 @@ export function AllHeader({ products, categories, sale, params }: { products: Pr
   const maxPct = Math.max(0, ...products.map(discountPct));
   const shown = sale ? onSale : products;
 
-  return (
-    <section className="relative overflow-hidden border-b border-line bg-paper">
-      <div className="bg-stripes pointer-events-none absolute inset-0 opacity-70" />
-      <div className="container-x relative pb-10 pt-7 sm:pb-12 sm:pt-9">
-        <Breadcrumbs items={sale ? [{ label: ts('nav_products'), to: '/proizvodi' }, { label: ts('sale') }] : [{ label: ts('nav_products') }]} />
-        <div className="mt-8 grid gap-8 animate-fade-up sm:mt-10 lg:grid-cols-[1fr_auto] lg:items-end">
-          <div>
-            <div className="eyebrow">{sale ? t('saleEyebrow') : t('catalog')}</div>
-            <h1 className="display mt-3 text-[46px] leading-[1] text-ink sm:text-[68px]">
-              <Accent text={sale ? t('saleTitle') : t('allTitle')} />
-            </h1>
-            <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-muted sm:text-[17px]">{sale ? t('saleSubtitle', { pct: maxPct }) : t('allSubtitle')}</p>
-          </div>
-          {sale ? (
-            <div className="hidden h-36 w-36 rotate-[-8deg] place-items-center rounded-full bg-brand-600 text-center text-white shadow-[0_24px_50px_-20px_var(--color-brand-700)] lg:grid">
-              <div>
-                <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-100">{t('upTo')}</div>
-                <div className="display text-[44px] leading-none">−{maxPct}%</div>
-              </div>
-            </div>
-          ) : (
-            <dl className="hidden gap-10 lg:flex">
-              {[
-                [products.length, t('statProducts')],
-                [categories.length, t('statCategories')],
-                onSale.length ? [onSale.length, t('statSale')] : [products.filter(needsQuote).length, ts('requestPrice')],
-              ].map(([v, label]) => (
-                <div key={label as string} className="text-right">
-                  <dt className="sr-only">{label}</dt>
-                  <dd className="display text-[44px] leading-none text-ink">{v}</dd>
-                  <dd className="mt-2 text-[11px] font-bold uppercase tracking-[0.16em] text-muted">{label}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-        </div>
+  const scene = useScene(SCENES.gjithe);
 
-        {/* Category tiles */}
-        <div className={cn('mt-10 hidden gap-3 sm:grid sm:grid-cols-4', categories.length >= 7 ? 'lg:grid-cols-7' : 'lg:grid-cols-6')}>
+  return (
+    <section className="relative">
+      <div className="relative isolate overflow-hidden bg-brand-900 bg-linear-to-br from-brand-700 via-brand-800 to-brand-900">
+        <Img src="/images/hero/dark.webp" eager alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <div className="bg-stripes absolute inset-0 -z-10 opacity-70" />
+        <div className="container-x grid items-center gap-3 pt-7 sm:pb-24 sm:pt-9 lg:grid-cols-[1.05fr_1fr]">
+          <div className={cn('relative z-10', !scene && 'pb-12')}>
+            <Breadcrumbs tone="light" items={sale ? [{ label: ts('nav_products'), to: '/proizvodi' }, { label: ts('sale') }] : [{ label: ts('nav_products') }]} />
+            <div className="mt-8 animate-fade-up sm:mt-12">
+              <div className="eyebrow text-amber-400!">{sale ? t('saleEyebrow') : t('catalog')}</div>
+              <h1 className="display mt-3 text-[44px] leading-[1] text-white sm:text-[72px]">
+                <Accent text={sale ? t('saleTitle') : t('allTitle')} accentClassName="text-amber-400!" />
+              </h1>
+              <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-paper/75 sm:text-[17px]">{sale ? t('saleSubtitle', { pct: maxPct }) : t('allSubtitle')}</p>
+              {!sale && (
+                <dl className="mt-7 flex gap-8 sm:gap-10">
+                  {[
+                    [products.length, t('statProducts')],
+                    [categories.length, t('statCategories')],
+                    onSale.length ? [onSale.length, t('statSale')] : [products.filter(needsQuote).length, ts('requestPrice')],
+                  ].map(([v, label]) => (
+                    <div key={label as string}>
+                      <dt className="sr-only">{label}</dt>
+                      <dd className="display text-[34px] leading-none text-white sm:text-[44px]">{v}</dd>
+                      <dd className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-paper/60">{label}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </div>
+          </div>
+          {scene && <ProductScene scene={scene} drift className="h-[230px] sm:h-[320px] lg:h-[430px]" />}
+        </div>
+      </div>
+
+      {/* Category tiles: the product stands out of its card, over the edge of the header */}
+      <div className="container-x relative z-10 -mt-14 hidden sm:block">
+        <div className={cn('grid gap-3 sm:grid-cols-4', categories.length >= 7 ? 'lg:grid-cols-7' : 'lg:grid-cols-6')}>
           {categories.map((c, i) => {
             const n = shown.filter((p) => p.categoryId === c.id).length;
+            const cut = sceneForImage(c.image)?.pieces.at(-1)?.img;
             return (
               <Link
                 key={c.id}
                 to={shopHref(c.slug, params)}
-                className={cn('group relative flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-line transition-shadow animate-fade-up hover:shadow-[0_20px_40px_-26px_rgba(19,36,59,0.5)]', sale && n === 0 && 'opacity-50')}
+                className={cn('group relative flex animate-fade-up flex-col rounded-2xl bg-white shadow-[0_18px_40px_-28px_rgb(5_30_28/0.7)] ring-1 ring-line transition-shadow hover:shadow-[0_26px_44px_-24px_rgb(5_30_28/0.6)]', sale && n === 0 && 'opacity-50')}
                 style={{ animationDelay: `${120 + i * 60}ms` }}
               >
-                <div className="relative aspect-square overflow-hidden bg-sand">
-                  <Img src={c.image} small alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105" />
-                </div>
-                <span className="absolute right-2.5 top-2.5 grid h-8 w-8 place-items-center rounded-full bg-white/90 text-ink opacity-0 transition-all duration-300 group-hover:opacity-100">
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
-                <div className="border-t-[3px] border-brand-600 p-3 transition-colors group-hover:border-amber-400">
+                {cut ? (
+                  <div className="relative h-[118px]">
+                    <span className="absolute inset-x-0 bottom-0 top-0 rounded-t-2xl bg-linear-to-b from-brand-50 to-white" />
+                    <img src={`${import.meta.env.BASE_URL}images/boom/${cut}.webp`} alt="" draggable={false} className="pop absolute bottom-0 left-1/2 -ml-[70px] h-[140px] w-[140px] max-w-none" />
+                  </div>
+                ) : (
+                  <div className="relative h-[118px] overflow-hidden rounded-t-2xl bg-sand">
+                    <Img src={c.image} small alt="" className="absolute inset-0 h-full w-full object-cover" />
+                  </div>
+                )}
+                <div className="mt-auto rounded-b-2xl border-t-[3px] border-brand-600 p-3 transition-colors group-hover:border-amber-400">
                   <div className="truncate text-[14px] font-bold leading-tight text-ink">{l(c.name)}</div>
                   <div className="mt-0.5 text-[12px] text-muted">{sale ? t('saleCount', { n }) : countLabel(t, lang, n)}</div>
                 </div>
@@ -194,6 +208,13 @@ export function CategoryChips({
   const ts = useDict(site);
   const l = useL();
   const counted = sale ? products.filter(isOnSale) : products;
+  // the selected category is always visible in the row
+  const row = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = row.current;
+    const on = el?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (el && on) el.scrollLeft = on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2;
+  }, [active]);
   const saleN = products.filter((p) => isOnSale(p) && (!active || p.categoryId === active)).length;
   const chip = (on: boolean) =>
     cn(
@@ -202,9 +223,9 @@ export function CategoryChips({
     );
 
   return (
-    <div className="border-b border-line bg-paper">
+    <div className={cn('border-b border-line bg-paper', !active && !sale && !products.some(isOnSale) && 'sm:hidden')}>
       <div className="container-x">
-        <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 py-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0">
+        <div ref={row} className="no-scrollbar relative -mx-4 flex items-center gap-2 overflow-x-auto px-4 py-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0">
           <Link to={shopHref(null, params)} className={cn(chip(!active), 'px-4')} aria-current={!active ? 'page' : undefined}>
             <LayoutGrid className="h-4 w-4 opacity-70" />
             {t('all')}

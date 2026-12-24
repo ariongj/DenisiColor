@@ -8,6 +8,7 @@ import { waHref } from '@/site/components/quote';
 import { site } from '@/i18n/site';
 import { PageHero, SectionHeading } from '@/site/components/SectionHeading';
 import { MeasureForm } from '@/site/components/MeasureForm';
+import { ChatPreview } from '@/site/components/ChatPreview';
 import { MapCard } from '@/site/components/content/MapCard';
 import { telHref } from '@/site/components/content/posts';
 import { usePageTitle } from '@/site/layout/SiteLayout';
@@ -153,17 +154,17 @@ export default function Contact() {
 
   return (
     <>
-      <PageHero eyebrow={t('eyebrow')} title={t('heroTitle')} subtitle={t('heroText')} crumbs={[{ label: t('title') }]}>
+      <PageHero eyebrow={t('eyebrow')} title={t('heroTitle')} subtitle={t('heroText')} crumbs={[{ label: t('title') }]} art={<ChatPreview />}>
         <div className="mt-8 flex flex-wrap gap-2">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-[13px] font-semibold text-ink ring-1 ring-line">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-2 text-[13px] font-semibold text-white ring-1 ring-inset ring-white/15">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
             {t('replyBadge')}
           </span>
-          <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-[13px] font-semibold text-ink ring-1 ring-line">
-            <MapPin className="h-3.5 w-3.5 text-brand-600" />
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-2 text-[13px] font-semibold text-white ring-1 ring-inset ring-white/15">
+            <MapPin className="h-3.5 w-3.5 text-amber-400" />
             {t('measureBadge')}
           </span>
         </div>

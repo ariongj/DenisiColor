@@ -10,6 +10,7 @@ import { useActiveProducts, useCart, useSettings } from '@/store/hooks';
 import { money } from '@/lib/format';
 import type { Product } from '@/lib/types';
 import { CartLine, FreeShippingBar } from '@/site/layout/CartDrawer';
+import { EmptyScene } from '@/site/components/EmptyScene';
 import { usePageTitle } from '@/site/layout/SiteLayout';
 import { Breadcrumbs, SectionHeading } from '@/site/components/SectionHeading';
 import { ProductCard } from '@/site/components/ProductCard';
@@ -137,11 +138,9 @@ export default function CartPage() {
 
         {empty ? (
           <div className="mt-8 overflow-hidden rounded-3xl bg-white ring-1 ring-line">
-            <div className="relative flex flex-col items-center px-6 py-16 text-center sm:py-24">
+            <div className="relative flex flex-col items-center px-6 py-12 text-center sm:py-16">
               <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-sand/60 to-transparent" />
-              <span className="relative grid h-20 w-20 place-items-center rounded-full bg-sand text-ink-soft">
-                <ShoppingBag className="h-8 w-8" strokeWidth={1.6} />
-              </span>
+              <EmptyScene icon={<ShoppingBag className="h-9 w-9" strokeWidth={1.6} />} />
               <h1 className="display relative mt-6 text-[34px] leading-tight text-ink sm:text-5xl">{t('emptyTitle')}</h1>
               <p className="relative mt-3 max-w-lg text-[15.5px] leading-relaxed text-muted">{t('emptyText')}</p>
               <div className="relative mt-8 flex flex-wrap justify-center gap-3">

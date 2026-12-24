@@ -11,7 +11,7 @@ const useName = () => useDb((s) => s.settings.companyName).trim() || BRAND.name;
 
 /** Approximate advance widths of Montserrat 800 capitals, in em — enough to size the viewBox. */
 const WIDE: Record<string, number> = { I: 0.36, J: 0.62, ' ': 0.3, '.': 0.32, '-': 0.45, '&': 0.8, M: 0.98, W: 1.18, O: 0.88, Q: 0.88, G: 0.85, N: 0.86, H: 0.86 };
-const widthOf = (text: string, size: number) => [...text].reduce((w, c) => w + (WIDE[c] ?? 0.75), 0) * size;
+export const widthOf = (text: string, size: number) => [...text].reduce((w, c) => w + (WIDE[c] ?? 0.75), 0) * size;
 
 export function initials(name: string) {
   const words = name.replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/).filter(Boolean);

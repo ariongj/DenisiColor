@@ -2,6 +2,8 @@ import { ArrowRight, Check, Phone } from 'lucide-react';
 import { Accent } from '@/components/ui/misc';
 import { AdImage } from '@/site/components/AdImage';
 import { WhatsAppLink } from '@/site/components/quote';
+import { ProductScene, useScene } from '@/site/components/ProductScene';
+import { SCENES, sceneForImage } from '@/site/components/scenes';
 import { useMeasureHref } from '@/site/components/company/data';
 import { ButtonLink, buttonClass } from '@/components/ui/Button';
 import { useDict } from '@/i18n';
@@ -15,6 +17,8 @@ export function MeasureCta({ image, className }: { image?: string; className?: s
   const c = useDict(C);
   const settings = useSettings();
   const formHref = useMeasureHref();
+  // the neutral default backdrop is no picture of its own → floating products instead
+  const scene = useScene(sceneForImage(image) ?? (/images\/hero\/(?:dark|light)\.webp$/.test(image ?? '') ? SCENES.gjithe : undefined));
   return (
     <div className={cn('relative isolate grid overflow-hidden rounded-[32px] bg-brand-900 text-white lg:grid-cols-[1.12fr_1fr]', className)}>
       <div className="bg-stripes pointer-events-none absolute inset-0 -z-10" />
@@ -47,9 +51,13 @@ export function MeasureCta({ image, className }: { image?: string; className?: s
       </div>
       {image && (
         <div className="relative grid place-items-center p-7 pb-0 sm:p-12 sm:pb-0 lg:p-12">
+          {scene ? (
+            <ProductScene scene={scene} links={false} className="h-[240px] w-full sm:h-[320px]" />
+          ) : (
           <div className="w-full max-w-[360px] -rotate-2 overflow-hidden rounded-[22px] bg-white p-2 shadow-[0_40px_80px_-30px_rgb(5_14_28/0.7)]">
             <AdImage src={image} className="aspect-square w-full rounded-[16px]" />
           </div>
+          )}
         </div>
       )}
     </div>

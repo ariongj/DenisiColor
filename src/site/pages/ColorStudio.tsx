@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/Button';
 import { WhatsAppIcon } from '@/components/brand/Social';
 import { PageHero } from '@/site/components/SectionHeading';
+import { SCENES } from '@/site/components/scenes';
 import { waHref } from '@/site/components/quote';
 import { usePageTitle } from '@/site/layout/SiteLayout';
 import { useDict, useL, useLang } from '@/i18n';
@@ -148,7 +149,7 @@ export default function ColorStudio() {
 
   return (
     <>
-      <PageHero image="/images/misc/ngjyra.webp" eyebrow={t('eyebrow')} title={t('heroTitle')} subtitle={t('heroText')} crumbs={[{ label: t('title') }]}>
+      <PageHero scene={SCENES.ngjyra} image="/images/misc/ngjyra.webp" eyebrow={t('eyebrow')} title={t('heroTitle')} subtitle={t('heroText')} crumbs={[{ label: t('title') }]}>
         <div className="mt-7 flex flex-wrap items-center gap-2">
           {[t('b1'), t('b2', { n: SWATCHES.length }), t('b3')].map((b) => (
             <span key={b} className="rounded-full border border-white/20 bg-white/[0.08] px-3.5 py-1.5 text-[13px] font-semibold text-white/90 backdrop-blur-sm">

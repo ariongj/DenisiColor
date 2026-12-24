@@ -18,6 +18,8 @@ import { PD, packWord } from '@/site/components/product/dict';
 import { useConfigurator } from '@/site/components/product/useConfigurator';
 import { Gallery } from '@/site/components/product/Gallery';
 import { BuyBox } from '@/site/components/product/BuyBox';
+import { Bundle } from '@/site/components/product/Bundle';
+import { DetailBand } from '@/site/components/product/DetailBand';
 import { DetailTabs } from '@/site/components/product/DetailTabs';
 import { StickyBar } from '@/site/components/product/StickyBar';
 import { ProductRail } from '@/site/components/product/ProductRail';
@@ -81,10 +83,13 @@ function ProductView({ product }: { product: Product }) {
     pushViewed(product.id);
   }, [product.id, pushViewed]);
 
-  const related = useMemo(
-    () => all.filter((p) => p.categoryId === product.categoryId && p.id !== product.id).sort((a, b) => Number(b.featured) - Number(a.featured) || b.sold - a.sold).slice(0, 10),
-    [all, product.categoryId, product.id],
-  );
+  // same category first; a short category is topped up with bestsellers so the row is never half empty
+  const { related, mixed } = useMemo(() => {
+    const rank = (a: Product, b: Product) => Number(b.featured) - Number(a.featured) || b.sold - a.sold;
+    const same = all.filter((p) => p.categoryId === product.categoryId && p.id !== product.id).sort(rank);
+    const other = all.filter((p) => p.categoryId !== product.categoryId).sort(rank);
+    return { related: same.length < 4 ? [...same, ...other.slice(0, 4 - same.length)] : same.slice(0, 10), mixed: same.length < 4 };
+  }, [all, product.categoryId, product.id]);
   const recent = useMemo(
     () => recentAtMount.filter((id) => id !== product.id).map((id) => all.find((p) => p.id === id)).filter((p): p is Product => !!p).slice(0, 10),
     [recentAtMount, all, product.id],
@@ -123,17 +128,21 @@ function ProductView({ product }: { product: Product }) {
         </div>
       </div>
 
-      <div className="container-x mt-20 sm:mt-28">
+      <DetailBand product={product} image={variantImage(product, cfg.options)} className="mt-16 sm:mt-24" />
+
+      <div className="container-x mt-16 sm:mt-24">
         <DetailTabs product={product} category={category} />
       </div>
 
+      <Bundle key={product.id} cfg={cfg} className="mt-20 sm:mt-28" />
+
       <ProductRail
-        className="mt-24 sm:mt-32"
-        eyebrow={t('relatedEyebrow')}
+        className="mt-20 sm:mt-28"
+        eyebrow={t(mixed ? 'relatedMixed' : 'relatedEyebrow')}
         title={t('relatedTitle')}
         products={related}
         action={
-          category && (
+          category && !mixed && (
             <ButtonLink to={`/proizvodi/${category.slug}`} variant="outline" size="sm" iconRight={<ArrowRight className="h-4 w-4" />} className="hidden sm:inline-flex">
               {t('seeCategory')}
             </ButtonLink>

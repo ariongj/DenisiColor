@@ -24,7 +24,7 @@ const STREETS = [
 /** Weighted by distance from the shop — most customers live in delivery zones 1 and 2 (see DEFAULT_SETTINGS). */
 const CITIES: (readonly [string, number])[] = [
   ['Prishtinë', 26], ['Ferizaj', 12], ['Kaçanik', 4], ['Lipjan', 10], ['Suharekë', 4], ['Fushë Kosovë', 5], ['Drenas', 2], ['Podujevë', 2],
-  ['Prizren', 5], ['Gjilan', 4], ['Pejë', 3], ['Gjakovë', 3], ['Mitrovicë', 3], ['Vushtrri', 2], ['Kaçanik', 3], ['Malishevë', 2], ['Rahovec', 1],
+  ['Prizren', 5], ['Gjilan', 4], ['Pejë', 3], ['Gjakovë', 3], ['Mitrovicë', 3], ['Vushtrri', 2], ['Skenderaj', 3], ['Malishevë', 2], ['Rahovec', 1],
 ];
 /** Fictional small firms that buy workwear for their crews. */
 const COMPANIES = [

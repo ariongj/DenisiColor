@@ -14,6 +14,7 @@ import { needsQuote, quoteRef, waDigits, waHref } from '@/site/components/quote'
 import { QL } from '@/site/components/quotelist/dict';
 import { QuoteLine } from '@/site/components/quotelist/QuoteLine';
 import { inquiryLines, listSummary, quoteText, useQuoteLines, type QuoteContact, type QuoteLineView } from '@/site/components/quotelist/shared';
+import { EmptyScene } from '@/site/components/EmptyScene';
 import { usePageTitle } from '@/site/layout/SiteLayout';
 import { useDict, useL, useLang } from '@/i18n';
 import { site } from '@/i18n/site';
@@ -444,12 +445,8 @@ function Empty() {
   return (
     <>
       <div className="mx-auto flex max-w-xl animate-fade-up flex-col items-center py-6 text-center sm:py-10">
-        <span className="relative grid h-24 w-24 place-items-center">
-          <span className="absolute inset-0 rounded-full bg-amber-100" />
-          <span className="absolute inset-3 rounded-full bg-amber-50 ring-1 ring-amber-200" />
-          <ClipboardList className="relative h-9 w-9 text-brand-700" strokeWidth={1.6} />
-        </span>
-        <h2 className="display mt-7 text-[34px] leading-[1.06] text-ink sm:text-[44px]">
+        <EmptyScene icon={<ClipboardList className="h-10 w-10" strokeWidth={1.6} />} />
+            <h2 className="display mt-7 text-[34px] leading-[1.06] text-ink sm:text-[44px]">
           <Accent text={tq('emptyHeading')} />
         </h2>
         <p className="mt-4 text-[16px] leading-relaxed text-muted">{tq('emptyText')}</p>

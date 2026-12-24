@@ -38,7 +38,7 @@ export const DEFAULT_SETTINGS: Settings = {
     {
       id: 'z3',
       name: 'Pjesa tjetër e Kosovës',
-      cities: ['Prizren', 'Pejë', 'Gjakovë', 'Mitrovicë', 'Rahovec', 'Malishevë', 'Skenderaj', 'Kamenicë', 'Viti', 'Deçan', 'Istog', 'Klinë', 'Kaçanik', 'Dragash'],
+      cities: ['Prizren', 'Pejë', 'Gjakovë', 'Mitrovicë', 'Rahovec', 'Malishevë', 'Skenderaj', 'Kamenicë', 'Viti', 'Deçan', 'Istog', 'Klinë', 'Dragash'],
       fee: 4,
       days: '1–3',
     },

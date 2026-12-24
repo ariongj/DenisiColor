@@ -5,12 +5,15 @@ import { WhatsAppLink } from '@/site/components/quote';
 import { ButtonLink, buttonClass } from '@/components/ui/Button';
 import { useDict } from '@/i18n';
 import { useSettings } from '@/store/hooks';
+import { ProductScene, useScene } from '@/site/components/ProductScene';
+import { SCENES } from '@/site/components/scenes';
 import { T } from './dict';
 
 /** "Need help choosing?" band under the product grid. */
 export function HelpBand() {
   const t = useDict(T);
   const settings = useSettings();
+  const scene = useScene(SCENES.keshilla);
   return (
     <section className="container-x mt-20 sm:mt-28">
       <Reveal>
@@ -41,14 +44,18 @@ export function HelpBand() {
               </a>
             </div>
           </div>
-          <div className="relative min-h-[300px] bg-brand-900 lg:min-h-full">
+          <div className="relative min-h-[340px] overflow-hidden bg-brand-900 lg:min-h-full">
             <div className="bg-stripes absolute inset-0" />
-            <div className="absolute inset-0 grid place-items-center p-8 pb-24">
-              <div className="w-full max-w-[300px] -rotate-2 overflow-hidden rounded-[20px] bg-white p-2 shadow-[0_40px_80px_-30px_rgb(5_14_28/0.7)]">
-                <AdImage src="/images/misc/koleksioni.webp" className="aspect-square w-full rounded-[14px]" />
+            {scene ? (
+              <ProductScene scene={scene} links={false} className="absolute! inset-x-0 bottom-16 top-6" />
+            ) : (
+              <div className="absolute inset-0 grid place-items-center p-8 pb-24">
+                <div className="w-full max-w-[300px] -rotate-2 overflow-hidden rounded-[20px] bg-white p-2 shadow-[0_40px_80px_-30px_rgb(5_14_28/0.7)]">
+                  <AdImage src="/images/misc/koleksioni.webp" className="aspect-square w-full rounded-[14px]" />
+                </div>
               </div>
-            </div>
-            <div className="absolute bottom-5 left-5 flex items-center gap-3 rounded-2xl bg-white/95 p-3 pr-5 shadow-xl backdrop-blur sm:bottom-7 sm:left-7">
+            )}
+            <div className="absolute bottom-5 left-5 flex items-center gap-3 rounded-2xl bg-white p-3 pr-5 shadow-xl sm:bottom-7 sm:left-7">
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-600 text-white">
                 <Clock className="h-5 w-5" />
               </span>

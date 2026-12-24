@@ -5,6 +5,8 @@ import { Link, useParams, useSearchParams } from 'react-router';
 import { ArrowDown, ArrowRight, ArrowUpDown, ChevronDown, Compass, Eye, LayoutGrid, Percent, Tag, Wrench } from 'lucide-react';
 import { ProductCard } from '@/site/components/ProductCard';
 import { Breadcrumbs } from '@/site/components/SectionHeading';
+import { ProductScene, useScene } from '@/site/components/ProductScene';
+import { sceneForImage } from '@/site/components/scenes';
 import { HelpBand } from '@/site/components/shop/HelpBand';
 import { CT, accentTitle, countLabel } from '@/site/components/collections/dict';
 import { usePageTitle } from '@/site/layout/SiteLayout';
@@ -63,6 +65,7 @@ function CollectionView({ collection, products, preview }: { collection: Collect
     () => discounts.find((d) => d.kind === 'products' && d.method === 'auto' && d.audience.type === 'all' && d.appliesTo.scope === 'collections' && d.appliesTo.ids.includes(collection.id) && discountState(d) === 'active'),
     [discounts, collection.id],
   );
+  const scene = useScene(sceneForImage(collection.image));
   const pill = 'inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-ink-soft ring-1 ring-inset ring-line';
 
   return (
@@ -127,6 +130,11 @@ function CollectionView({ collection, products, preview }: { collection: Collect
             </div>
 
             <div className="relative animate-fade-up [animation-delay:120ms]">
+              {scene ? (
+                <div className="bg-stripes relative overflow-hidden rounded-[28px] bg-brand-900 shadow-[0_40px_80px_-40px_rgb(5_30_28/0.7)]">
+                  <ProductScene scene={scene} drift className="aspect-[4/3] w-full" />
+                </div>
+              ) : (
               <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-sand shadow-[0_40px_80px_-40px_rgb(28_26_23/0.55)]">
                 {collection.image ? (
                   <Img src={collection.image} eager alt={title} className="absolute inset-0 h-full w-full object-cover" style={{ animation: 'kenburns 2.6s cubic-bezier(.16,1,.3,1) both' }} />
@@ -135,6 +143,7 @@ function CollectionView({ collection, products, preview }: { collection: Collect
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/25 via-transparent to-transparent" />
               </div>
+              )}
               {products.length > 0 && (
                 <div className="absolute -bottom-6 left-4 flex items-center gap-3 rounded-2xl bg-white/95 py-2.5 pl-2.5 pr-4 shadow-[0_18px_40px_-18px_rgb(28_26_23/0.45)] ring-1 ring-line backdrop-blur sm:left-6">
                   <div className="flex -space-x-3">
